@@ -1,4 +1,4 @@
-# Local datasets: keep instructions and directory markers, not copies of data.
+# Ignore new local raw and derived files. The canonical CSV is already tracked.
 /data/raw/*
 !/data/raw/.gitkeep
 /data/processed/*

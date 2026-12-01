@@ -145,23 +145,17 @@ independent checks.
 
 ### Recorded notebook and full regeneration
 
-The executed notebook contains the conceptual explanations and saved figures.
-The earlier editorial review also identified an obsolete audit-directory path in
-its setup cell. That path is still present in the current notebook: **Run All
-requires correcting `AUDIT_DIR` to the current location first**:
+The notebook contains the conceptual explanations and figures from the recorded
+run. Its setup cell points to the current audit directory. The saved output cells
+and the notebook fingerprint in the historical validation record describe that
+earlier execution. For a reproduction that preserves the recorded artifacts, use
+the separate-output commands above. To rerun every notebook cell while preserving
+this checkout's files, run it in a separate checkout with the common CSV. A full
+notebook run writes the `results/` directory in the checkout where it runs.
 
-```python
-AUDIT_DIR = ROOT / "work/andres/02_dataset_description/dataset_audit_AI_assisted"
-```
-
-The notebook is preserved unchanged in this documentation update. Use the
-standalone reproduction commands above for the current checkout. After a future
-setup correction, an intentional notebook rebuild will write this folder's
-`results/`, including figures, and saving it will replace its execution outputs.
-
-For a complete recorded-output rebuild, the full validator checks the default
-paths, runs the five edge-case tests, inspects saved notebook execution, and
-writes `results/validation_results.json`:
+To validate a complete regenerated run, the validator checks the default paths,
+runs the five edge-case tests, inspects saved notebook execution, and writes
+`results/validation_results.json`:
 
 ```powershell
 python work/andres/02_dataset_description/dataset_audit_AI_assisted/validate_audit.py

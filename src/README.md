@@ -1,7 +1,5 @@
-# Shared code
+# Shared forecasting code
 
-Place reviewed preparation, feature construction, modeling, and evaluation code here. Integrated notebooks should call it rather than copy it. Follow the [scientific protocol](../docs/methodology.md) and attribute adapted external code where used.
+The shared forecasting workflow is pending. The [methodology proposal](../docs/methodology.md) defines the feature construction, model fitting, and evaluation to implement. Document Python and dependency versions, configuration paths, and reproduction commands here as shared modules are integrated.
 
-## Shared environment and execution
-
-No runnable workflow or dependency specification is recorded yet. As code is implemented, document Python/OS requirements, exact dependency versions, environment setup, preparation/run commands, and configuration paths here (link an environment file if one is introduced). Keep paths relative to the repository and raw data unchanged. Experiment records should link the version used and record only run-specific differences.
+The existing standalone checks concern the input dataset. The [provenance verifier](../data/provenance_AI_assisted/README.md) verifies source and file identity. The [statistical audit](../work/andres/02_dataset_description/dataset_audit_AI_assisted/README.md) reproduces descriptive measurements and contains its own dependency file.

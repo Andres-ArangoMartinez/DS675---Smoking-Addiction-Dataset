@@ -1,36 +1,25 @@
 # Work plan
 
-## Current tasks
+## Current status and next actions
 
-These tasks build on [Kate's existing proposal](methodology.md#previously-proposed-by-kate); owners and dates await team agreement.
+Owners and reviewers for the open tasks are for the group to assign.
 
-| Task | Owner | Status | Next action |
-| --- | --- | --- | --- |
-| Clarify the prediction scenario | Unassigned | Proposed | Review Kate's plan; confirm the population, horizon, and cutoff, and reconcile the [participant/day split tension](methodology.md#splits-training-and-tuning). |
-| Select the dataset version | Unassigned | Proposed | Agree on a version and record its details in [data/README.md](../data/README.md). |
-| Verify the reviewed Kaggle references | Unassigned | Proposed | Build on Kate's two notebook reviews: verify source versions and refine the [comparison basis](methodology.md#comparison-with-kaggle-work). |
-| Define a small baseline task | Unassigned | Proposed | After clarifying the scenario, confirm or refine the proposed features, models, metrics, and preparation; agree on an implementation task, owner, reviewer, and completion criterion. |
+| Item | Status | Evidence or next action |
+| --- | --- | --- |
+| Define the prediction task | Agreed | [Learning objective](learning_objective.md) fixes the target, population, horizon, cutoff, and feature-group comparison. |
+| Verify the dataset and direct Kaggle reference | Documented | [Data version and audit](../data/README.md) · [Kaggle source review](../work/andres/01_related_work_sources/README.md#1-work-using-our-exact-dataset) |
+| Review the experiment design | Proposed | Review the specified cohorts, predictor groups, model selection, and adapted Kaggle reference in the [methodology](methodology.md). Record agreed details in [decisions.md](decisions.md). |
+| Implement the shared forecasting workflow | Pending | Build and check cutoff-safe features, chronological splits, preprocessing, and the training-mean and persistence baselines. Use the [shared code guide](../src/README.md) and [experiment record](experiment_template.md). |
+| Run and reproduce the comparisons | Pending | Use the reviewed protocol to tune models, compare feature variants and the adapted Kaggle reference, then reproduce the reported metrics from the same scoring rows. Record outputs under [results/](../results/README.md). |
+| Complete the report and video | In preparation | Integrate verified findings and contributions into the [LaTeX draft](../report/README.md). Review the report and make the [group video](../presentation/README.md) once the results are available. |
 
-## Proposed stages
-
-| Stage | Expected output | Depends on | Complete when |
-| --- | --- | --- | --- |
-| 1. Confirm and refine Kate's question and scenario | Confirmed target, population, horizon, and information cutoff | Team review of Milestone 2 | The protocol overview records the agreement and resolves the participant/day split tension |
-| 2. Audit data and verify reviewed Kaggle references | Version/quality record, eligible features, and comparison basis | Scenario from stage 1; Kate's existing reviews | Data characteristics and quality findings are recorded; reference versions, attribution, and intended extension are clear |
-| 3. Build the baseline workflow | Shared preparation/evaluation code and a recorded baseline | Stages 1-2; agreed split and metrics | A teammate reruns the documented baseline; test data has not guided selection |
-| 4. Compare models and feature groups | Experiment records and generated comparisons | Baseline; agreed candidates and tuning budget | Comparisons use identical eligible observations and evaluation rules, with deviations explained |
-| 5. Interpret and write | Evidence-backed LaTeX report | Recorded comparisons; background writing can start earlier | Cross-review checks findings, limitations, attribution, contributions, links, and the 5-8 page length |
-| 6. Reproduce and present | Reproduction check, agreed report PDF, and group video | Reviewed code and report | A teammate verifies the documented run; all members participate in a 5-10 minute video; final report and README links work |
-
-The report must link to Milestone 2, code, and the final video. Record actual member work in [contributions.md](contributions.md). Log consequential choices or revisions in [decisions.md](decisions.md); keep the current protocol itself in [methodology.md](methodology.md).
+The report must link to Milestone 2, code, and the final video. Record completed member work in [contributions.md](contributions.md) and use the [rubric](Rubric.md) to review the submission.
 
 ## Rubric to evidence
 
-Based on the supplied Milestone 4 rubric (15 points). These are planned evidence locations, not claims of completion.
-
 | Criterion | Evidence the completed project must provide | Main locations |
 | --- | --- | --- |
-| Objectives (3) | Precise supervised task; dataset source, uses, record/feature characteristics, and suitability | Report introduction/data; data version record |
-| Methodology (5) | Justified preparation, models, training/testing, validation/tuning, and fair Kaggle comparison | Report methodology/results; shared code; experiment records |
-| Contributions and Originality (4) | Demonstrable extension beyond relevant Kaggle work; full external/internal attribution; equitable, significant coding/writing/presentation work by each member | Report introduction/discussion/contributions; contribution evidence; reference and code links |
-| Presentation (3) | Clear, concise 5-8 page report with names, contributions, and required links; 5-10 minute group video that complements it with discussion, a demo, or further insight | LaTeX report and final PDF; presentation materials and final video |
+| Objectives (3) | Precise supervised task, dataset characteristics, and suitability | [Learning objective](learning_objective.md) · [Data guide](../data/README.md) |
+| Methodology (5) | Justified preparation, models, training and testing, validation and tuning, and a fair Kaggle comparison | [Methodology](methodology.md) · [Experiment records](../results/README.md) |
+| Contributions and Originality (4) | Documented extension beyond prior work, full attribution, and each member's involvement in coding, writing, and presentation | [Related work](../work/andres/01_related_work_sources/README.md) · [Contribution record](contributions.md) · [Report](../report/README.md) |
+| Presentation (3) | Clear 5–8 page report with names, contributions, and required links, plus a 5–10 minute video with all members | [Report guide](../report/README.md) · [Presentation guide](../presentation/README.md) |

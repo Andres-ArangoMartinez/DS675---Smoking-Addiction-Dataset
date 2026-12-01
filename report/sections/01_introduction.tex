@@ -1,20 +1,13 @@
 \section{Introduction}
-Kate Sazonova's Milestone 2 proposal already sets out this experimental
-direction~\cite[pp.~13--14]{proposal}. The supervised regression target is
-\texttt{Overall\_Craving\_Score}. The plan compares psychological, lifestyle,
-and historical craving and nicotine-use feature groups individually and in
-combination. It also proposes models, metrics, data preparation, and a
-chronological split.
+We will predict a simulated participant's nicotine craving one day ahead.
+Given the information available at the end of day $t$, the model forecasts
+\texttt{Overall\_Craving\_Score} for the same participant on day $t+1$.
+The study asks how prediction error changes when today's psychological
+measurements, daily habits, or both are added to the participant's profile and
+recent craving and nicotine-use history. This extends Kate Sazonova's proposed feature-group
+comparison with a defined forecast horizon and information cutoff~\cite[pp.~13--14]{proposal}.
 
-The group must review, confirm, and refine this plan, including the prediction
-cutoff, horizon, exact features, and evaluation population. Next-day prediction
-for known participants is a possible clarification, not an agreed protocol or
-an established original contribution. Numerical results summarized from Kaggle
-in Milestone 2 are external reported findings, not experiments performed or
-reproduced by Kate or the group~\cite[pp.~4--13]{proposal}.
-
-\draft{Motivation and comparison with relevant work to be completed.}
-% State the documented group agreement and motivation; resolve the participant
-% grouping on proposal p. 3 versus chronological day splitting on p. 14.
-% Cite exact versions of inspected Kaggle notebooks. Explain the demonstrable
-% extension; feature-group comparison is currently a proposed contribution.
+Nugroho's Kaggle notebook uses the same dataset and includes craving-score
+regression~\cite{nugroho}. Its fitted models use target-day measurements. Our
+proposed experiment evaluates the added predictors when the latest available
+observations come from the preceding day.

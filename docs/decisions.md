@@ -1,11 +1,11 @@
 # Consequential decisions
 
-Record agreements that affect the question, data version, evaluation, scope, or interpretation. Routine edits do not need an entry. Keep the current protocol in [methodology.md](methodology.md); this log explains why it changed.
+## Agreed learning objective
 
-No decisions are recorded yet. For a real agreement, add a short entry:
+The group will forecast `Overall_Craving_Score` one day ahead for previously observed simulated participants, using information through the end of the preceding day. The primary comparison assesses how the error changes when today's psychological measurements, daily habits, or both are added to a model using profile and recent history. The objective was recorded in the shared repository on December 1, 2026. [Learning objective](learning_objective.md) · [Objective revision](https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/commit/4cffbb6920dabdeddfa9fe8ce0f3c69529a94846)
 
-- **Date and decision:** `YYYY-MM-DD`, what was agreed or changed.
-- **Reason:** why, including the main alternative if relevant.
-- **Participants and evidence:** who took part; links to discussion, source, code, or experiment.
+The [methodology overview](methodology.md) links the detailed proposal for choosing features, splitting the data, tuning the models, and comparing them with the Kaggle reference.
 
-If replacing an earlier decision, link it and mark it superseded rather than deleting its history.
+## Recording later decisions
+
+Record the date, decision, rationale, participants, and a link to the supporting discussion, code, or experiment for consequential changes. Link any superseded decisions so the team can trace how the protocol evolved.

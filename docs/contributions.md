@@ -1,11 +1,11 @@
 # Member contributions
 
-Record meaningful completed work and supporting links, including prior work once verified. Every member must contribute to coding, writing, and presentation. Assignments belong in the [work plan](work_plan.md); this page records what actually happened.
+Record completed work and its evidence. The [work plan](work_plan.md) tracks open tasks and the report will summarize each member's coding, writing, and presentation contributions.
 
-| Member | Completed work, including coding | Evidence | Report contribution | Presentation contribution |
-| --- | --- | --- | --- | --- |
-| Kate Sazonova | Authored Milestone 2: dataset description, review of two Kaggle notebooks, and proposed experimental direction. This documents proposal/review work, not implementation or reproduced results. | [Milestone 2](../Smoking%20Addiction%20Dataset%20Sazonova_Milestone%202.pdf): pp. 1-3 (dataset), 4-13 (reviews), 13-14 (plan) | Milestone 2 writing verified; Milestone 4 report contribution not recorded | Not recorded |
-| Nahreg Rastguelenian | Not recorded | — | Not recorded | Not recorded |
-| Andres Arango Martinez | Not recorded | — | Not recorded | Not recorded |
+| Member | Completed work documented in the repository | Milestone 4 report and presentation |
+| --- | --- | --- |
+| Kate Sazonova | Authored [Milestone 2](../Smoking%20Addiction%20Dataset%20Sazonova_Milestone%202.pdf), including the dataset description (pp. 1–3), two Kaggle notebook reviews (pp. 4–13), and the feature-group experiment proposal (pp. 13–14). | Contributions pending documentation. |
+| Nahreg Rastguelenian | Contributions pending documentation. | Contributions pending documentation. |
+| Andres Arango Martinez | Prepared the [related-work review](../work/andres/01_related_work_sources/README.md), [dataset description and AI-assisted statistical audit](../work/andres/02_dataset_description/dataset_description.md), and [AI-assisted provenance verifier](../data/provenance_AI_assisted/README.md). Drafted the [next-day objective](../work/andres/03_supervised_learning_objective/propose_supervised_learning_objective.md) and the [methodology proposal](../work/andres/04_methodology/propose_methodology.md). | These materials support the report draft. Contributions to the final report and video are pending documentation. |
 
-Add dates and links to reviewed code, experiments, report sections, reviews, or presentation materials as work is completed. A concise summary can cover related edits; no entry is needed for every commit. Include collaboration and review: commit counts alone do not measure contribution. Use this evidence to write the report's member-contributions section accurately.
+Add evidence for actual model implementation, review, report writing, and video work as it is completed. Link the relevant code, experiment, section, or presentation material.

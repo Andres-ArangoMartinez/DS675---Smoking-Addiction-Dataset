@@ -21,4 +21,4 @@ GitHub Desktop can handle these steps; detailed Git commands are not required to
 
 Coordinate one editor at a time for each notebook or report section. Use the common dataset under `data/` and shared preparation/evaluation code; avoid competing copies. Inspect changed files before sharing so credentials, large temporary outputs, and local data stay out of Git.
 
-Keep the current scientific protocol in [methodology.md](docs/methodology.md). Use [decisions.md](docs/decisions.md) for consequential agreements or changes, and [contributions.md](docs/contributions.md) for meaningful completed work with evidence. These are not forms to fill for every small edit. Attribute external methods and adapted code where used, including source/version and license conditions.
+Use the [methodology overview](docs/methodology.md) for the current experiment design, the [decision log](docs/decisions.md) for consequential agreements, and the [contribution record](docs/contributions.md) for completed work with evidence. Attribute external methods and adapted code where used, including source, version, and license conditions.

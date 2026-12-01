@@ -1,5 +1,7 @@
 # Proposed Supervised Learning Objective
 
+This working note records the proposal that led to the group's [learning objective](../../../docs/learning_objective.md). See the [decision log](../../../docs/decisions.md) for its current status.
+
 ## Learning objective
 
 Evaluate how much psychological and lifestyle measurements contribute to **predicting next-day nicotine craving**, beyond a participant's previously observed craving and nicotine-use history. This refines the feature-group comparison proposed in [Kate Sazonova's Milestone 2](../../../Smoking%20Addiction%20Dataset%20Sazonova_Milestone%202.pdf) by specifying the prediction horizon and the information available when a prediction is made.
@@ -41,4 +43,4 @@ This proposal **retains Kate's target and feature-group comparison** while makin
 | **Evaluation population** | Participant-grouped and chronological splitting are both discussed, without a single defined population. | Forecast future days for **previously observed participants**. |
 | **Feature-group comparison** | Compare psychological, lifestyle, and historical variables separately and in combination. | Retain these groups, emphasizing their **additional value beyond observed history**. |
 
-These are proposed refinements, **not yet recorded as group-approved decisions**. See the [scientific protocol](../../../docs/methodology.md) and [decision log](../../../docs/decisions.md) for their formal status.
+The [methodology overview](../../../docs/methodology.md) connects the agreed learning objective to the proposed experiment and its planned evidence.

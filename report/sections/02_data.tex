@@ -1,10 +1,13 @@
-\section{Data and Preparation}
-The dataset source is Kaggle~\cite{dataset}. Milestone 2 describes synthetic
-longitudinal observations of nicotine use, psychological states, and daily
-habits~\cite{proposal}.
+\section{Data}
+We use version 1 of the \textit{Smoking Addiction Dataset}, published by
+DataSciKhan on Kaggle~\cite{dataset}. It contains 30,000 daily records and
+35 columns. Each of 1,000 simulated participants has a unique record on each
+of 30 indexed days. The data include categorical profile attributes and
+numeric measurements of nicotine use, craving, psychological states, and
+daily habits. This repeated structure provides the earlier observations
+needed for one-day forecasting.
 
-\draft{Dataset characteristics, quality findings, and preparation to be added.}
-% Describe source/version, license, counts, feature types, target definition,
-% and suitability for the task. Link hashes and audit evidence in data/README.md.
-% Explain quality checks, exclusions/counts, and preparation with justification.
-% Describe raw-data preservation and training-only fitting of learned steps.
+The numerical target, \texttt{Overall\_Craving\_Score}, ranges from 0 to 10 in
+the observed data. Of 30,000 records, 349 (1.16\%) have a missing target. The
+\href{\datarecordurl}{dataset record} links the CSV hash, provenance checks,
+and statistical audit.

@@ -1,6 +1,6 @@
 # Shared LaTeX report
 
-LaTeX is the official shared report source. Use `main.tex` for shared formatting.
+The [LaTeX draft](main.tex) reflects the agreed objective, verified dataset, and proposed methodology. The results, interpretation, final contributions, and video link will be completed with documented evidence.
 
 ## Writing workflow
 
@@ -14,12 +14,12 @@ One teammate with LaTeX installed can compile and share the PDF for group review
 
 | File under `sections/` | Content to develop |
 | --- | --- |
-| `01_introduction.tex` | Precise supervised task, motivation, and intended extension beyond Kaggle work |
-| `02_data.tex` | Dataset characteristics/suitability, version, quality findings, and justified preparation |
-| `03_methodology.tex` | Agreed scenario, features, splits, models, validation/tuning, and metrics |
-| `04_results.tex` | Measured comparisons and traceable tables/figures |
-| `05_discussion.tex` | Interpretation, fair Kaggle comparison, attribution, and limitations |
-| `06_conclusions_contributions.tex` | Supported conclusions and actual coding/writing/presentation contributions |
+| [Introduction](sections/01_introduction.tex) | Task, motivation, and intended extension beyond Kaggle work |
+| [Data](sections/02_data.tex) | Verified version, characteristics, quality findings, and suitability |
+| [Methodology](sections/03_methodology.tex) | Proposed features, splits, models, validation and tuning, and metrics |
+| [Results](sections/04_results.tex) | Measured comparisons and traceable tables and figures |
+| [Discussion](sections/05_discussion.tex) | Interpretation, fair Kaggle comparison, and limitations |
+| [Conclusions and contributions](sections/06_conclusions_contributions.tex) | Supported conclusions and documented member work |
 
 Keep the report consistent with [methodology.md](../docs/methodology.md), experiment evidence, and the [contribution record](../docs/contributions.md). Add inspected sources to `references.bib`, using citations such as `\cite{dataset}`; include exact external notebook/method versions and code attribution.
 

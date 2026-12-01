@@ -1,5 +1,5 @@
 # Integrated analyses
 
-Place reviewed analyses here, using [shared code](../src/README.md) and the common local dataset in `data/`. Explain the question, execution order, and interpretation; link the corresponding [experiment record](../docs/experiment_template.md) for run details.
+Integrated forecasting notebooks are pending. Use the [shared code guide](../src/README.md), the [common dataset](../data/README.md), and a linked [experiment record](../docs/experiment_template.md) to document execution and interpretation when integrating a notebook.
 
-Coordinate one editor at a time for each notebook. Clear large temporary outputs before sharing, and save selected evidence under `results/`.
+The existing [AI-assisted dataset audit notebook](../work/andres/02_dataset_description/dataset_audit_AI_assisted/dataset_audit_AI_assisted.ipynb) supports the descriptive analysis. Its [reproduction guide](../work/andres/02_dataset_description/dataset_audit_AI_assisted/README.md) explains the audit workflow and outputs.

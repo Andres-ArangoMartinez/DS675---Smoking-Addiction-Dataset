@@ -30,8 +30,10 @@ changes relative to the source record; it is not a publisher signature.
    the CSV cannot establish a reuse license.
 4. **Git storage:** inspect the actual Git index with `git ls-files` and the
    effective ignore rules with `git check-ignore --no-index`. Confirm that the
-   raw CSV is tracked, while new raw/processed files match ignore rules and the
-   named local processed CSV is not tracked. GitHub Desktop's bundled Git is
+   raw CSV is tracked and covered by the raw-data ignore rule. The verifier uses
+   the legacy `next_day_protocol_v1.csv` to check that local processed copies stay
+   ignored and outside the index. The [data guide](../README.md#shared-development-data)
+   describes the separate shared development export. GitHub Desktop's bundled Git is
    discovered on Windows when Git is absent from PATH; `--git` can specify it.
 5. **Optional external comparison:** compare the local CSV byte for byte with
    the version-specific Kaggle archive and the CSV at the pinned GitHub commit.

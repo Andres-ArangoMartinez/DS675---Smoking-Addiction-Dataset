@@ -1,20 +1,32 @@
 \section{Proposed Methodology}
 
-\paragraph{Cohort and predictors.}
-We will build histories within each participant and pair inputs available
-through day $t$ with the observed outcome on day $t+1$. Each scoring row must
-have an observed target and at least one craving score available through
-day $t$. This gives the persistence baseline an eligible prediction on every
-scored row. Missing predictors will be handled within the pipeline so the
-feature variants can use common fitting and scoring rows.
+\paragraph{Data organization and eligibility.}
+We will construct histories within each participant in day order. Each
+forecast row will be keyed by participant and target day $t+1$, with
+predictors from day $t$ and earlier and a separately stored outcome.
+A forecast requires at least one craving score observed through day $t$,
+which makes persistence available on the same rows. Fitting and scoring
+also require an observed $t+1$ outcome. We will store fold membership by
+key so all model variants use the same rows.
 
 The reference inputs combine the participant's profile with recent craving
-and pouch-use lags, rolling summaries, and day-$t$ pouch strength. The three
-other variants add day-$t$ psychological measurements, daily habits, or both.
-Each fit will estimate imputation and encoding from its fitting rows. Ridge
-will also standardize the imputed numeric values. The
-\href{\methodologyurl}{methodology overview} links the exact predictor lists,
-windows, and preprocessing rules.
+and pouch-use lags, rolling summaries, and day-$t$ pouch strength. Rolling
+means express recent levels and rolling standard deviations express variation.
+The three other variants add day-$t$ psychological measurements, daily
+habits, or both.
+Keeping the original predictor groups makes their contributions interpretable.
+
+\paragraph{Preparation.}
+The training-period audit found missing values in craving history, mood,
+exercise, screen time, and social interaction. The pipeline will retain rows
+with missing predictors and learn numeric medians and categorical modes
+from the fitting rows. Numeric missingness indicators retain information
+about which values were filled. Categorical inputs will use one-hot encoding.
+We will fit standardization for Ridge within each fold after numeric imputation.
+A common scale makes Ridge's penalty comparable across numeric predictors.
+The trees will use the original numeric scales. The
+\href{\methodologyurl}{methodology overview} links the complete preparation
+rules and the procedure for building the fold memberships.
 
 \paragraph{Model selection and final test.}
 Day 1 supplies history. Target days 2--20 provide 18,789 eligible training
@@ -22,20 +34,26 @@ rows, days 21--25 provide 4,932 validation rows, and days 26--30 provide 4,930
 test rows. These chronological partitions follow the forecast scenario and
 the day boundaries in Milestone 2~\cite[p.~14]{proposal}.
 
-We will tune Ridge, Random Forest, and XGBoost on the reference features,
-selecting settings within each family by mean absolute error (MAE) over three
-expanding-window folds in days 2--20. The reference model with the lowest MAE
-on days 21--25 determines the family and settings used in all four variants.
+We will tune Ridge, Random Forest, and XGBoost on the reference features
+using mean absolute error (MAE) pooled over all held-out rows in three
+expanding-window folds.
+The fitting and validation days are 2--10 and 11--13 in fold 1,
+2--13 and 14--16 in fold 2, and 2--16 and 17--20 in fold 3.
+Each fold fits its own preprocessing and model using the fitting block.
+The lowest reference MAE on days 21--25 selects the family. All four
+variants use its previously tuned settings, so the variants differ in
+their predictors under one modeling procedure.
 After selection, we will refit each variant on days 2--25 and evaluate
 one-day forecasts on days 26--30 with preprocessing and model parameters
 fixed. Observations from completed days can enter the next day's history.
 
 \paragraph{Comparisons.}
 The training mean and persistence provide simple benchmarks. We will compare
-with a next-day adaptation of Nugroho's fixed Ridge model~\cite{nugroho},
-using the common profile and craving and anxiety histories. That adaptation
-will use the same cutoff, fitting and scoring rows, and metrics as the team
-models. The original Kaggle scores describe their original evaluation
-conditions. Within the team variants, we will report the paired change in
-MAE relative to the reference, with participant-level bootstrap intervals.
+with a next-day adaptation of Nugroho's fixed Ridge model~\cite{nugroho}.
+The adaptation retains its daily predictors, craving and anxiety histories,
+and engineered ratios and products, aligned to the day before the outcome.
+It uses the same cutoff, fitting and scoring rows, and metrics as the team
+variants. The published scores used target-day predictors.
+For each added feature group, we will report the paired change in MAE
+relative to the reference, with a participant-level bootstrap interval.
 We will also report RMSE and $R^2$ on the same scoring rows.

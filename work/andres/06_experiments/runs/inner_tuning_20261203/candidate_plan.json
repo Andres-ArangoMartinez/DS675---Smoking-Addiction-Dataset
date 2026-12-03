@@ -1,0 +1,441 @@
+{
+  "seed": 42,
+  "predictor_group": "reference",
+  "predictors": [
+    "Age_Group",
+    "Gender",
+    "Occupation_Status",
+    "Nicotine_Use_Duration_Months",
+    "Overall_Craving_Score_lag0",
+    "Overall_Craving_Score_lag1",
+    "Overall_Craving_Score_lag2",
+    "Overall_Craving_Score_mean_3d",
+    "Overall_Craving_Score_std_3d",
+    "Overall_Craving_Score_count_3d",
+    "Overall_Craving_Score_mean_7d",
+    "Overall_Craving_Score_std_7d",
+    "Overall_Craving_Score_count_7d",
+    "Pouches_Per_Day_lag0",
+    "Pouches_Per_Day_lag1",
+    "Pouches_Per_Day_lag2",
+    "Pouches_Per_Day_mean_3d",
+    "Pouches_Per_Day_std_3d",
+    "Pouches_Per_Day_count_3d",
+    "Pouches_Per_Day_mean_7d",
+    "Pouches_Per_Day_std_7d",
+    "Pouches_Per_Day_count_7d",
+    "Pouch_Strength_mg"
+  ],
+  "manifest_sha256": "ad985692075f55410f611c52f4eaa38ca9820a3554deaa49a440bd93a1a786ca",
+  "folds": [
+    {
+      "fold": 1,
+      "fit_target_days": [
+        2,
+        10
+      ],
+      "fit_rows": 8901,
+      "validation_target_days": [
+        11,
+        13
+      ],
+      "validation_rows": 2964
+    },
+    {
+      "fold": 2,
+      "fit_target_days": [
+        2,
+        13
+      ],
+      "fit_rows": 11865,
+      "validation_target_days": [
+        14,
+        16
+      ],
+      "validation_rows": 2960
+    },
+    {
+      "fold": 3,
+      "fit_target_days": [
+        2,
+        16
+      ],
+      "fit_rows": 14825,
+      "validation_target_days": [
+        17,
+        20
+      ],
+      "validation_rows": 3964
+    }
+  ],
+  "candidates": {
+    "ridge": [
+      {
+        "id": "ridge_01",
+        "order": 1,
+        "settings": {
+          "alpha": 0.01
+        }
+      },
+      {
+        "id": "ridge_02",
+        "order": 2,
+        "settings": {
+          "alpha": 0.1
+        }
+      },
+      {
+        "id": "ridge_03",
+        "order": 3,
+        "settings": {
+          "alpha": 1
+        }
+      },
+      {
+        "id": "ridge_04",
+        "order": 4,
+        "settings": {
+          "alpha": 10
+        }
+      },
+      {
+        "id": "ridge_05",
+        "order": 5,
+        "settings": {
+          "alpha": 100
+        }
+      }
+    ],
+    "random_forest": [
+      {
+        "id": "random_forest_01",
+        "order": 1,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 10,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        }
+      },
+      {
+        "id": "random_forest_02",
+        "order": 2,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 5,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        }
+      },
+      {
+        "id": "random_forest_03",
+        "order": 3,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 20,
+          "min_samples_leaf": 10,
+          "max_features": 1.0
+        }
+      },
+      {
+        "id": "random_forest_04",
+        "order": 4,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 20,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        }
+      },
+      {
+        "id": "random_forest_05",
+        "order": 5,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 20,
+          "min_samples_leaf": 5,
+          "max_features": 0.6
+        }
+      },
+      {
+        "id": "random_forest_06",
+        "order": 6,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 5,
+          "min_samples_leaf": 10,
+          "max_features": 0.6
+        }
+      },
+      {
+        "id": "random_forest_07",
+        "order": 7,
+        "settings": {
+          "n_estimators": 200,
+          "max_depth": 5,
+          "min_samples_leaf": 10,
+          "max_features": 1.0
+        }
+      },
+      {
+        "id": "random_forest_08",
+        "order": 8,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 5,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        }
+      },
+      {
+        "id": "random_forest_09",
+        "order": 9,
+        "settings": {
+          "n_estimators": 200,
+          "max_depth": 5,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        }
+      },
+      {
+        "id": "random_forest_10",
+        "order": 10,
+        "settings": {
+          "n_estimators": 200,
+          "max_depth": 10,
+          "min_samples_leaf": 10,
+          "max_features": 1.0
+        }
+      },
+      {
+        "id": "random_forest_11",
+        "order": 11,
+        "settings": {
+          "n_estimators": 200,
+          "max_depth": 20,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        }
+      },
+      {
+        "id": "random_forest_12",
+        "order": 12,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 5,
+          "min_samples_leaf": 5,
+          "max_features": 0.6
+        }
+      }
+    ],
+    "xgboost": [
+      {
+        "id": "xgboost_01",
+        "order": 1,
+        "settings": {
+          "n_estimators": 200,
+          "max_depth": 6,
+          "learning_rate": 0.03,
+          "reg_lambda": 1
+        }
+      },
+      {
+        "id": "xgboost_02",
+        "order": 2,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 2,
+          "learning_rate": 0.1,
+          "reg_lambda": 10
+        }
+      },
+      {
+        "id": "xgboost_03",
+        "order": 3,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 2,
+          "learning_rate": 0.03,
+          "reg_lambda": 1
+        }
+      },
+      {
+        "id": "xgboost_04",
+        "order": 4,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 6,
+          "learning_rate": 0.03,
+          "reg_lambda": 1
+        }
+      },
+      {
+        "id": "xgboost_05",
+        "order": 5,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "reg_lambda": 10
+        }
+      },
+      {
+        "id": "xgboost_06",
+        "order": 6,
+        "settings": {
+          "n_estimators": 200,
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "reg_lambda": 10
+        }
+      },
+      {
+        "id": "xgboost_07",
+        "order": 7,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 4,
+          "learning_rate": 0.03,
+          "reg_lambda": 1
+        }
+      },
+      {
+        "id": "xgboost_08",
+        "order": 8,
+        "settings": {
+          "n_estimators": 200,
+          "max_depth": 6,
+          "learning_rate": 0.1,
+          "reg_lambda": 1
+        }
+      },
+      {
+        "id": "xgboost_09",
+        "order": 9,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 2,
+          "learning_rate": 0.1,
+          "reg_lambda": 1
+        }
+      },
+      {
+        "id": "xgboost_10",
+        "order": 10,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 6,
+          "learning_rate": 0.03,
+          "reg_lambda": 10
+        }
+      },
+      {
+        "id": "xgboost_11",
+        "order": 11,
+        "settings": {
+          "n_estimators": 100,
+          "max_depth": 4,
+          "learning_rate": 0.1,
+          "reg_lambda": 1
+        }
+      },
+      {
+        "id": "xgboost_12",
+        "order": 12,
+        "settings": {
+          "n_estimators": 200,
+          "max_depth": 6,
+          "learning_rate": 0.03,
+          "reg_lambda": 10
+        }
+      }
+    ]
+  },
+  "estimator_defaults_with_fixed_settings": {
+    "ridge": {
+      "alpha": 1.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "random_forest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "xgboost": {
+      "objective": "reg:squarederror",
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": null,
+      "device": "cpu",
+      "early_stopping_rounds": null,
+      "enable_categorical": true,
+      "eval_metric": null,
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": null,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": null,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": "NaN",
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": null,
+      "n_jobs": 1,
+      "num_parallel_tree": null,
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": null,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": null
+    }
+  },
+  "python": "3.14.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dependencies": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0",
+    "python-dateutil": "4.0.0",
+    "narwhals": "2.30.0",
+    "xgboost": "3.4.1"
+  }
+}

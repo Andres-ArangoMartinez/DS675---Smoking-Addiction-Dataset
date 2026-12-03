@@ -1,27 +1,34 @@
 \section{Proposed Methodology}
 
 \paragraph{Data organization and eligibility.}
-We will construct histories within each participant in day order. Each
-forecast row will be keyed by participant and target day $t+1$, with
-predictors from day $t$ and earlier and a separately stored outcome.
-A forecast requires at least one craving score observed through day $t$,
-which makes persistence available on the same rows. Fitting and scoring
-also require an observed $t+1$ outcome. We will store fold membership by
-key so all model variants use the same rows.
+We will build each participant's history from the raw daily records.
+Within separate development and test tables, a forecast row is keyed by
+participant and target day $t+1$ and contains predictors through day $t$.
+An observed craving score through day $t$ is required to issue a forecast.
+Observed outcomes are stored separately and joined by key for fitting or
+scoring. A fold membership table points to the development rows used for
+each fit and score. Each model variant uses its specified predictor columns
+and the same rows, with the outcome and identifiers kept outside the model
+matrix.
 
-The reference inputs combine the participant's profile with recent craving
-and pouch-use lags, rolling summaries, and day-$t$ pouch strength. Rolling
-means express recent levels and rolling standard deviations express variation.
-The three other variants add day-$t$ psychological measurements, daily
-habits, or both.
-Keeping the original predictor groups makes their contributions interpretable.
+The reference combines age group, gender, occupation, and duration of
+nicotine use with recent craving and pouch use. For craving and pouch
+count, we use days $t$, $t-1$, and $t-2$ and the mean, population standard
+deviation, and observed count for trailing windows of 3 and 7 days.
+We also include day-$t$ pouch strength. The psychological block adds
+anxiety, stress, mood, irritability, and restlessness. The habits block
+adds sleep duration and quality, caffeine intake, exercise, screen time,
+and social interaction. The four variants use the reference alone and
+with each block or both.
 
 \paragraph{Preparation.}
 The training-period audit found missing values in craving history, mood,
-exercise, screen time, and social interaction. The pipeline will retain rows
-with missing predictors and learn numeric medians and categorical modes
-from the fitting rows. Numeric missingness indicators retain information
-about which values were filled. Categorical inputs will use one-hot encoding.
+exercise, screen time, and social interaction. A missing measurement
+keeps its original day index, and rolling summaries use observed values
+in each window. The pipeline will learn numeric medians and categorical
+modes from the fitting rows. Numeric missingness indicators retain
+information about which values were filled. Categorical inputs will use
+one-hot encoding.
 We will fit standardization for Ridge within each fold after numeric imputation.
 A common scale makes Ridge's penalty comparable across numeric predictors.
 The trees will use the original numeric scales. The
@@ -39,7 +46,15 @@ using mean absolute error (MAE) pooled over all held-out rows in three
 expanding-window folds.
 The fitting and validation days are 2--10 and 11--13 in fold 1,
 2--13 and 14--16 in fold 2, and 2--16 and 17--20 in fold 3.
-Each fold fits its own preprocessing and model using the fitting block.
+Each fold fits its own preprocessing and model on the fitting block.
+For example, fold 1 can forecast day 11 at the close of day 10. Once day
+11 is observed, its measurements can enter the day 12 inputs while the
+fitted pipeline stays fixed. The pooled MAE gives equal weight to each
+of the 9,888 scored validation rows.
+Ridge searches five L2 penalty values from $0.01$ to $100$. Random Forest
+samples 12 combinations of tree count, depth, minimum leaf size, and
+feature fraction. XGBoost samples 12 combinations of tree count, depth,
+learning rate, and L2 penalty. Both samples use seed~42.
 The lowest reference MAE on days 21--25 selects the family. All four
 variants use its previously tuned settings, so the variants differ in
 their predictors under one modeling procedure.
@@ -47,13 +62,29 @@ After selection, we will refit each variant on days 2--25 and evaluate
 one-day forecasts on days 26--30 with preprocessing and model parameters
 fixed. Observations from completed days can enter the next day's history.
 
+\paragraph{Training checks.}
+We will check unique keys, exact-day lags, and participant boundaries.
+Changing data after a forecast origin must leave earlier features unchanged,
+and changes to validation data must leave the fitted preprocessing and
+model parameters unchanged. A trial fit for each family on fold 1 will
+check 8,901 fitting rows, 3,000 finite forecasts, and 2,964 scored rows.
+We will compare training and validation MAE for signs of overfitting.
+Candidates qualify for ranking with complete predictions across all
+three folds. We will recompute MAE from keyed predictions and outcomes.
+The final test will verify 5,000 forecasts and the same 4,930 scoring keys
+for every method.
+
 \paragraph{Comparisons.}
-The training mean and persistence provide simple benchmarks. We will compare
-with a next-day adaptation of Nugroho's fixed Ridge model~\cite{nugroho}.
+The training mean provides a population-wide benchmark. The latest score
+and the historical median through the forecast origin measure how well
+the participant's most recent and typical levels forecast the next day.
+We will also compare with a next-day adaptation of Nugroho's fixed Ridge
+model with $\alpha=1$~\cite{nugroho}.
 The adaptation retains its daily predictors, craving and anxiety histories,
 and engineered ratios and products, aligned to the day before the outcome.
 It uses the same cutoff, fitting and scoring rows, and metrics as the team
-variants. The published scores used target-day predictors.
+variants. The adaptation calculates rolling statistics within each
+participant. The published scores used target-day predictors.
 For each added feature group, we will report the paired change in MAE
 relative to the reference, with a participant-level bootstrap interval.
 We will also report RMSE and $R^2$ on the same scoring rows.

@@ -342,6 +342,11 @@ def write_json(path, value):
                     encoding="utf-8", newline="\n")
 
 
+def text_digest(path):
+    """Hash UTF-8 text with LF endings so checkout line endings do not change provenance."""
+    return hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+
+
 def export_tables(root, stage, tables, manifest):
     """Publish a complete stage directory and verify identical reruns."""
     root.mkdir(parents=True, exist_ok=True)
@@ -402,8 +407,9 @@ def main():
             "source_csv": spec["path"],
             "source_sha256": spec["sha256"],
             "protocol": PROTOCOL.relative_to(ROOT).as_posix(),
-            "protocol_sha256": hashlib.sha256(PROTOCOL.read_bytes()).hexdigest(),
-            "preparation_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "protocol_sha256": text_digest(PROTOCOL),
+            "preparation_sha256": text_digest(Path(__file__)),
+            "text_hash_format": "utf-8-lf",
             "python_version": sys.version.split()[0],
             "target_days": STAGES[args.stage],
             "forecast_key": KEY,

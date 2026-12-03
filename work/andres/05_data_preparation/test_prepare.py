@@ -1,6 +1,11 @@
+import csv
+import hashlib
+import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import prepare
 
@@ -10,9 +15,12 @@ def example_panel():
         *prepare.PROFILE, *prepare.HISTORY_SERIES, *prepare.PSYCHOLOGY, *prepare.HABITS,
         prepare.POUCH_STRENGTH, prepare.CLOCK, *prepare.CATEGORICAL,
         *(field for _, left, right in prepare.ENGINEERED for field in (left, right)),
+        "Afternoon_Cravings_Score", "Craving_Duration_Minutes", "Longest_Nicotine_Free_Period_Hours",
+        "Time_Since_Last_Pouch_Minutes", "Work_Or_Study_Hours",
     }
     row = dict.fromkeys(sorted(measurements), 2.0)
     row.update({column: "Category" for column in prepare.CATEGORICAL})
+    row.update(dict.fromkeys(prepare.BINARY_FIELDS, "No"))
     row[prepare.CLOCK] = 315
     columns = (prepare.ID, prepare.DAY, *row)
     panel = {
@@ -106,6 +114,66 @@ class PreparationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Different output already exists"):
                 prepare.export_tables(root, "test", updated, {"stage": "test"})
             self.assertEqual((destination / "features.csv").read_bytes(), original)
+
+    def test_text_fingerprints_ignore_checkout_line_endings(self):
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "protocol.md"
+            path.write_bytes(b"First line\nSecond line\n")
+            expected = prepare.text_digest(path)
+            path.write_bytes(b"First line\r\nSecond line\r\n")
+            self.assertEqual(prepare.text_digest(path), expected)
+            path.write_bytes(b"Different line\r\nSecond line\r\n")
+            self.assertNotEqual(prepare.text_digest(path), expected)
+
+    def test_independent_verifier_checks_synthetic_final_export(self):
+        import verify_preparation
+
+        panel, columns = example_panel()
+        panel["A"][26][prepare.TARGET] = None
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "fixture.csv"
+            with source.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=columns)
+                writer.writeheader()
+                for participant, days in panel.items():
+                    for day, values in days.items():
+                        writer.writerow({
+                            prepare.ID: participant, prepare.DAY: day, **values, prepare.CLOCK: "05:15",
+                        })
+            spec = {
+                "path": source.name, "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                "participants": 2, "days_per_participant": list(range(1, 31)), "columns": len(columns),
+            }
+            source_spec = root / "sources.json"
+            prepare.write_json(source_spec, {"csv": spec})
+            proposal = root / "proposal.md"
+            fixture_proposal = re.sub(
+                r"^\| Final test \|.*$", "| Final test | 26–30 | 10 | 0 | 10 | 1 | 9 |",
+                prepare.PROTOCOL.read_text(encoding="utf-8"), flags=re.MULTILINE,
+            )
+            proposal.write_text(fixture_proposal, encoding="utf-8")
+            script = Path(prepare.__file__)
+            tables = prepare.prepare_tables(panel, columns, "test")
+            with patch.dict(prepare.EXPECTED_COUNTS, {"final_test": (10, 10, 9)}):
+                counts = prepare.validate_tables(tables, "test", 2)
+            manifest = {
+                "stage": "test", "target_days": [26, 30], "forecast_key": prepare.KEY,
+                "prediction_horizon_days": 1, "source_csv": spec["path"], "source_sha256": spec["sha256"],
+                "protocol": proposal.name, "protocol_sha256": prepare.text_digest(proposal),
+                "preparation_sha256": prepare.text_digest(script), "text_hash_format": "utf-8-lf",
+                "predictor_groups": prepare.predictor_lists(tables), "counts": counts,
+            }
+            destination, _ = prepare.export_tables(root, "test", tables, manifest)
+            with patch.multiple(verify_preparation, ROOT=root, PROPOSAL=proposal, SOURCE_SPEC=source_spec):
+                self.assertEqual(verify_preparation.verify(destination, "test"), (10, 9, 0))
+                # A correct file hash alone does not validate an incorrect column type.
+                exported = destination / "manifest.json"
+                metadata = json.loads(exported.read_bytes())
+                metadata["files"]["features.csv"]["columns"][1]["type"] = "number"
+                prepare.write_json(exported, metadata)
+                with self.assertRaisesRegex(ValueError, "Unexpected type for features.csv.target_day"):
+                    verify_preparation.verify(destination, "test")
 
 
 if __name__ == "__main__":

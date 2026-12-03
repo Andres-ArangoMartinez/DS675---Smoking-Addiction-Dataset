@@ -1,4 +1,4 @@
-"""Independently verify the development export against the source CSV and proposal."""
+"""Independently verify a preparation export against the source CSV and proposal."""
 
 from __future__ import annotations
 
@@ -16,12 +16,16 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PROPOSAL = HERE.parent / "04_methodology/propose_methodology.md"
-OUT = ROOT / "data/processed/next_day/development"
+OUT = ROOT / "data/processed/next_day"
 SOURCE_SPEC = ROOT / "data/provenance_AI_assisted/sources.json"
 PARTICIPANT, DAY, TARGET_DAY = "Participant_ID", "Day_Number", "target_day"
 TARGET, ANXIETY = "Overall_Craving_Score", "Daily_Anxiety_Score"
 KEY = [PARTICIPANT, TARGET_DAY]
-CSV_FILES = ("features", "targets", "history_baselines", "kaggle_features", "fold_memberships")
+CSV_FILES = ("features", "targets", "history_baselines", "kaggle_features")
+STAGE_PERIODS = {
+    "development": (("Training", "training", 2, 20), ("Model-family validation", "model_family_validation", 21, 25)),
+    "test": (("Final test", "final_test", 26, 30),),
+}
 
 
 def require(condition, message):
@@ -32,6 +36,11 @@ def require(condition, message):
 
 def digest(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def text_digest(file):
+    """Recreate the manifest's UTF-8 text fingerprint with LF line endings."""
+    return hashlib.sha256(file.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
 
 
 def table_cells(proposal, title):
@@ -45,37 +54,50 @@ def quoted_columns(text):
     return re.findall(r"\x60([A-Za-z_][A-Za-z_0-9]*)\x60", text)
 
 
-def read_development_source(path, nominal):
-    """Read only days 1–25 into a DataFrame, retaining the source's text values."""
+def read_source(path, nominal, last_day, participants):
+    """Read through the stage's last day, retaining the source's text values."""
     buffer = io.StringIO(newline="")
     with path.open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
         writer = csv.DictWriter(buffer, fieldnames=reader.fieldnames)
         writer.writeheader()
-        writer.writerows(row for row in reader if int(row[DAY]) <= 25)
+        writer.writerows(row for row in reader if int(row[DAY]) <= last_day)
     buffer.seek(0)
     raw = pd.read_csv(buffer, dtype=dict.fromkeys([PARTICIPANT, *nominal], object),
                       keep_default_na=False, na_values=[""]).sort_values([PARTICIPANT, DAY])
     require(not raw.duplicated([PARTICIPANT, DAY]).any(), "Duplicate raw participant-day key")
     counts = raw.groupby(PARTICIPANT)[DAY].nunique()
-    require(len(counts) == 1000 and counts.eq(25).all() and raw[DAY].between(1, 25).all(),
-            "Development source must contain days 1–25 for all 1,000 participants")
+    require(len(counts) == participants and counts.eq(last_day).all() and raw[DAY].between(1, last_day).all(),
+            f"Expected days 1 through {last_day} for all {participants} participants")
     return raw
 
 
-def load_exports(directory, manifest):
-    """Check the byte fingerprints, row counts, and column order before comparison."""
-    expected_files = {f"{name}.csv" for name in CSV_FILES} | {"training_quality.json"}
-    require(set(manifest["files"]) == expected_files, "Unexpected development manifest inventory")
+def load_exports(directory, manifest, stage, nominal):
+    """Check the byte fingerprints and schema against the expected stage and types."""
+    csv_files = (*CSV_FILES, "fold_memberships") if stage == "development" else CSV_FILES
+    expected_files = {f"{name}.csv" for name in csv_files}
+    if stage == "development":
+        expected_files.add("training_quality.json")
+    require(set(manifest["files"]) == expected_files, f"Unexpected {stage} manifest inventory")
     for name, description in manifest["files"].items():
         require(digest(directory / name) == description["sha256"], f"SHA-256 mismatch in {name}")
 
     tables = {}
-    for name in CSV_FILES:
+    for name in csv_files:
         file = f"{name}.csv"
         spec = manifest["files"][file]
-        text_columns = {field["name"]: object for field in spec["columns"] if field["type"] == "string"}
-        observed = pd.read_csv(directory / file, dtype=text_columns, keep_default_na=False, na_values=[""])
+        dtypes = {}
+        for field in spec["columns"]:
+            column = field["name"]
+            expected_type = "number"
+            if column in (PARTICIPANT, "role", *nominal):
+                expected_type = "string"
+                dtypes[column] = object
+            elif column in (TARGET_DAY, "origin_day", "fold", "First_Pouch_Minutes") or "_count_" in column:
+                expected_type = "integer"
+                dtypes[column] = "Int64"
+            require(field["type"] == expected_type, f"Unexpected type for {file}.{column}: expected {expected_type}")
+        observed = pd.read_csv(directory / file, dtype=dtypes, keep_default_na=False, na_values=[""])
         require(len(observed) == spec["rows"], f"Row count mismatch in {file}")
         require(list(observed) == [col["name"] for col in spec["columns"]], f"Column order mismatch in {file}")
         tables[name] = observed
@@ -95,7 +117,7 @@ def history(raw, measure, counts):
     return pd.DataFrame(columns, index=raw.index)
 
 
-def expected_tables(raw, proposal):
+def expected_tables(raw, proposal, first, last):
     """Construct the observed labels and every predictor from separate origin and target rows."""
     profile, recent, psychology, habits = (
         quoted_columns(table_cells(proposal, name)[0])
@@ -104,7 +126,7 @@ def expected_tables(raw, proposal):
     measures, strength = recent[:-1], recent[-1]
     origin_keys = raw[[PARTICIPANT, DAY]].rename(columns={DAY: "origin_day"})
     origin_keys.insert(1, TARGET_DAY, raw[DAY] + 1)
-    eligible = raw[TARGET].notna().groupby(raw[PARTICIPANT]).cummax() & raw[DAY].lt(25)
+    eligible = raw[TARGET].notna().groupby(raw[PARTICIPANT]).cummax() & raw[DAY].between(first - 1, last - 1)
     keys = origin_keys.loc[eligible]
 
     # The profile is carried forward within a participant. Other daily columns use day t.
@@ -181,9 +203,12 @@ def compare_table(actual, expected, name):
     """Match exact keys and values, allowing for floating-point window arithmetic."""
     order = ["fold", "role", TARGET_DAY, PARTICIPANT] if name == "fold_memberships" else [TARGET_DAY, PARTICIPANT]
     require(not actual.duplicated(order).any(), f"Duplicate keys in {name}")
+    actual = actual.sort_values(order).reset_index(drop=True)
+    expected = expected.sort_values(order).reset_index(drop=True)
+    pd.testing.assert_frame_equal(actual[order], expected[order], check_dtype=False, check_exact=True,
+                                  obj=f"{name} keys")
     pd.testing.assert_frame_equal(
-        actual.sort_values(order).reset_index(drop=True),
-        expected.sort_values(order).reset_index(drop=True),
+        actual, expected,
         check_dtype=False, check_exact=False, atol=1e-7, rtol=1e-10, obj=name,
     )
 
@@ -212,41 +237,44 @@ def verify_quality(quality, tables):
                                            rtol=1e-10, atol=1e-7, err_msg=f"{name}.{feature}")
 
 
-def verify(directory):
-    """Compare the exported development stage with the current proposal and pinned raw file."""
+def verify(directory, stage="development"):
+    """Compare a stage export with the current proposal and pinned raw file."""
     proposal = PROPOSAL.read_text(encoding="utf-8")
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
     source = json.loads(SOURCE_SPEC.read_text(encoding="utf-8"))["csv"]
-    require(manifest["stage"] == "development" and manifest["target_days"] == [2, 25],
-            "Expected development target days 2–25")
+    periods = STAGE_PERIODS[stage]
+    first, last = periods[0][2], periods[-1][3]
+    require(manifest["stage"] == stage and manifest["target_days"] == [first, last],
+            f"Expected {stage} target days {first}–{last}")
     require(manifest["forecast_key"] == KEY and manifest["prediction_horizon_days"] == 1,
             "Unexpected forecast key or horizon")
     require(manifest["source_csv"] == source["path"]
             and digest(ROOT / source["path"]) == manifest["source_sha256"] == source["sha256"],
             "Source fingerprint differs from the pinned dataset")
-    require(digest(PROPOSAL) == manifest["protocol_sha256"]
-            and digest(HERE / "prepare.py") == manifest["preparation_sha256"],
+    require(manifest.get("text_hash_format") == "utf-8-lf"
+            and manifest["protocol"] == PROPOSAL.relative_to(ROOT).as_posix()
+            and text_digest(PROPOSAL) == manifest["protocol_sha256"]
+            and text_digest(HERE / "prepare.py") == manifest["preparation_sha256"],
             "Regenerate with the current proposal and preparation script")
 
     nominal = quoted_columns(table_cells(proposal, "31 daily measurements")[0].split("Treat ")[1])
-    raw = read_development_source(ROOT / source["path"], nominal)
-    tables = load_exports(directory, manifest)
-    expected, groups = expected_tables(raw, proposal)
-    expected["fold_memberships"], fold_definitions = expected_folds(proposal, expected["targets"])
+    raw = read_source(ROOT / source["path"], nominal, last, source["participants"])
+    tables = load_exports(directory, manifest, stage, nominal)
+    expected, groups = expected_tables(raw, proposal, first, last)
+    fold_definitions = []
+    if stage == "development":
+        expected["fold_memberships"], fold_definitions = expected_folds(proposal, expected["targets"])
     require(manifest["predictor_groups"] == groups, "Predictor lists differ from the proposal")
     require(manifest["counts"]["folds"] == fold_definitions, "Manifest fold details differ from the proposal")
     forecast_counts = expected["features"][TARGET_DAY].value_counts()
     outcome_counts = expected["targets"][TARGET_DAY].value_counts()
     daily = {str(day): {
-        "candidate_rows": raw[PARTICIPANT].nunique(),
+        "candidate_rows": source["participants"],
         "forecastable_rows": int(forecast_counts.get(day, 0)),
         "observed_targets": int(outcome_counts.get(day, 0)),
-    } for day in range(2, 26)}
+    } for day in range(first, last + 1)}
     require(daily == manifest["counts"]["daily"], "Manifest daily counts differ from the reconstructed data")
-    for phase, period, start, end in (
-        ("Training", "training", 2, 20),
-        ("Model-family validation", "model_family_validation", 21, 25),
-    ):
+    for phase, period, start, end in periods:
         cells = table_cells(proposal, phase)
         phase_counts = {field: sum(daily[str(day)][field] for day in range(start, end + 1))
                         for field in daily[str(start)]}
@@ -256,27 +284,31 @@ def verify(directory):
                 f"Manifest cohort totals differ for {phase}")
     for name, table in expected.items():
         compare_table(tables[name], table, name)
-    verify_quality(json.loads((directory / "training_quality.json").read_bytes()), tables)
-
-    folds = expected["fold_memberships"]
-    validation = folds.loc[folds.role.eq("validation"), KEY]
-    require(not validation.duplicated().any()
-            and len(validation) == manifest["counts"]["pooled_inner_validation_rows"],
-            "Expected distinct validation keys in the pooled folds")
-    return len(tables["features"]), len(tables["targets"]), len(validation)
+    validation_count = 0
+    if stage == "development":
+        verify_quality(json.loads((directory / "training_quality.json").read_bytes()), tables)
+        folds = expected["fold_memberships"]
+        validation = folds.loc[folds.role.eq("validation"), KEY]
+        require(not validation.duplicated().any(), "Expected distinct validation keys in the pooled folds")
+        validation_count = len(validation)
+    require(validation_count == manifest["counts"]["pooled_inner_validation_rows"],
+            "Unexpected pooled validation count")
+    return len(tables["features"]), len(tables["targets"]), validation_count
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--directory", type=Path, default=OUT, help="Development export directory")
+    parser.add_argument("--stage", choices=tuple(STAGE_PERIODS), default="development")
+    parser.add_argument("--directory", type=Path, help="Override the export directory for this stage.")
     args = parser.parse_args()
     try:
-        forecasts, outcomes, validation = verify(args.directory)
+        forecasts, outcomes, validation = verify(args.directory or OUT / args.stage, args.stage)
     except (AssertionError, KeyError, OSError, ValueError) as exc:
         parser.exit(1, f"Verification failed: {exc}\n")
-    print(f"Verified {forecasts:,} forecast keys, {outcomes:,} observed outcomes, "
-          f"and {validation:,} validation keys.")
-    print("All predictor values, historical baselines, fold memberships, and training summaries matched.")
+    print(f"Verified {args.stage}: {forecasts:,} forecast keys and {outcomes:,} observed outcomes.")
+    print("Predictors, outcomes, and historical baselines matched the source and proposal.")
+    if args.stage == "development":
+        print(f"Training summaries and {validation:,} validation keys matched.")
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ The verifier and notebook use the versions in [requirements.txt](requirements.tx
 | `fold_memberships.csv` | One row per fold, role, and key. Roles are `fit` and `validation`. The same key can appear in different folds. |
 | `history_baselines.csv` | The participant's last observed score and historical median through the forecast origin. |
 | `kaggle_features.csv` | The 49 inputs for the adapted Kaggle Ridge, on the same forecastable keys. |
-| `manifest.json` | Source, preparation, protocol, and output hashes, column types, ordered predictor lists, date ranges, and cohort and fold counts. |
+| `manifest.json` | Source and export byte hashes, normalized UTF-8/LF fingerprints of the preparation script and proposal, column types, predictor lists, date ranges, and counts. |
 | `training_quality.json` | Numeric bounds and quartiles, category counts, and missingness by target day for forecastable rows in days 2–20. |
 
 ## Verify a fresh export
@@ -41,7 +41,7 @@ Open [prepare_development.ipynb](prepare_development.ipynb) in Jupyter. It gener
 
 Select the model's ordered predictor list from the manifest. Read `Participant_ID` as text and join by participant and target day. For an inner fold, use its `fit` membership to select one predictor row and one observed target per key. Fit any imputer, encoder, scaler, and estimator on those rows. Missing predictors remain blank in the exported tables so preprocessing can learn from each fitting block independently.
 
-For validation, generate predictions for the forecastable rows in the fold's date block. Join those predictions to the observed outcomes and check that the scored keys match the fold's `validation` membership.
+For validation, generate predictions for the forecastable rows in the fold's date block. Join those predictions to the observed outcomes and check that the scored keys match the fold's `validation` membership. The notebook retains the fitting, forecast, and scoring keys and checks fitted numeric statistics, categorical modes and vocabularies, and missingness indicators. It also tests that a validation-only category produces zeros for that field's indicators.
 
 | Fold | Fitting target days | Fitting rows | Validation target days | Scored rows |
 | --- | --- | ---: | --- | ---: |
@@ -53,12 +53,22 @@ Days 2–20 contain **18,990 forecastable rows** and **18,789 observed outcomes*
 
 The tests cover exact lags with missing data, a zero outcome, participant boundaries, invariance to future data, fold membership, and repeatable output. The test-stage unit check uses synthetic data to confirm that an observation from day 26 can enter the forecast for day 27.
 
+| Methodology check | Evidence in this step |
+| --- | --- |
+| Cohort and data organization (§§1–2) | The verifier compares the expected schemas, key uniqueness, source fingerprints, cohort counts, and shifted observed outcomes. |
+| Temporal features and folds (§§2–3) | The verifier reconstructs the history windows and fold memberships. Unit tests perturb later values and check separate participant histories. |
+| Fitting-only preprocessing (§§2–3) | The notebook recalculates the fitted statistics and checks how the fitted transforms handle a validation-only category and missing value. |
+| Comparable Kaggle inputs (§4) | The verifier rebuilds the 49 predictors and checks that the adapted benchmark uses the same forecast keys. |
+
+The trial fits and performance comparisons described in the proposal belong to the modeling stage. The preparation checks cover the data and transformations that feed those runs.
+
 ## Prepare the final test after model selection
 
 Once the model, settings, and evaluation rules are frozen, generate the separate files for target days 26–30.
 
 ```powershell
 python work/andres/05_data_preparation/prepare.py --stage test
+python work/andres/05_data_preparation/verify_preparation.py --stage test
 ```
 
-The test stage writes to `data/processed/next_day/test/`. Save the keyed forecasts before joining the observed targets for scoring. See the [final evaluation procedure](../04_methodology/propose_methodology.md#5-final-evaluation-and-report-evidence).
+The test stage writes to `data/processed/next_day/test/`. The verifier reconstructs its predictors and outcomes from the source and checks the expected 5,000 forecast keys and 4,930 scoring keys. Save the keyed forecasts before joining the observed targets for scoring. See the [final evaluation procedure](../04_methodology/propose_methodology.md#5-final-evaluation-and-report-evidence).

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "validation_forecast_keys": 5000,
+  "validation_scored_keys": 4932,
+  "fit_keys": 18789,
+  "methods": 7,
+  "overall_mae_and_delta_pairs": 7,
+  "daily_mae_and_delta_pairs": 35,
+  "training_mean_persistence_and_historical_median_recomputed_from_raw": true,
+  "fit_warning_count": 0
+}

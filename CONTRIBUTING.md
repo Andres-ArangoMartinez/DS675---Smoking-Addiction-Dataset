@@ -19,6 +19,6 @@ GitHub Desktop can handle these steps; detailed Git commands are not required to
 | [results/](results/README.md) | Recorded experiments and shared comparison outputs |
 | [report/](report/README.md) | Official report writing in separate LaTeX section files |
 
-Coordinate one editor at a time for each notebook or report section. Use the common dataset under `data/` and shared preparation/evaluation code; avoid competing copies. Inspect changed files before sharing so credentials, large temporary outputs, and local data stay out of Git.
+Coordinate one editor at a time for each notebook or report section. Use the [shared development tables](data/processed/next_day/development/) and the preparation and evaluation rules in the [approved methodology](docs/methodology.md). Record the data manifest for each run. Inspect changed files before sharing so credentials, large temporary outputs, and local data stay out of Git.
 
-Use the [methodology overview](docs/methodology.md) for the current experiment design, the [decision log](docs/decisions.md) for consequential agreements, and the [contribution record](docs/contributions.md) for completed work with evidence. Attribute external methods and adapted code where used, including source, version, and license conditions.
+Use the [work plan](docs/work_plan.md) for the execution order, the [decision log](docs/decisions.md) for consequential agreements, and the [contribution record](docs/contributions.md) for completed work with evidence. Attribute external methods and adapted code where used, including source, version, and license conditions.

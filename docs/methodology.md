@@ -8,15 +8,16 @@ Kate Sazonova proposed the target, feature-group comparison, model families, and
 
 ## Proposed experimental protocol
 
-The [current methodology proposal](../work/andres/04_methodology/propose_methodology.md) is the detailed specification for review. It defines the fitting and scoring cohorts, exact predictor columns, history windows, missing-data handling, tuning, and test evaluation. The following links point to each decision in context.
+The [current methodology proposal](../work/andres/04_methodology/propose_methodology.md) specifies the data layout, fitting and scoring cohorts, predictor definitions, tuning, training checks, and final test.
 
 | Part of the experiment | Proposed approach |
 | --- | --- |
 | [Forecast cohort and split](../work/andres/04_methodology/propose_methodology.md#1-forecast-cohort-and-chronological-split) | Use Kaggle version 1. Day 1 supplies history, with target days 2–20 for training, 21–25 for validation, and 26–30 for final testing. Use common eligible participant–day rows. |
-| [Predictors and preprocessing](../work/andres/04_methodology/propose_methodology.md#2-predictors-and-preprocessing) | Align inputs through day *t* with the target on day *t + 1*. Fit preprocessing on fitting rows only. |
-| [Model selection and feature comparisons](../work/andres/04_methodology/propose_methodology.md#3-model-selection-and-feature-comparisons) | Use expanding-window folds to tune Ridge, Random Forest, and XGBoost on the reference predictors. Select one family on chronological validation and use its settings across the four feature variants. |
-| [Kaggle comparison](../work/andres/04_methodology/propose_methodology.md#4-kaggle-comparison-under-the-same-forecast-protocol) | Adapt Nugroho's fixed Ridge to the team's one-day horizon, fitting and scoring rows, and metrics. |
-| [Final evaluation and evidence](../work/andres/04_methodology/propose_methodology.md#5-final-evaluation-and-report-evidence) | Compare with the training mean and persistence. Report MAE, RMSE, R², and paired participant-level intervals for the differences in MAE between feature sets. |
+| [Data organization and preprocessing](../work/andres/04_methodology/propose_methodology.md#2-data-organization-predictors-and-preprocessing) | Keep separate development and test tables for predictors and observed outcomes keyed by participant and target day. The fold membership table references development rows. Fit imputation, encoding, and Ridge scaling within each fold. |
+| [Model selection and feature comparisons](../work/andres/04_methodology/propose_methodology.md#3-model-selection-and-feature-comparisons) | Tune on three expanding-window folds within days 2–20 using pooled MAE over 9,888 held-out rows. Select one family on days 21–25 and use its settings across the four feature variants. [Runnable fold example](../work/andres/04_methodology/propose_methodology.md#building-the-fold-memberships) |
+| [Training checks](../work/andres/04_methodology/propose_methodology.md#training-checks) | Verify keys, dates, history windows, and fitting-only preprocessing. Run a trial fit in fold 1 before tuning, then require complete, finite predictions on the expected keys and recalculate the errors. |
+| [Kaggle comparison](../work/andres/04_methodology/propose_methodology.md#4-kaggle-comparison-under-the-same-forecast-protocol) | Align the predictor blocks from Nugroho's fixed Ridge to the end of the preceding day and apply the same fitting and scoring rules as the team variants. |
+| [Final evaluation and evidence](../work/andres/04_methodology/propose_methodology.md#5-final-evaluation-and-report-evidence) | Compare with the training mean, persistence, and the participant's historical median. Report MAE, RMSE, R², and paired participant-level intervals for the changes in MAE. |
 
 ## Comparison with Kaggle work
 

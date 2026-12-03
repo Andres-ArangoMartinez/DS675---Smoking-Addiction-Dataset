@@ -258,6 +258,6 @@ data-generation mechanism.
 
 The standalone script exports tables/report; the notebook additionally generates
 figures. These are the default output paths; a fresh `audit.py --output` run uses
-the selected directory instead. The common raw CSV is tracked, while ignore rules
-apply to new raw/processed files as explained in [data/README.md](../../../../data/README.md).
+the selected directory instead. The [data guide](../../../../data/README.md) explains
+the tracked raw CSV, the shared development export, and ignore rules for local copies.
 This audit and the provenance verifier leave the raw dataset unchanged.

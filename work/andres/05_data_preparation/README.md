@@ -1,20 +1,19 @@
 # Data preparation for the next-day forecast
 
-This step builds the working tables for the supervised regression experiment. Each forecast is identified by `(Participant_ID, target_day)` and uses measurements through `origin_day = target_day - 1`. The [methodology proposal](../04_methodology/propose_methodology.md) defines the predictor groups, folds, and evaluation. The [source record](../../../data/provenance_AI_assisted/sources.json) identifies the Kaggle CSV and its SHA-256.
+This step builds the working tables for the supervised regression experiment. Each forecast is identified by `(Participant_ID, target_day)` and uses measurements through `origin_day = target_day - 1`. The [approved methodology](../04_methodology/propose_methodology.md) defines the predictor groups, folds, and evaluation. The [source record](../../../data/provenance_AI_assisted/sources.json) identifies the Kaggle CSV and its SHA-256.
 
 ## Generate the development tables
 
-Run from the repository root using Python 3.10 or later. The preparation uses the standard library.
+Run from the repository root with the [tracked CSV](../../../data/raw/Nicotine_Craving_Anxiety_Dynamics_30Days.csv) in place. The generator uses the standard library and supports Python 3.10 or later. Use Python 3.14.4 with the versions in [requirements.txt](requirements.txt) to reproduce the verified export and execute the verifier and notebook. The manifest records the Python version. Use a fresh output directory when comparing runs across interpreter versions.
 
 ```powershell
+python -m pip install -r work/andres/05_data_preparation/requirements.txt
 python work/andres/05_data_preparation/prepare.py
 python work/andres/05_data_preparation/verify_preparation.py
 python -m unittest discover -s work/andres/05_data_preparation -v
 ```
 
-[prepare.py](prepare.py) checks the source SHA-256, the CSV structure and types, and the unique participant–day keys before building histories. The development stage uses data through day 25 and writes to `data/processed/next_day/development/`. Generated data stay local under the repository's ignore rules. A rerun verifies an identical output directory.
-
-The verifier and notebook use the versions in [requirements.txt](requirements.txt), tested with Python 3.14.4. Install these in your project environment with `python -m pip install -r work/andres/05_data_preparation/requirements.txt`.
+[prepare.py](prepare.py) checks the source SHA-256, the CSV structure and types, and the unique participant–day keys before building histories. The development stage uses data through day 25. Use the verified tables under [`data/processed/next_day/development/`](../../../data/processed/next_day/development/) for all team experiments in this stage. The generator creates the export if it is missing and verifies an identical export on rerun. Save new verification runs to a separate directory.
 
 | File | Use |
 | --- | --- |
@@ -23,12 +22,14 @@ The verifier and notebook use the versions in [requirements.txt](requirements.tx
 | `fold_memberships.csv` | One row per fold, role, and key. Roles are `fit` and `validation`. The same key can appear in different folds. |
 | `history_baselines.csv` | The participant's last observed score and historical median through the forecast origin. |
 | `kaggle_features.csv` | The 49 inputs for the adapted Kaggle Ridge, on the same forecastable keys. |
-| `manifest.json` | Source and export byte hashes, normalized UTF-8/LF fingerprints of the preparation script and proposal, column types, predictor lists, date ranges, and counts. |
+| `manifest.json` | Source and export byte hashes, normalized UTF-8/LF fingerprints of the preparation script and approved protocol, column types, predictor lists, date ranges, and counts. |
 | `training_quality.json` | Numeric bounds and quartiles, category counts, and missingness by target day for forecastable rows in days 2–20. |
 
 ## Verify a fresh export
 
-[verify_preparation.py](verify_preparation.py) reads the proposal's predictor-group rows and fold definitions, then reconstructs the tables from the raw CSV with pandas. It checks each value and key against the export, including the exact-day lags, participant-specific windows, shifted outcomes, historical baselines, and Kaggle feature formulas. It also checks the file hashes, date ranges, cohort and fold counts, and training summaries. A fresh export can be verified in a separate folder.
+**Verified on December 3, 2026.** A clean export and the notebook produced seven byte-identical development files on Python 3.14.4. The independent verifier matched 23,990 forecast keys, 23,721 observed outcomes, and 9,888 distinct inner validation scoring keys. All seven preparation tests passed, including the synthetic checks for the test stage. [Source revision used for the run](https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/tree/9d45a246e25862866d0e0cae20871b7d6681145b/work/andres/05_data_preparation)
+
+[verify_preparation.py](verify_preparation.py) reads the protocol's predictor-group rows and fold definitions, then reconstructs the tables from the raw CSV with pandas. It checks each value and key against the export, including the exact-day lags, participant-specific windows, shifted outcomes, historical baselines, and Kaggle feature formulas. It also checks the file hashes, date ranges, cohort and fold counts, and training summaries. Choose an unused output root to verify a fresh export in a separate folder.
 
 ```powershell
 python work/andres/05_data_preparation/prepare.py --output-root tmp/preparation_check
@@ -37,7 +38,19 @@ python work/andres/05_data_preparation/verify_preparation.py --directory tmp/pre
 
 ## Use the tables for training
 
-Open [prepare_development.ipynb](prepare_development.ipynb) in Jupyter. It generates and independently verifies the development export, loads the keyed tables, and demonstrates fitting a separate preprocessor in each fold. The CSV inspection and `X`/`y` selection adapt `regression_lab.ipynb` (cells 4, 12, and 24). The pipeline and fold loop adapt `gridsearch.ipynb` (cells 12 and 15). Both references are in `ML NJIT/Notebooks`. The adaptations use chronological keys and learn preprocessing only from the fitting rows.
+Open [prepare_development.ipynb](prepare_development.ipynb) in Jupyter. It generates and independently verifies the development export, loads the keyed tables, and demonstrates fitting a separate preprocessor in each fold. The CSV preview, scaling, and explicit `X`/`y` selection adapt `regression_lab.ipynb` (one-based cells 4, 12, and 24, respectively). The pipeline and fold loop adapt `gridsearch.ipynb` (cells 12 and 15). These local DS675 course notebooks in `ML NJIT/Notebooks` are attribution references. The adapted workflow uses chronological keys and learns preprocessing from the fitting rows.
+
+With the pinned dependencies installed, you can also execute the notebook from the repository root with Python:
+
+```powershell
+@'
+from nbclient import NotebookClient
+import nbformat
+
+notebook = nbformat.read("work/andres/05_data_preparation/prepare_development.ipynb", as_version=4)
+NotebookClient(notebook, kernel_name="python3", timeout=150).execute()
+'@ | python -
+```
 
 Select the model's ordered predictor list from the manifest. Read `Participant_ID` as text and join by participant and target day. For an inner fold, use its `fit` membership to select one predictor row and one observed target per key. Fit any imputer, encoder, scaler, and estimator on those rows. Missing predictors remain blank in the exported tables so preprocessing can learn from each fitting block independently.
 
@@ -60,7 +73,7 @@ The tests cover exact lags with missing data, a zero outcome, participant bounda
 | Fitting-only preprocessing (§§2–3) | The notebook recalculates the fitted statistics and checks how the fitted transforms handle a validation-only category and missing value. |
 | Comparable Kaggle inputs (§4) | The verifier rebuilds the 49 predictors and checks that the adapted benchmark uses the same forecast keys. |
 
-The trial fits and performance comparisons described in the proposal belong to the modeling stage. The preparation checks cover the data and transformations that feed those runs.
+Use these verified tables for the trial fits and comparisons in the [execution plan](../../../docs/work_plan.md). Record the shared manifest revision or hash alongside predictions and metrics.
 
 ## Prepare the final test after model selection
 
@@ -71,4 +84,4 @@ python work/andres/05_data_preparation/prepare.py --stage test
 python work/andres/05_data_preparation/verify_preparation.py --stage test
 ```
 
-The test stage writes to `data/processed/next_day/test/`. The verifier reconstructs its predictors and outcomes from the source and checks the expected 5,000 forecast keys and 4,930 scoring keys. Save the keyed forecasts before joining the observed targets for scoring. See the [final evaluation procedure](../04_methodology/propose_methodology.md#5-final-evaluation-and-report-evidence).
+The test stage writes to the local, Git-ignored `data/processed/next_day/test/` directory. The verifier reconstructs its predictors and outcomes from the source and checks the expected 5,000 forecast keys and 4,930 scoring keys. Save the keyed forecasts before joining the observed targets for scoring. See the [final evaluation procedure](../04_methodology/propose_methodology.md#5-final-evaluation-and-report-evidence).

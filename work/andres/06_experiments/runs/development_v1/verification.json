@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "candidates": 29,
+  "candidate_fold_metrics": 87,
+  "inner_scored_keys": 9888,
+  "validation_forecast_keys": 5000,
+  "validation_scored_keys": 4932,
+  "by_day_rows": 20,
+  "development_selected_family": "ridge",
+  "mae_rmse_r2_and_deltas": "independently recalculated",
+  "validation_target_days": [
+    21,
+    25
+  ],
+  "test_evaluation_performed": false
+}

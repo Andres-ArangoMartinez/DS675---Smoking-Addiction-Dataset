@@ -1,0 +1,12 @@
+# Individual development run. Tested on Python 3.14.4, Windows x64.
+numpy==2.4.4
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.5.3
+threadpoolctl==3.6.0
+python-dateutil==4.0.0
+narwhals==2.30.0
+tzdata==2026.3; sys_platform == "win32"
+xgboost-cpu==3.4.1; sys_platform in "win32,linux" and platform_machine in "AMD64,x86_64"
+xgboost==3.4.1; sys_platform not in "win32,linux" or platform_machine not in "AMD64,x86_64"

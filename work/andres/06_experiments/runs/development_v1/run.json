@@ -1,0 +1,484 @@
+{
+  "stage": "individual_development",
+  "python": "3.14.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dependencies": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0",
+    "python-dateutil": "4.0.0",
+    "narwhals": "2.30.0",
+    "xgboost": "3.4.1"
+  },
+  "manifest_sha256": "ad985692075f55410f611c52f4eaa38ca9820a3554deaa49a440bd93a1a786ca",
+  "raw_sha256": "7218b9c5925d3c4b69ef7dc0153861778f8a9e4deb67dfa5a7242c7a0d13b907",
+  "protocol_sha256": "169facbce78bad103622975c469e28e7a1f28695abfd10714d4d29c272d374d3",
+  "runner_sha256_utf8_lf": "921c6b37bd591445c276d07c70a0aa7842dce259803cf10dd02d0d7f9275007c",
+  "environment_sha256_utf8_lf": "857a6ec84882768572103b67eaf07496a50012a09e462a1134ad20df0a7a5d16",
+  "predictor_groups": {
+    "reference": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg"
+    ],
+    "add_psychology": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg",
+      "Daily_Anxiety_Score",
+      "Perceived_Stress_Score",
+      "Mood_Score",
+      "Irritability_Score",
+      "Restlessness_Score"
+    ],
+    "add_habits": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg",
+      "Sleep_Duration_Hours",
+      "Sleep_Quality_Score",
+      "Caffeine_Intake_mg",
+      "Exercise_Minutes",
+      "Screen_Time_Hours",
+      "Social_Interaction_Hours"
+    ],
+    "add_both": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg",
+      "Daily_Anxiety_Score",
+      "Perceived_Stress_Score",
+      "Mood_Score",
+      "Irritability_Score",
+      "Restlessness_Score",
+      "Sleep_Duration_Hours",
+      "Sleep_Quality_Score",
+      "Caffeine_Intake_mg",
+      "Exercise_Minutes",
+      "Screen_Time_Hours",
+      "Social_Interaction_Hours"
+    ]
+  },
+  "seed": 42,
+  "candidate_lists": {
+    "ridge": [
+      {
+        "alpha": 0.01
+      },
+      {
+        "alpha": 0.1
+      },
+      {
+        "alpha": 1
+      },
+      {
+        "alpha": 10
+      },
+      {
+        "alpha": 100
+      }
+    ],
+    "random_forest": [
+      {
+        "n_estimators": 100,
+        "max_depth": 10,
+        "min_samples_leaf": 1,
+        "max_features": 1.0
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 5,
+        "min_samples_leaf": 1,
+        "max_features": 1.0
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "min_samples_leaf": 10,
+        "max_features": 1.0
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "min_samples_leaf": 5,
+        "max_features": 1.0
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 20,
+        "min_samples_leaf": 5,
+        "max_features": 0.6
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 5,
+        "min_samples_leaf": 10,
+        "max_features": 0.6
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 5,
+        "min_samples_leaf": 10,
+        "max_features": 1.0
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 5,
+        "min_samples_leaf": 5,
+        "max_features": 1.0
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 5,
+        "min_samples_leaf": 5,
+        "max_features": 1.0
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "min_samples_leaf": 10,
+        "max_features": 1.0
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 20,
+        "min_samples_leaf": 5,
+        "max_features": 1.0
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 5,
+        "min_samples_leaf": 5,
+        "max_features": 0.6
+      }
+    ],
+    "xgboost": [
+      {
+        "n_estimators": 200,
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "reg_lambda": 1
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.1,
+        "reg_lambda": 10
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.03,
+        "reg_lambda": 1
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "reg_lambda": 1
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "reg_lambda": 10
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "reg_lambda": 10
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.03,
+        "reg_lambda": 1
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "reg_lambda": 1
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.1,
+        "reg_lambda": 1
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "reg_lambda": 10
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "reg_lambda": 1
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 6,
+        "learning_rate": 0.03,
+        "reg_lambda": 10
+      }
+    ]
+  },
+  "fixed_settings": {
+    "random_forest": {
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "xgboost": {
+      "objective": "reg:squarederror",
+      "tree_method": "hist",
+      "device": "cpu",
+      "random_state": 42,
+      "n_jobs": 1
+    }
+  },
+  "effective_defaults": {
+    "ridge": {
+      "alpha": 1.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "random_forest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "xgboost": {
+      "objective": "reg:squarederror",
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": null,
+      "device": "cpu",
+      "early_stopping_rounds": null,
+      "enable_categorical": true,
+      "eval_metric": null,
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": null,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": null,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": "NaN",
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": null,
+      "n_jobs": 1,
+      "num_parallel_tree": null,
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": null,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": null
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "fit_target_days": [
+        2,
+        10
+      ],
+      "fit_rows": 8901,
+      "validation_target_days": [
+        11,
+        13
+      ],
+      "validation_rows": 2964
+    },
+    {
+      "fold": 2,
+      "fit_target_days": [
+        2,
+        13
+      ],
+      "fit_rows": 11865,
+      "validation_target_days": [
+        14,
+        16
+      ],
+      "validation_rows": 2960
+    },
+    {
+      "fold": 3,
+      "fit_target_days": [
+        2,
+        16
+      ],
+      "fit_rows": 14825,
+      "validation_target_days": [
+        17,
+        20
+      ],
+      "validation_rows": 3964
+    }
+  ],
+  "selected_per_family": {
+    "ridge": {
+      "candidate": "ridge_03",
+      "order": 3,
+      "settings": {
+        "alpha": 1
+      },
+      "inner_pooled_mae": 0.5273630527377463
+    },
+    "random_forest": {
+      "candidate": "random_forest_08",
+      "order": 8,
+      "settings": {
+        "n_estimators": 100,
+        "max_depth": 5,
+        "min_samples_leaf": 5,
+        "max_features": 1.0
+      },
+      "inner_pooled_mae": 0.5295384012680165
+    },
+    "xgboost": {
+      "candidate": "xgboost_09",
+      "order": 9,
+      "settings": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.1,
+        "reg_lambda": 1
+      },
+      "inner_pooled_mae": 0.5294049733761444
+    }
+  },
+  "development_selected_family": "ridge",
+  "output_sha256": {
+    "candidate_folds.csv": "d87ee68e83d2d3b75a82900e36601e259a3a6d5e180b97b626063e72c5ca50cb",
+    "candidate_summary.csv": "9b5683abd5bf236d71de791103abf73a8ca9306d5f364dd0480ccf03b4c4de88",
+    "family_validation.csv": "1ab0e3f82c6bbfcde788f23b75526492fd97827a12fc1de8e0db41f3dbe41b2e",
+    "feature_validation.csv": "bbd7b62340c97f91598fd5e358ef5d35491f62122991fbb85a7da523dfce986c",
+    "preprocessing_checks.json": "5e95bd2a1340a4f0cd12e71f36e651a5a07ef44638e8257f4f6217a6e462d59c",
+    "tmp/inner_predictions.csv": "0dd10415256687fd51edd6373a8b94b9f70e2d0ff740821f0ad60072eb0f0fba",
+    "tmp/validation_predictions.csv": "38c57896f47f882d05306cc797db0db157ab81cb8798159f8521713e5a8cc7a4",
+    "validation_by_day.csv": "dd7e89cdaf96b64c9d8aeaed424a5d5918189912dc68ac71c3d4056904107471"
+  }
+}

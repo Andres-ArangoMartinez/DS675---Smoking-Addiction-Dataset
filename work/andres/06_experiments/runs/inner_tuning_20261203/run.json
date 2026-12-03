@@ -1,0 +1,41 @@
+{
+  "stage": "inner_tuning",
+  "candidate_count": 29,
+  "candidate_fold_fits": 87,
+  "scored_rows_per_candidate": 9888,
+  "top_per_family": [
+    {
+      "rank": 1,
+      "candidate": "ridge_03",
+      "family": "ridge",
+      "order": 3,
+      "scored_rows": 9888,
+      "pooled_mae": 0.5273630527377463
+    },
+    {
+      "rank": 1,
+      "candidate": "random_forest_08",
+      "family": "random_forest",
+      "order": 8,
+      "scored_rows": 9888,
+      "pooled_mae": 0.5295384012680165
+    },
+    {
+      "rank": 1,
+      "candidate": "xgboost_09",
+      "family": "xgboost",
+      "order": 9,
+      "scored_rows": 9888,
+      "pooled_mae": 0.5294049733761444
+    }
+  ],
+  "runner_sha256_utf8_lf": "e19dcb0ab46f08d2acf2cb157938419f86a8c127038f508ebd6f528563f87a00",
+  "shared_experiment_sha256_utf8_lf": "921c6b37bd591445c276d07c70a0aa7842dce259803cf10dd02d0d7f9275007c",
+  "requirements_sha256_utf8_lf": "857a6ec84882768572103b67eaf07496a50012a09e462a1134ad20df0a7a5d16",
+  "output_sha256": {
+    "candidate_folds.csv": "d87ee68e83d2d3b75a82900e36601e259a3a6d5e180b97b626063e72c5ca50cb",
+    "candidate_plan.json": "411738e0ea0676406cbac3aa9be9cd9315a4a11bd608236486d9b06ef58deb76",
+    "candidate_rankings.csv": "a3e02c0cb45ad8c25ec78f7255e799e0af8170bcfc7264e324875f9759ddbde3",
+    "tmp/inner_predictions.csv": "0dd10415256687fd51edd6373a8b94b9f70e2d0ff740821f0ad60072eb0f0fba"
+  }
+}

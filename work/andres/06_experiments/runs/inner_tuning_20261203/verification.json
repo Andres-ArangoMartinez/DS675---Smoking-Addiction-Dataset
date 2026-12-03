@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "candidate_count": 29,
+  "candidate_fold_fits": 87,
+  "scored_rows_per_candidate": 9888,
+  "warning_rows": 0,
+  "training_mae_matches_previous_run": 87,
+  "independently_recalculated_validation_maes": 87,
+  "independently_recalculated_pooled_maes": 29,
+  "top_per_family": [
+    {
+      "family": "ridge",
+      "candidate": "ridge_03",
+      "pooled_mae": 0.5273630527377463
+    },
+    {
+      "family": "random_forest",
+      "candidate": "random_forest_08",
+      "pooled_mae": 0.5295384012680165
+    },
+    {
+      "family": "xgboost",
+      "candidate": "xgboost_09",
+      "pooled_mae": 0.5294049733761444
+    }
+  ]
+}

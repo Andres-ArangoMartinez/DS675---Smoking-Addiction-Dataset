@@ -1,8 +1,19 @@
-# Ignore new local raw and derived files. The canonical CSV is already tracked.
+# Keep the canonical raw CSV and the shared development export. Ignore other data copies.
 /data/raw/*
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
+!/data/processed/next_day/
+/data/processed/next_day/*
+!/data/processed/next_day/development/
+/data/processed/next_day/development/*
+!/data/processed/next_day/development/features.csv
+!/data/processed/next_day/development/targets.csv
+!/data/processed/next_day/development/fold_memberships.csv
+!/data/processed/next_day/development/history_baselines.csv
+!/data/processed/next_day/development/kaggle_features.csv
+!/data/processed/next_day/development/manifest.json
+!/data/processed/next_day/development/training_quality.json
 
 # Python environments and caches
 .venv/

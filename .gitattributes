@@ -4,3 +4,7 @@
 # Preserve the exact source bytes used by the provenance checks.
 /data/raw/Nicotine_Craving_Anxiety_Dynamics_30Days.csv -text
 /data/provenance_AI_assisted/evidence/kaggle_metadata_20261116.json -text
+
+# Keep manifest hashes reproducible across Git checkouts.
+/data/processed/next_day/development/*.csv -text
+/data/processed/next_day/development/*.json -text

@@ -10,17 +10,17 @@ Adding daily habits reduced MAE by **0.000032 craving-score points** from the pr
 
 - The four feature sets used the previously selected `Ridge(alpha=1)` (`ridge_03`). Each preprocessor learned from the predictors on the **18,789 fitting rows with observed outcomes on target days 2–20**. Each method generated **5,000 forecasts** for days 21–25 and used the same **4,932 scored participant–day keys**. The fitting code applies numerical median imputation and scaling, categorical mode imputation and one-hot encoding, and numerical missingness indicators. [Exact run settings and output hashes](run.json) · [Inner-fold rankings](../inner_tuning_20261203/candidate_rankings.csv) · [Family selection](../development_v1/family_validation.csv) · [Pinned environment](../../requirements.txt) · [Preprocessing code](../../run_development.py)
 - The training mean comes from days 2–20. Persistence uses the participant’s last observed score through the forecast origin. The historical median uses the participant’s observed scores through that same cutoff. [Approved protocol](../../../04_methodology/propose_methodology.md#5-final-evaluation-and-report-evidence) · [Benchmark reconstruction from raw data](verification.json)
-- The standard-library verifier joined the local forecast CSV to the published outcomes by `Participant_ID` and `target_day`. It recalculated MAE, RMSE, R², and the MAE change relative to the reference for each method overall and on each of the five days. All 42 method-by-period results matched within `1e-12` in absolute difference. MAE and RMSE are in craving-score points. A positive MAE change means the method lowered error. [Independent values and input hashes](metrics_verification.json) · [Saved local forecasts](tmp/validation_predictions.csv) · [Keyed outcomes](../../../../../data/processed/next_day/development/targets.csv) · [Data manifest](../../../../../data/processed/next_day/development/manifest.json)
+- The standard-library verifier joined the local forecast CSV to the published outcomes by `Participant_ID` and `target_day`. It recalculated MAE, RMSE, R², and the MAE change relative to the reference for each method overall and on each of the five days. All 42 method-by-period results matched within `1e-12` in absolute difference. MAE and RMSE are in craving-score points. A positive MAE change means the method lowered error. [Independent values and input hashes](metrics_verification.json) · [Forecast regeneration commands](#reproduction-commands) · [Keyed outcomes](../../../../../data/processed/next_day/development/targets.csv) · [Data manifest](../../../../../data/processed/next_day/development/manifest.json)
 
 ## Reproduction commands
 
-From `work\andres`, recalculate the metrics from this run’s saved forecasts with Python 3.14.4.
+Run these commands from `work\andres`. The forecast CSV stays in the run’s local `tmp/` directory. With the original forecasts present, recalculate the metrics with Python 3.14.4.
 
 ```powershell
 py -3.14 -B 06_experiments/verify_feature_comparison.py --run-id feature_comparison_20261203
 ```
 
-To regenerate the forecasts and scoring tables in a fresh run directory, use the pinned environment and the recorded selection.
+In a fresh checkout, use the pinned environment and recorded model selection to regenerate the forecasts and verify their scores in a new run directory.
 
 ```powershell
 py -3.14 -m venv 06_experiments/.venv

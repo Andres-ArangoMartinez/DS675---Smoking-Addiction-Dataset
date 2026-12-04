@@ -4,6 +4,16 @@ This experiment follows the agreed next-day craving task and the approved develo
 
 See the [development findings](findings.md) for the model and predictor comparisons and the [independent check](runs/development_v1/verification.json) for the scored keys and reproducibility evidence.
 
+## Shared versus individual Ridge models
+
+The [participant comparison](runs/participant_ridge_20261203/review.md) compares a single shared Ridge with one Ridge per sampled participant and the historical-median baseline. It reports MAE per participant and gives each participant equal weight in the group means.
+
+With the pinned environment below, reproduce the comparison using a new run ID.
+
+```powershell
+& $expPython -B work/andres/06_experiments/run_participant_ridge.py --run-id participant_ridge_reproduction
+```
+
 ## Reproduce from the repository root
 
 Use Python 3.14.4. The original run used Windows x64 and the pinned CPU environment. The command verifies the shared export with the preparation verifier and reads the development tables and features as published. [Dependencies](requirements.txt) · [Shared input manifest](../../../data/processed/next_day/development/manifest.json)

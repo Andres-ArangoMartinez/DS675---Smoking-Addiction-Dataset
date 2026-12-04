@@ -6,7 +6,7 @@ The group will forecast `Overall_Craving_Score` one day ahead for previously obs
 
 ## Approved methodology
 
-The team approved the [Milestone 4 methodology](../work/andres/04_methodology/propose_methodology.md) and is executing it. The [shared development export](../data/processed/next_day/development/) provides the common inputs for training, tuning, and model-family validation. The approved protocol reserves target days 26–30 for the final evaluation after settings and scoring rules are frozen. [Methodology overview](methodology.md) · [Work plan](work_plan.md)
+The repository recorded the methodology as approved on December 3, 2026. The approved text is the version of the detailed protocol at commit `cd2f1c5`. It uses the shared development export for training, tuning, and model-family validation, and reserves target days 26–30 for final evaluation after settings and scoring rules are frozen. [Approval record](https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/commit/a9c8365772d4b32f0aa37aebf58f7725989e1063) · [Pinned protocol](https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/cd2f1c55c356ebd809c86c8aacb233efb3e3ed03/work/andres/04_methodology/propose_methodology.md) · [Shared development export](../data/processed/next_day/development/) · [Methodology overview](methodology.md)
 
 ## Recording later decisions
 

@@ -12,7 +12,7 @@ Eight methods issued forecasts on days 26–30 and scored the same 4,930 observe
 
 | What to find | Location |
 | --- | --- |
-| Report, build commands, and section-level evidence | [Report guide](report/README.md) |
+| Report, build commands, and section-level evidence | [Read the report (PDF)](report/main.pdf) · [Build guide](report/README.md) |
 | Rubric and evidence for the reported claims | [Milestone 4 rubric](docs/Rubric.md) · [Evidence review](docs/evidence_review.md) |
 | Source data, descriptive audit, and provenance | [Data guide](data/README.md) · [Dataset description](work/andres/02_dataset_description/dataset_description.md) · [Executable audit](work/andres/02_dataset_description/dataset_audit_AI_assisted/README.md) |
 | Predictor definitions, fitting, and evaluation | [Approved methodology](docs/methodology.md) · [Prepared development tables](data/processed/next_day/development/) · [Preparation guide](work/andres/05_data_preparation/README.md) |

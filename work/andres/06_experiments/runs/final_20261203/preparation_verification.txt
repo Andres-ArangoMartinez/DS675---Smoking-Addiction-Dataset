@@ -1,0 +1,2 @@
+Verified test: 5,000 forecast keys and 4,930 observed outcomes.
+Predictors, outcomes, and historical baselines matched the source and proposal.

@@ -1,0 +1,30 @@
+{
+  "scored_at_utc": "2026-12-04T04:58:16.317851+00:00",
+  "configuration_sha256": "b75fa9e3ac469142caa142c65073d4861327dd821178fc4400485aa80f05d986",
+  "forecast_record_sha256": "47130bf734826f591dcec33d42029dec1041e090b66b179d9f210b523fc2dd55",
+  "forecast_sha256": "57aefab7880a3940d84aef2687a5297d79edcf100203fe079eb02d5ee824e2bd",
+  "test_manifest_sha256": "3ca6448873b5a203962f63736fc3880af8662da12adcebb5989dcba2ae2dbbff",
+  "outcomes_sha256": "a3ea8542421e02f96e7d9ddaa69f6a927dd3ec3270361e7f56e7141fc5d02144",
+  "scored_key_sha256": "14431a8f71487f5c50a7bf9feda0958605f2896a87be4e25f55a5fee07ece559",
+  "forecast_rows_per_method": 5000,
+  "common_scored_rows": 4930,
+  "scored_participants": 1000,
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 42,
+    "generator": "numpy Generator PCG64",
+    "participant_order": "Sorted textual IDs on the scoring set.",
+    "sampling": "Draw the scoring-set participant count with replacement; retain every scored row for sampled IDs including repeats. Use one set of draws for all contrasts and weight rows equally.",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "quantile_method": "linear",
+    "scope": "Pointwise interval conditional on the fitted models and these test days."
+  },
+  "output_sha256": {
+    "test_metrics.csv": "c526a75790d5508e6785666b4a4572d0ea35813066103a1a15478764601a5805",
+    "test_metrics_by_day.csv": "ba3eb2954642722520da743a705186ebed4f3edee955aa670a98bac0f0b0d458",
+    "paired_mae_differences.csv": "172bd11ebfe03d470342d68f45f4c0fe0a9b583aa5f5959c73ae2a15208284a7"
+  }
+}

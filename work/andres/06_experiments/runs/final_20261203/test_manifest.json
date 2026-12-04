@@ -1,0 +1,646 @@
+{
+  "stage": "test",
+  "source_csv": "data/raw/Nicotine_Craving_Anxiety_Dynamics_30Days.csv",
+  "source_sha256": "7218b9c5925d3c4b69ef7dc0153861778f8a9e4deb67dfa5a7242c7a0d13b907",
+  "protocol": "work/andres/04_methodology/propose_methodology.md",
+  "protocol_sha256": "169facbce78bad103622975c469e28e7a1f28695abfd10714d4d29c272d374d3",
+  "preparation_sha256": "07e26432f310cd076d2badaf96f723c32b29ea8a3a507bbf41b97cc1f9f04d22",
+  "text_hash_format": "utf-8-lf",
+  "python_version": "3.14.4",
+  "target_days": [
+    26,
+    30
+  ],
+  "forecast_key": [
+    "Participant_ID",
+    "target_day"
+  ],
+  "prediction_horizon_days": 1,
+  "predictor_groups": {
+    "reference": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg"
+    ],
+    "add_psychology": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg",
+      "Daily_Anxiety_Score",
+      "Perceived_Stress_Score",
+      "Mood_Score",
+      "Irritability_Score",
+      "Restlessness_Score"
+    ],
+    "add_habits": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg",
+      "Sleep_Duration_Hours",
+      "Sleep_Quality_Score",
+      "Caffeine_Intake_mg",
+      "Exercise_Minutes",
+      "Screen_Time_Hours",
+      "Social_Interaction_Hours"
+    ],
+    "add_both": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg",
+      "Daily_Anxiety_Score",
+      "Perceived_Stress_Score",
+      "Mood_Score",
+      "Irritability_Score",
+      "Restlessness_Score",
+      "Sleep_Duration_Hours",
+      "Sleep_Quality_Score",
+      "Caffeine_Intake_mg",
+      "Exercise_Minutes",
+      "Screen_Time_Hours",
+      "Social_Interaction_Hours"
+    ],
+    "kaggle_ridge": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Pouches_Per_Day",
+      "Pouch_Strength_mg",
+      "First_Pouch_Minutes",
+      "Time_Since_Last_Pouch_Minutes",
+      "Longest_Nicotine_Free_Period_Hours",
+      "Morning_Cravings_Score",
+      "Afternoon_Cravings_Score",
+      "Evening_Cravings_Score",
+      "Craving_Triggers",
+      "Craving_Intensity_Peak",
+      "Craving_Duration_Minutes",
+      "Attempted_To_Resist_Craving",
+      "Successfully_Resisted",
+      "Morning_Anxiety_Score",
+      "Evening_Anxiety_Score",
+      "Perceived_Stress_Score",
+      "Mood_Score",
+      "Irritability_Score",
+      "Restlessness_Score",
+      "Sleep_Duration_Hours",
+      "Sleep_Quality_Score",
+      "Caffeine_Intake_mg",
+      "Exercise_Minutes",
+      "Screen_Time_Hours",
+      "Work_Or_Study_Hours",
+      "Major_Stress_Event_Today",
+      "Social_Interaction_Hours",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Daily_Anxiety_Score_lag0",
+      "Daily_Anxiety_Score_lag1",
+      "Daily_Anxiety_Score_lag2",
+      "Daily_Anxiety_Score_mean_3d",
+      "Daily_Anxiety_Score_std_3d",
+      "Daily_Anxiety_Score_mean_7d",
+      "Daily_Anxiety_Score_std_7d",
+      "Craving_Diurnal_Ratio",
+      "Anxiety_Diurnal_Ratio",
+      "Stress_x_Craving_Peak",
+      "Sleep_Composite"
+    ]
+  },
+  "counts": {
+    "daily": {
+      "26": {
+        "candidate_rows": 1000,
+        "forecastable_rows": 1000,
+        "observed_targets": 987
+      },
+      "27": {
+        "candidate_rows": 1000,
+        "forecastable_rows": 1000,
+        "observed_targets": 987
+      },
+      "28": {
+        "candidate_rows": 1000,
+        "forecastable_rows": 1000,
+        "observed_targets": 985
+      },
+      "29": {
+        "candidate_rows": 1000,
+        "forecastable_rows": 1000,
+        "observed_targets": 992
+      },
+      "30": {
+        "candidate_rows": 1000,
+        "forecastable_rows": 1000,
+        "observed_targets": 979
+      }
+    },
+    "periods": {
+      "final_test": {
+        "candidate_rows": 5000,
+        "forecastable_rows": 5000,
+        "observed_targets": 4930
+      }
+    },
+    "folds": [],
+    "pooled_inner_validation_rows": 0
+  },
+  "files": {
+    "features.csv": {
+      "rows": 5000,
+      "columns": [
+        {
+          "name": "Participant_ID",
+          "type": "string"
+        },
+        {
+          "name": "target_day",
+          "type": "integer"
+        },
+        {
+          "name": "origin_day",
+          "type": "integer"
+        },
+        {
+          "name": "Age_Group",
+          "type": "string"
+        },
+        {
+          "name": "Gender",
+          "type": "string"
+        },
+        {
+          "name": "Occupation_Status",
+          "type": "string"
+        },
+        {
+          "name": "Nicotine_Use_Duration_Months",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_lag0",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_lag1",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_lag2",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_mean_3d",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_std_3d",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_count_3d",
+          "type": "integer"
+        },
+        {
+          "name": "Overall_Craving_Score_mean_7d",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_std_7d",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_count_7d",
+          "type": "integer"
+        },
+        {
+          "name": "Pouches_Per_Day_lag0",
+          "type": "number"
+        },
+        {
+          "name": "Pouches_Per_Day_lag1",
+          "type": "number"
+        },
+        {
+          "name": "Pouches_Per_Day_lag2",
+          "type": "number"
+        },
+        {
+          "name": "Pouches_Per_Day_mean_3d",
+          "type": "number"
+        },
+        {
+          "name": "Pouches_Per_Day_std_3d",
+          "type": "number"
+        },
+        {
+          "name": "Pouches_Per_Day_count_3d",
+          "type": "integer"
+        },
+        {
+          "name": "Pouches_Per_Day_mean_7d",
+          "type": "number"
+        },
+        {
+          "name": "Pouches_Per_Day_std_7d",
+          "type": "number"
+        },
+        {
+          "name": "Pouches_Per_Day_count_7d",
+          "type": "integer"
+        },
+        {
+          "name": "Pouch_Strength_mg",
+          "type": "number"
+        },
+        {
+          "name": "Daily_Anxiety_Score",
+          "type": "number"
+        },
+        {
+          "name": "Perceived_Stress_Score",
+          "type": "number"
+        },
+        {
+          "name": "Mood_Score",
+          "type": "number"
+        },
+        {
+          "name": "Irritability_Score",
+          "type": "number"
+        },
+        {
+          "name": "Restlessness_Score",
+          "type": "number"
+        },
+        {
+          "name": "Sleep_Duration_Hours",
+          "type": "number"
+        },
+        {
+          "name": "Sleep_Quality_Score",
+          "type": "number"
+        },
+        {
+          "name": "Caffeine_Intake_mg",
+          "type": "number"
+        },
+        {
+          "name": "Exercise_Minutes",
+          "type": "number"
+        },
+        {
+          "name": "Screen_Time_Hours",
+          "type": "number"
+        },
+        {
+          "name": "Social_Interaction_Hours",
+          "type": "number"
+        }
+      ],
+      "sha256": "09000fa8e5b707757f2e5b632fb4ad7952a06fd821c785e523969e9819a36f09"
+    },
+    "targets.csv": {
+      "rows": 4930,
+      "columns": [
+        {
+          "name": "Participant_ID",
+          "type": "string"
+        },
+        {
+          "name": "target_day",
+          "type": "integer"
+        },
+        {
+          "name": "Overall_Craving_Score",
+          "type": "number"
+        }
+      ],
+      "sha256": "a3ea8542421e02f96e7d9ddaa69f6a927dd3ec3270361e7f56e7141fc5d02144"
+    },
+    "history_baselines.csv": {
+      "rows": 5000,
+      "columns": [
+        {
+          "name": "Participant_ID",
+          "type": "string"
+        },
+        {
+          "name": "target_day",
+          "type": "integer"
+        },
+        {
+          "name": "origin_day",
+          "type": "integer"
+        },
+        {
+          "name": "persistence",
+          "type": "number"
+        },
+        {
+          "name": "historical_median",
+          "type": "number"
+        }
+      ],
+      "sha256": "8f99b26a1bff36bd6a71855d32c16b10b545894992a5264c9e3a006f94021796"
+    },
+    "kaggle_features.csv": {
+      "rows": 5000,
+      "columns": [
+        {
+          "name": "Participant_ID",
+          "type": "string"
+        },
+        {
+          "name": "target_day",
+          "type": "integer"
+        },
+        {
+          "name": "origin_day",
+          "type": "integer"
+        },
+        {
+          "name": "Age_Group",
+          "type": "string"
+        },
+        {
+          "name": "Gender",
+          "type": "string"
+        },
+        {
+          "name": "Occupation_Status",
+          "type": "string"
+        },
+        {
+          "name": "Nicotine_Use_Duration_Months",
+          "type": "number"
+        },
+        {
+          "name": "Pouches_Per_Day",
+          "type": "number"
+        },
+        {
+          "name": "Pouch_Strength_mg",
+          "type": "number"
+        },
+        {
+          "name": "First_Pouch_Minutes",
+          "type": "integer"
+        },
+        {
+          "name": "Time_Since_Last_Pouch_Minutes",
+          "type": "number"
+        },
+        {
+          "name": "Longest_Nicotine_Free_Period_Hours",
+          "type": "number"
+        },
+        {
+          "name": "Morning_Cravings_Score",
+          "type": "number"
+        },
+        {
+          "name": "Afternoon_Cravings_Score",
+          "type": "number"
+        },
+        {
+          "name": "Evening_Cravings_Score",
+          "type": "number"
+        },
+        {
+          "name": "Craving_Triggers",
+          "type": "string"
+        },
+        {
+          "name": "Craving_Intensity_Peak",
+          "type": "number"
+        },
+        {
+          "name": "Craving_Duration_Minutes",
+          "type": "number"
+        },
+        {
+          "name": "Attempted_To_Resist_Craving",
+          "type": "string"
+        },
+        {
+          "name": "Successfully_Resisted",
+          "type": "string"
+        },
+        {
+          "name": "Morning_Anxiety_Score",
+          "type": "number"
+        },
+        {
+          "name": "Evening_Anxiety_Score",
+          "type": "number"
+        },
+        {
+          "name": "Perceived_Stress_Score",
+          "type": "number"
+        },
+        {
+          "name": "Mood_Score",
+          "type": "number"
+        },
+        {
+          "name": "Irritability_Score",
+          "type": "number"
+        },
+        {
+          "name": "Restlessness_Score",
+          "type": "number"
+        },
+        {
+          "name": "Sleep_Duration_Hours",
+          "type": "number"
+        },
+        {
+          "name": "Sleep_Quality_Score",
+          "type": "number"
+        },
+        {
+          "name": "Caffeine_Intake_mg",
+          "type": "number"
+        },
+        {
+          "name": "Exercise_Minutes",
+          "type": "number"
+        },
+        {
+          "name": "Screen_Time_Hours",
+          "type": "number"
+        },
+        {
+          "name": "Work_Or_Study_Hours",
+          "type": "number"
+        },
+        {
+          "name": "Major_Stress_Event_Today",
+          "type": "string"
+        },
+        {
+          "name": "Social_Interaction_Hours",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_lag0",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_lag1",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_lag2",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_mean_3d",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_std_3d",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_mean_7d",
+          "type": "number"
+        },
+        {
+          "name": "Overall_Craving_Score_std_7d",
+          "type": "number"
+        },
+        {
+          "name": "Daily_Anxiety_Score_lag0",
+          "type": "number"
+        },
+        {
+          "name": "Daily_Anxiety_Score_lag1",
+          "type": "number"
+        },
+        {
+          "name": "Daily_Anxiety_Score_lag2",
+          "type": "number"
+        },
+        {
+          "name": "Daily_Anxiety_Score_mean_3d",
+          "type": "number"
+        },
+        {
+          "name": "Daily_Anxiety_Score_std_3d",
+          "type": "number"
+        },
+        {
+          "name": "Daily_Anxiety_Score_mean_7d",
+          "type": "number"
+        },
+        {
+          "name": "Daily_Anxiety_Score_std_7d",
+          "type": "number"
+        },
+        {
+          "name": "Craving_Diurnal_Ratio",
+          "type": "number"
+        },
+        {
+          "name": "Anxiety_Diurnal_Ratio",
+          "type": "number"
+        },
+        {
+          "name": "Stress_x_Craving_Peak",
+          "type": "number"
+        },
+        {
+          "name": "Sleep_Composite",
+          "type": "number"
+        }
+      ],
+      "sha256": "82072bdfdb587476ce738ff0fe6a09dbf767c844451c3285998a77c2c860e85f"
+    }
+  }
+}

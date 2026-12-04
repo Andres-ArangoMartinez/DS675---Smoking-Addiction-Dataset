@@ -3,11 +3,11 @@
 **Agree on a task → work on it → share it → teammate review → integrate.**
 
 1. **Agree on a small task.** Use team discussion, the [work plan](docs/work_plan.md), or an optional GitHub Issue (a task card). Agree who will do it, who can review it, and what would make it complete.
-2. **Work on it.** For shared changes, use a short-lived branch: a separate workspace in Git for one task. In GitHub Desktop, start from current `main`, select **Current Branch > New Branch**, and use a name such as `analysis/baseline`. Save focused changes in commits with descriptive messages.
-3. **Share an advance.** Explain what changed, what you checked, and what help you need. An unfinished exploration can be shared for feedback. For integration, publish the branch and open a pull request: a request to bring its changes into `main`.
-4. **Review and integrate.** Another teammate reviews substantive shared changes, including code, analyses, protocol choices, and report content. Resolve comments, merge the ready work, and update local `main`. A small typo does not need a separate Issue or formal decision entry.
+2. **Work on `main`.** In GitHub Desktop, select `main` and fetch the latest changes from `origin` before editing. Pull any incoming commits. Coordinate ownership when two people need to edit the same file.
+3. **Share the change for review.** Explain what changed, what you checked, and what feedback you need. Share the diff or a readable draft with a teammate for substantive changes to code, analysis, the protocol, or the report.
+4. **Integrate on `main`.** Address the review, check the diff again, and commit the agreed changes with a descriptive message. Check for new commits before pushing to `origin/main`. After the push, confirm that GitHub shows the expected revision.
 
-GitHub Desktop can handle these steps; detailed Git commands are not required to start contributing. Ask a teammate to help with an unfamiliar branch or pull request.
+GitHub Desktop provides the diff, commit, and synchronization controls for this workflow.
 
 ## Where to work
 

@@ -1,9 +1,15 @@
 # Recorded outputs
 
-Shared forecasting results are pending. The completed [dataset audit](../work/andres/02_dataset_description/dataset_audit_AI_assisted/README.md) and [provenance verification](../data/provenance_AI_assisted/README.md) contain the existing dataset evidence.
+The [final evaluation](../work/andres/06_experiments/runs/final_20261203/README.md) records the frozen model specification, all eight held-out methods, the common 4,930 observed outcomes, and the independent verification. The [development findings](../work/andres/06_experiments/findings.md) document tuning and feature comparison. The [model and feature sweep](../work/andres/06_experiments/runs/exploratory_sweep_20261203/review.md) and [participant-specific pilot](../work/andres/06_experiments/runs/participant_ridge_20261203/review.md) used development data.
 
-- `experiments/<experiment-id>/` holds each run's settings, commands, outputs, and interpretation. Start with the [experiment template](../docs/experiment_template.md).
-- `tables/` holds comparison tables generated from documented runs.
-- `figures/` holds reviewed figures with captions, regeneration commands, and links to their source experiments.
+The [development data manifest](../data/processed/next_day/development/manifest.json) records the source fingerprints and cohort sizes. The [preparation guide](../work/andres/05_data_preparation/README.md) explains how to reproduce the data exports. The [fold 1 trial](../work/andres/06_experiments/runs/fold1_trial_20261203/metrics.csv) checks a candidate from each family on the first validation fold.
 
-Track compact records, metric tables, and reviewed figures. Keep large predictions, models, caches, data copies, and videos under their documented local locations. If a recorded output lives outside Git, document its path, hash, and retrieval or regeneration instructions. [Using results in the report](../report/README.md#using-results-and-submitting)
+## Report assets
+
+| Asset | Input evidence |
+| --- | --- |
+| [Adjacent-day training diagnostic](figures/milestone4_training_pairs.pdf) | Raw Kaggle v1 CSV restricted to days 1--20 |
+| [Test and complementary development comparisons](figures/milestone4_heldout_comparison.pdf) | Verified daily test metrics and paired intervals, [AI-assisted exploratory sweep scores](../work/andres/06_experiments/runs/exploratory_sweep_20261203/validation.csv), and [pilot mean participant MAEs](../work/andres/06_experiments/runs/participant_ridge_20261203/group_mae.csv) |
+| [Overall scores](tables/milestone4_test_metrics.tex) and [paired changes](tables/milestone4_test_differences.tex) | Full-precision test metrics and paired MAE differences |
+
+[Regeneration commands](../report/README.md#regenerate-the-figures-and-tables) · [Asset generation code](../src/build_milestone4_assets.py)

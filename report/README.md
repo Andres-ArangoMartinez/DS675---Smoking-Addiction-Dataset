@@ -1,6 +1,6 @@
 # Milestone 4 report
 
-[Forecasting Next-Day Nicotine Craving](main.tex) is the English-language report for team review. The report covers the approved experiment, its held-out results, and the complementary studies on development data. The [evidence review](../docs/evidence_review.md) maps the report to the rubric and distinguishes source results from project computations.
+[Read the report (PDF)](main.pdf) or open its [LaTeX source](main.tex). The report covers the approved experiment, its held-out results, and the complementary studies on development data. The [evidence review](../docs/evidence_review.md) maps the report to the rubric and distinguishes source results from project computations.
 
 ## Evidence by section
 
@@ -39,4 +39,4 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 Pop-Location
 ~~~
 
-Review the PDF page by page and check the final log and the external links. The [rubric](../docs/Rubric.md) calls for one 5--8 page report and one 5--10 minute team video. Coordinate one editor per section as described in [CONTRIBUTING.md](../CONTRIBUTING.md). After team review, save the agreed PDF as **report/final_report.pdf** and link it from the project README. Review copies under **report/build/** and the local **report/main.pdf** are ignored by Git.
+Review the PDF page by page and check the final log and the external links. The [rubric](../docs/Rubric.md) calls for one 5--8 page report and one 5--10 minute team video. Coordinate one editor per section as described in [CONTRIBUTING.md](../CONTRIBUTING.md). The root README links to the tracked PDF, **report/main.pdf**. Rebuild that file after editing the source. Local review copies belong under **report/build/**.

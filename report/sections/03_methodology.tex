@@ -97,7 +97,10 @@ keys, forecast cutoff, and scoring keys as the team models.\par
 
 We saved 5,000 keyed forecasts per method on days 26--30 before joining
 outcomes. All eight methods scored the same 4,930 observed participant-days,
-with equal weight per row. We report MAE, RMSE, and $R^2$. For each
+with equal weight per row. MAE gives the average absolute miss in score points.
+RMSE gives larger misses more weight. For each period, $R^2$ measures the
+proportional reduction in squared error relative to predicting its observed
+mean. For each
 addition to the reference, we report
 $\Delta\mathrm{MAE}=\mathrm{MAE}_{\mathrm{ref}}-\mathrm{MAE}_{\mathrm{variant}}$.
 Positive values favor the addition. Pointwise 95\% percentile intervals

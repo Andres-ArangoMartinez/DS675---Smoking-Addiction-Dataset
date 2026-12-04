@@ -10,7 +10,10 @@ predictor families, aligns every input to the preceding day, builds
 rolling windows within participants, and uses the same fitting and
 scoring keys as our models. On those terms, the wider Kaggle predictor
 set performed better than the team variants, and the historical median
-performed best. The matched Kaggle comparison concerns entire pipelines.
+performed best. The median minimizes absolute error on each participant's
+observed history. Its test performance is consistent with the differences in
+typical craving seen in Figure~\ref{fig:training}.
+The matched Kaggle comparison concerns entire pipelines.
 The fixed Ridge comparisons isolate the effect of adding the specified
 feature groups under one modeling procedure.
 
@@ -44,5 +47,6 @@ found uncertain field definitions and could not establish how the
 overall craving score was constructed or validated. Associations in
 this panel therefore describe the simulation. The bootstrap intervals
 quantify participant-level variation conditional on the five test days
-and the fitted models. Inference is limited to these days and this cohort. The benchmark comparison and the development sweep suggest
-directions for further testing, including evaluation over longer histories.
+and the fitted models. A longer panel would let us test whether the ranking
+persists across other periods. Forecasting for a new participant would
+require a separate evaluation with participants held out.

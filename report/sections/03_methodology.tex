@@ -1,90 +1,109 @@
-\section{Proposed Methodology}
+\section{Methodology}
+\subsection{Forecast inputs and preprocessing}
+The forecast origin is day $t$, one day before the target. Each variant
+uses a single model shared across participants. IDs and day indices
+identify the forecast rows. The reference has 23
+inputs: four profile fields (age group, gender, occupation, and months of
+nicotine use) and 19 recent-history inputs. For craving and pouch count,
+we used exact-day values at $t$, $t-1$, and $t-2$ and the mean, population
+standard deviation, and observation count over trailing 3- and 7-day
+windows. Day-$t$ pouch strength completes the reference. Missing lags
+keep their day positions, and rolling summaries use observed values
+inside each window. A window with one observation has standard deviation
+zero. An empty window has count zero and missing mean and standard
+deviation.
 
-\paragraph{Data organization and eligibility.}
-We will build each participant's history from the raw daily records.
-Within separate development and test tables, a forecast row is keyed by
-participant and target day $t+1$ and contains predictors through day $t$.
-An observed craving score through day $t$ is required to issue a forecast.
-Observed outcomes are stored separately and joined by key for fitting or
-scoring. A fold membership table points to the development rows used for
-each fit and score. Each model variant uses its specified predictor columns
-and the same rows, with the outcome and identifiers kept outside the model
-matrix.
+We added five day-$t$ psychological measures (anxiety, stress, mood,
+irritability, and restlessness), six habit measures (sleep duration and
+quality, caffeine, exercise, screen time, and social interaction), or
+both. The resulting variants had 28, 29, and 34 inputs before preprocessing.
+The \href{\methodologyurl\#predictor-groups}{predictor specification}
+defines the exact fields and derivations.
 
-The reference combines age group, gender, occupation, and duration of
-nicotine use with recent craving and pouch use. For craving and pouch
-count, we use days $t$, $t-1$, and $t-2$ and the mean, population standard
-deviation, and observed count for trailing windows of 3 and 7 days.
-We also include day-$t$ pouch strength. The psychological block adds
-anxiety, stress, mood, irritability, and restlessness. The habits block
-adds sleep duration and quality, caffeine intake, exercise, screen time,
-and social interaction. The four variants use the reference alone and
-with each block or both.
+For each fit, we dropped predictors that were entirely missing on the
+fitting rows. Numeric columns used the fitting median and a binary
+indicator when the column had missing fitting values. Categorical columns
+used the fitting mode (lexicographic tie break) and one-hot encoding.
+Unseen categories mapped to zeros for that field. Ridge standardized
+imputed numeric values using fitting means and population standard
+deviations, with unit scale for constants. Indicators stayed unscaled.
+The tree models used unscaled features. The transformations were fitted
+independently for each fold or variant and applied unchanged to its
+evaluation rows.
 
-\paragraph{Preparation.}
-The training-period audit found missing values in craving history, mood,
-exercise, screen time, and social interaction. A missing measurement
-keeps its original day index, and rolling summaries use observed values
-in each window. The pipeline will learn numeric medians and categorical
-modes from the fitting rows. Numeric missingness indicators retain
-information about which values were filled. Categorical inputs will use
-one-hot encoding.
-We will fit standardization for Ridge within each fold after numeric imputation.
-A common scale makes Ridge's penalty comparable across numeric predictors.
-The trees will use the original numeric scales. The
-\href{\methodologyurl}{methodology overview} links the complete preparation
-rules and the procedure for building the fold memberships.
+\subsection{Chronological development and model selection}
+Day~1 supplied initial history. Table~\ref{tab:cohorts} distinguishes rows
+eligible for forecasting from those with observed outcomes. All three
+inner folds used the reference inputs. We fitted on days 2--10, 2--13,
+and 2--16 and scored on days 11--13, 14--16, and 17--20, respectively.
+The three blocks contributed 2,964, 2,960, and 3,964 distinct scored keys.
+We ranked each family's candidates by MAE pooled over all 9,888 keys.
 
-\paragraph{Model selection and final test.}
-Day 1 supplies history. Target days 2--20 provide 18,789 eligible training
-rows, days 21--25 provide 4,932 validation rows, and days 26--30 provide 4,930
-test rows. These chronological partitions follow the forecast scenario and
-the day boundaries in Milestone 2~\cite[p.~14]{proposal}.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Cohorts by target day. Final refitting combines the first two rows.}
+  \label{tab:cohorts}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Use & Days & Candidates & Forecastable & Observed \\
+    \midrule
+    Training and inner tuning & 2--20 & 19,000 & 18,990 & 18,789 \\
+    Development validation & 21--25 & 5,000 & 5,000 & 4,932 \\
+    Final refit & 2--25 & 24,000 & 23,990 & 23,721 \\
+    Held-out test & 26--30 & 5,000 & 5,000 & 4,930 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-We will tune Ridge, Random Forest, and XGBoost on the reference features
-using mean absolute error (MAE) pooled over all held-out rows in three
-expanding-window folds.
-The fitting and validation days are 2--10 and 11--13 in fold 1,
-2--13 and 14--16 in fold 2, and 2--16 and 17--20 in fold 3.
-Each fold fits its own preprocessing and model on the fitting block.
-For example, fold 1 can forecast day 11 at the close of day 10. Once day
-11 is observed, its measurements can enter the day 12 inputs while the
-fitted pipeline stays fixed. The pooled MAE gives equal weight to each
-of the 9,888 scored validation rows.
-Ridge searches five L2 penalty values from $0.01$ to $100$. Random Forest
-samples 12 combinations of tree count, depth, minimum leaf size, and
-feature fraction. XGBoost samples 12 combinations of tree count, depth,
-learning rate, and L2 penalty. Both samples use seed~42.
-The lowest reference MAE on days 21--25 selects the family. All four
-variants use its previously tuned settings, so the variants differ in
-their predictors under one modeling procedure.
-After selection, we will refit each variant on days 2--25 and evaluate
-one-day forecasts on days 26--30 with preprocessing and model parameters
-fixed. Observations from completed days can enter the next day's history.
+Ridge shrinks coefficients for correlated lags and summaries using an
+$L_2$ penalty~\cite{hoerl,pedregosa}. Random Forest and XGBoost allow
+nonlinear effects and interactions through averaged or boosted
+trees~\cite{breiman,chen}. We tested Ridge penalties
+$\alpha \in \{0.01, 0.1, 1, 10, 100\}$ and sampled 12 configurations each for Random Forest and XGBoost.
+The forest grid varied tree count, depth, minimum leaf size, and feature
+fraction. The XGBoost grid varied boosting rounds, depth, learning rate,
+and $L_2$ penalty under squared-error loss. The sampled grids and
+stochastic fits used seed~42. The \href{\experimentsurl}{development
+records} contain the complete grids, fitting and validation scores,
+candidate order, warnings, and tie rules.
 
-\paragraph{Training checks.}
-We will check unique keys, exact-day lags, and participant boundaries.
-Changing data after a forecast origin must leave earlier features unchanged,
-and changes to validation data must leave the fitted preprocessing and
-model parameters unchanged. A trial fit for each family on fold 1 will
-check 8,901 fitting rows, 3,000 finite forecasts, and 2,964 scored rows.
-We will compare training and validation MAE for signs of overfitting.
-Candidates qualify for ranking with complete predictions across all
-three folds. We will recompute MAE from keyed predictions and outcomes.
-The final test will verify 5,000 forecasts and the same 4,930 scoring keys
-for every method.
+We refitted each family's inner winner on days 2--20 and selected the
+lowest reference MAE on the shared days 21--25. Ridge with $\alpha=1$
+won that comparison. We used those settings for all four variants.
+After freezing the feature lists, settings, and scoring rules, we
+refitted the four variants and the adapted Kaggle Ridge independently
+on the same 23,721 observed outcomes from days 2--25. Completed test-day
+measurements could enter later history while the models and preprocessing
+stayed fixed.
 
-\paragraph{Comparisons.}
-The training mean provides a population-wide benchmark. The latest score
-and the historical median through the forecast origin measure how well
-the participant's most recent and typical levels forecast the next day.
-We will also compare with a next-day adaptation of Nugroho's fixed Ridge
-model with $\alpha=1$~\cite{nugroho}.
-The adaptation retains its daily predictors, craving and anxiety histories,
-and engineered ratios and products, aligned to the day before the outcome.
-It uses the same cutoff, fitting and scoring rows, and metrics as the team
-variants. The adaptation calculates rolling statistics within each
-participant. The published scores used target-day predictors.
-For each added feature group, we will report the paired change in MAE
-relative to the reference, with a participant-level bootstrap interval.
-We will also report RMSE and $R^2$ on the same scoring rows.
+\subsection{Comparators and scoring}
+The training mean used the common fitting outcomes. Persistence used
+each participant's latest observed craving score, and the historical
+median used all their observed scores through the forecast origin.
+
+\begin{samepage}
+We retained Nugroho's Ridge penalty ($\alpha=1$) and 49-input structure
+for the matched benchmark~\cite{nugroho}. The 31 daily inputs came from
+day $t$, with first-pouch time converted to minutes after midnight. The
+14 historical inputs used three exact-day lags and 3- and 7-day means
+and population standard deviations for craving and anxiety within
+participants. Four day-$t$ engineered inputs captured morning-to-evening
+ratios for craving and anxiety, stress times peak craving, and sleep
+quality times duration. The \href{\methodologyurl\#4-kaggle-comparison-under-the-same-forecast-protocol}{benchmark specification}
+defines the exclusions, categorical fields, and ratio denominators.
+The benchmark used the same fit-specific preprocessing rules, fitting
+keys, forecast cutoff, and scoring keys as the team models.\par
+\end{samepage}
+
+We saved 5,000 keyed forecasts per method on days 26--30 before joining
+outcomes. All eight methods scored the same 4,930 observed participant-days,
+with equal weight per row. We report MAE, RMSE, and $R^2$. For each
+addition to the reference, we report
+$\Delta\mathrm{MAE}=\mathrm{MAE}_{\mathrm{ref}}-\mathrm{MAE}_{\mathrm{variant}}$.
+Positive values favor the addition. Pointwise 95\% percentile intervals
+use 2,000 paired bootstrap draws with seed~42. Each draw samples 1,000
+participants with replacement and retains every scored row for each
+drawn copy. The three contrasts share the draws and remain row-weighted.
+The \href{\finalrunurl}{final run} includes the frozen configuration,
+input fingerprints, and independent checks of keys, metrics, and
+interval endpoints.

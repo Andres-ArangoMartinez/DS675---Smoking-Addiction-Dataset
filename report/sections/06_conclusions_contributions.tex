@@ -1,10 +1,33 @@
-\section{Conclusions and Member Contributions}
-\draft{Conclusions and final member contributions will follow the experiments and video.}
+\section{Conclusions and contributions}
+For this simulated next-day task, the profile-and-history Ridge
+outperformed persistence and the training mean. Daily psychological
+measurements and habits gave little incremental benefit under the fixed
+modeling procedure. The cutoff-aligned Kaggle adaptation improved on
+the team variants, and the historical median gave the most accurate
+forecasts in the held-out comparison.
 
-Kate Sazonova documented the dataset, reviewed two Kaggle notebooks, and
-proposed the feature-group comparison in Milestone 2~\cite{proposal}.
-Andres Arango Martinez prepared related-work and dataset materials and
-drafted the next-day objective and methodology proposal. The
-\href{\contributionsurl}{contribution record} will be updated with each
-member's documented coding, writing, review, and presentation work,
-including Nahreg Rastguelenian's contributions as they are recorded.
+\paragraph{Documented contributions.}
+Kate Sazonova prepared the original dataset review, reviewed two Kaggle
+notebooks, and proposed the feature-group experiment in
+Milestone~2~\cite{proposal}. Nahreg Rastguelenian reviewed and endorsed
+the refined next-day learning objective. Andres Arango Martinez prepared
+the related-work review and dataset audit, drafted the approved protocol,
+verified the preparation workflow, and led the recorded experiment and
+report integration. These roles are supported by the
+\href{\contributionsurl}{team contribution record}, the
+\href{\experimentsurl}{experiment records}, and the
+\href{\finalrunurl}{final evaluation}. The group still needs to confirm
+the remaining writing and presentation responsibilities and the video link
+before submission.
+
+\paragraph{Reproduction and attribution.}
+The repository contains the source CSV and its provenance, the shared
+development export, the scripts for fitting and scoring, and the frozen
+test evidence. The figure and table generator is
+\texttt{src/build\_milestone4\_assets.py}, with its dependencies in
+\texttt{src/requirements-report.txt}. It checks the source and results
+fingerprints, reconstructs the training diagnostic, and reads the verified
+test metrics and intervals. The experiment uses scikit-learn Ridge and
+Random Forest and the XGBoost regressor~\cite{pedregosa,chen}. OpenAI Codex
+assisted with implementation, execution checks, figure generation, and
+report drafting under Andres's direction.

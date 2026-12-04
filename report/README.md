@@ -1,47 +1,42 @@
-# Shared LaTeX report
+# Milestone 4 report
 
-The [LaTeX draft](main.tex) reflects the agreed objective, verified dataset, and proposed methodology. The results, interpretation, final contributions, and video link will be completed with documented evidence.
+[Forecasting Next-Day Nicotine Craving](main.tex) is the English-language report for team review. The report covers the approved experiment, its held-out results, and the complementary studies on development data. Confirm the remaining member writing and presentation responsibilities and add the public video URL before submission.
 
-## Writing workflow
+## Evidence by section
 
-1. **Choose a section** from the table below and coordinate one editor at a time for that file.
-2. **Edit its text** in any text editor, keeping LaTeX commands intact. Use the comments as writing prompts and replace draft placeholders with agreed methods or verified findings.
-3. **Request teammate review** of your changes using the [collaboration workflow](../CONTRIBUTING.md).
-
-One teammate with LaTeX installed can compile and share the PDF for group review. Everyone can begin writing without installing LaTeX.
-
-## What to edit
-
-| File under `sections/` | Content to develop |
+| Report section | Source evidence |
 | --- | --- |
-| [Introduction](sections/01_introduction.tex) | Task, motivation, and intended extension beyond Kaggle work |
-| [Data](sections/02_data.tex) | Verified version, characteristics, quality findings, and suitability |
-| [Methodology](sections/03_methodology.tex) | Proposed features, splits, models, validation and tuning, and metrics |
-| [Results](sections/04_results.tex) | Measured comparisons and traceable tables and figures |
-| [Discussion](sections/05_discussion.tex) | Interpretation, fair Kaggle comparison, and limitations |
-| [Conclusions and contributions](sections/06_conclusions_contributions.tex) | Supported conclusions and documented member work |
+| [Learning objective](sections/01_introduction.tex) | [Agreed objective](../docs/learning_objective.md) and [Milestone 2 proposal](../Smoking%20Addiction%20Dataset%20Sazonova_Milestone%202.pdf#page=13) |
+| [Data and preparation](sections/02_data.tex) | [Dataset audit](../work/andres/02_dataset_description/dataset_description.md), [provenance](../data/README.md), and [preparation and verification](../work/andres/05_data_preparation/README.md) |
+| [Methodology](sections/03_methodology.tex) | [Approved protocol](../docs/methodology.md), [inner tuning](../work/andres/06_experiments/runs/inner_tuning_20261203/verification.json), and [frozen configuration](../work/andres/06_experiments/runs/final_20261203/frozen_config.json) |
+| [Results](sections/04_results.tex) | [Verified development comparison](../work/andres/06_experiments/runs/feature_comparison_20261203/review.md), [final run](../work/andres/06_experiments/runs/final_20261203/README.md), and [independent numerical verification](../work/andres/06_experiments/runs/final_20261203/verification.json) |
+| [Discussion](sections/05_discussion.tex) | [Kaggle comparison](../docs/methodology.md#comparison-with-kaggle-work), [exploratory sweep](../work/andres/06_experiments/runs/exploratory_sweep_20261203/review.md), and [individual Ridge pilot](../work/andres/06_experiments/runs/participant_ridge_20261203/review.md) |
+| [Conclusions and contributions](sections/06_conclusions_contributions.tex) | [Contribution record](../docs/contributions.md), [experiment index](../work/andres/06_experiments/README.md), and [report asset code](../src/build_milestone4_assets.py) |
 
-Keep the report consistent with [methodology.md](../docs/methodology.md), experiment evidence, and the [contribution record](../docs/contributions.md). Add inspected sources to `references.bib`, using citations such as `\cite{dataset}`; include exact external notebook/method versions and code attribution.
+## Regenerate the figures and tables
+
+From the repository root, use Python 3.14.4 and install the [report dependencies](../src/requirements-report.txt) in a local environment.
+
+~~~powershell
+py -3.14 -m venv report/.venv
+$reportPython = 'report/.venv/Scripts/python.exe'
+& $reportPython -m pip install -r src/requirements-report.txt
+& $reportPython src/build_milestone4_assets.py
+~~~
+
+The generator checks the raw CSV's byte hash and checks the verified test, sweep, and pilot score tables after normalizing line endings to LF. It regenerates the two [vector figures](../results/figures/) and two [LaTeX tables](../results/tables/) from those inputs. To reproduce the forecasts and their scores as well, follow the [final evaluation commands](../work/andres/06_experiments/runs/final_20261203/README.md#reproduce-locally).
 
 ## Compile and review
 
-With MiKTeX or TeX Live installed, open a terminal in `report/` and run:
+Run the following from the repository root with MiKTeX or TeX Live.
 
-```text
+~~~powershell
+Push-Location report
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 bibtex main
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
-```
+Pop-Location
+~~~
 
-Open `main.pdf` and review every page for readable text, sensible breaks, clear captions, and working links. Check the final `main.log` for errors, unresolved citations/references, and overfull boxes; earlier passes may request another run.
-
-Check page count in the viewer or with `pdfinfo main.pdf`. The **completed report must be 5-8 pages**; the shorter draft is not padded to meet that length. Allocate space to justified methods and evidence, retain 11-point type and 1-inch margins, and shorten repetitive prose rather than compress formatting.
-
-The root `.gitignore` excludes `main.pdf`, `build/`, and LaTeX temporary files. The original proposal and agreed final PDF remain eligible for Git.
-
-## Using results and submitting
-
-Use reviewed figures from `../results/figures/` (the graphics path in `main.tex`) and generated LaTeX tables from `../results/tables/`. Add `\includegraphics` or `\input` references only after the assets exist; explain each figure/table and link its experiment evidence.
-
-After team review, store the agreed completed PDF at `report/final_report.pdf` and add its link to the root README. The report must link to Milestone 2, code, and the real final video. Verify sources, member contributions, access to links, length, and layout before submission. Compiling a draft checks its build and presentation, not scientific validity or reproducibility.
+Review the PDF page by page and check the final log and the external links. The [rubric](../docs/Rubric.md) calls for one 5--8 page report and one 5--10 minute team video. Coordinate one editor per section as described in [CONTRIBUTING.md](../CONTRIBUTING.md). After team review, save the agreed PDF as **report/final_report.pdf** and link it from the project README. Review copies under **report/build/** and the local **report/main.pdf** are ignored by Git.

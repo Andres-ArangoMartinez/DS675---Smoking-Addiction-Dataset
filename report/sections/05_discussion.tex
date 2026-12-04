@@ -1,9 +1,47 @@
-\section{Discussion and Limitations}
-The experiment concerns subsequent daily observations of the same simulated
-participants over a short period. Its results will describe predictive
-performance in this cohort. Any comparison with published Kaggle scores must
-account for the different predictor cutoffs and baseline definitions.
+\section{Discussion}
+\subsection{What the comparison with Kaggle establishes}
+Nugroho's published Ridge used target-day measurements, fitted on days
+1--20, and reported MAE 0.2566, RMSE 0.3272, and $R^2=0.9625$ on days
+26--30~\cite[cell~29, zero-based]{nugroho}. Its rolling calculations could
+span participant boundaries. These published scores describe a different
+information set. The matched experiment retains the Ridge setting and
+predictor families, aligns every input to the preceding day, builds
+rolling windows within participants, and uses the same fitting and
+scoring keys as our models. On those terms, the wider Kaggle predictor
+set performed better than the team variants, and the historical median
+performed best. The matched Kaggle comparison concerns entire pipelines.
+The fixed Ridge comparisons isolate the effect of adding the specified
+feature groups under one modeling procedure.
 
-\draft{Interpretation of the measured differences will follow the experiments.}
-% Discuss the three paired feature comparisons, the two simple baselines,
-% the matched Kaggle adaptation, and uncertainty across participants.
+\subsection{Complementary experiments on development data}
+The \href{\sweepurl}{AI-assisted exploratory sweep} ranked 208 configurations in
+the inner folds and compared a shortlist on days 21--25. It covered
+refined grids, group ablations, feature selection, PCA, Lasso, Elastic
+Net, and early stopping. A Ridge with nine craving-history predictors
+and $\alpha=3$ reduced validation MAE from 0.520618 to 0.519596. The
+historical median still gave 0.502332 (Figure~\ref{fig:comparisons}(c)).
+The best Ridge PCA variant retained 97.83\% of standardized input
+variance and still raised validation MAE to 0.552949. The selected PCA
+variants also raised MAE for both tree families. These checks suggest
+that much of the useful signal was already in craving history and that
+retaining variance alone was a poor guide to predictive value here. The exploratory configurations were evaluated through day
+25. The held-out table follows the frozen protocol.
+
+A separate \href{\piloturl}{individual Ridge pilot} compared participant-specific
+fits with the shared Ridge for five sampled participants. The shared
+and individual fits averaged 0.5722 and 0.9163 MAE across participants,
+respectively (Figure~\ref{fig:comparisons}(d)). Only one of five
+improved with individual fitting, and the continuation rule stopped
+the pilot. This small comparison illustrates the challenge of
+fitting a separate model from each short history.
+
+\subsection{Limits of interpretation}
+The test evaluates five later days for the same 1,000 simulated
+participants. Its scope is next-day forecasting with an available
+history and observed scores. The \href{\auditurl\#18-suitability-and-limitations-for-supervised-learning-coursework}{audit}
+found uncertain field definitions and could not establish how the
+overall craving score was constructed or validated. Associations in
+this panel therefore describe the simulation. The bootstrap intervals
+quantify participant-level variation conditional on the five test days
+and the fitted models. Inference is limited to these days and this cohort. The benchmark comparison and the development sweep suggest
+directions for further testing, including evaluation over longer histories.

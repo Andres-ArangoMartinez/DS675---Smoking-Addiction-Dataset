@@ -1,6 +1,58 @@
 \section{Results}
-\draft{Pending the shared forecasting runs.}
-% Generate the table from the recorded experiments. Include all four
-% variants, training mean, persistence, and the adapted Kaggle reference.
-% Provide the evaluation period, counts, MAE, RMSE, R-squared, and paired
-% differences with intervals. Link each result to its run record.
+\subsection{Development selection}
+Ridge ($\alpha=1$) had a pooled inner MAE of 0.527363 and a days 21--25
+reference MAE of 0.520618. The selected Random Forest and XGBoost
+configurations gave reference MAEs of 0.521596 and 0.522159 on those
+same 4,932 outcomes. The forest winner used 100 trees, depth~5,
+minimum leaf size~5, and all features per split. The boosting winner used
+100 rounds, depth~2, learning rate~0.1, and $L_2$ penalty~1. Within Ridge,
+habits improved development MAE
+by 0.000032 points. Psychology and both groups increased it by
+0.000765 and 0.000836, respectively. The historical median gave the
+lowest development MAE, 0.502332. The
+\href{\experimentsurl}{development runs} record the inner rankings
+and four-way feature comparison.
+
+\subsection{Held-out forecasts}
+The historical median had the smallest MAE, smallest RMSE, and highest
+$R^2$ (Table~\ref{tab:test}). It ranked first by MAE on every test day.
+The adapted Kaggle Ridge ranked second by MAE each day and reduced pooled
+MAE by 0.007258 points relative to the team reference. The historical
+median improved on the adapted Ridge by a further 0.016363 points.
+All fitted models improved on the training mean and persistence.
+
+\begin{table}[!p]
+  \centering\small
+  \caption{Held-out scores on the same 4,930 observed outcomes, days 26--30.
+  Each method issued 5,000 forecasts. MAE and RMSE are in craving-score points.}
+  \label{tab:test}
+  \input{../results/tables/milestone4_test_metrics.tex}
+\end{table}
+
+\subsection{Incremental value of psychology and habits}
+The habits-only development gain reversed on test. Psychology and both
+groups slightly reduced pooled test MAE, while the directions varied by
+day (Table~\ref{tab:changes}). The 95\% intervals in craving-score points
+were $[-0.001270,+0.001664]$ for psychology, $[-0.000872,+0.000582]$ for
+habits, and $[-0.001320,+0.001741]$ for both. Each included zero
+(Figure~\ref{fig:comparisons}(b)). In this panel, any incremental benefit was
+small relative to the improvement from using the historical median.
+
+\begin{table}[!p]
+  \centering\small
+  \caption{Paired MAE reduction relative to the reference. Positive values
+  favor the added predictors. Each day had 1,000 issued forecasts per method.}
+  \label{tab:changes}
+  \input{../results/tables/milestone4_test_differences.tex}
+\end{table}
+
+\begin{figure}[!p]
+  \centering
+  \includegraphics[width=\linewidth]{milestone4_heldout_comparison}
+  \caption{Test and complementary development comparisons. Panels (a)
+  and (b) use days 26--30. Panel (b) shows pointwise 95\% paired
+  participant-bootstrap intervals. Panels (c) and (d) use days 21--25 and
+  show selected MAEs from the AI-assisted exploratory sweep and mean
+  participant MAE from the separate five-participant Ridge pilot, respectively.}
+  \label{fig:comparisons}
+\end{figure}

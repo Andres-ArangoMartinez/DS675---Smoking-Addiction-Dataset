@@ -1,38 +1,84 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=1in,headheight=15pt]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
 \usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor,fancyhdr}
 \usepackage{hyperref}
-\hypersetup{hidelinks,pdftitle={DS675 Milestone 4: Smoking Addiction Dataset},
-  pdfauthor={Kate Sazonova; Nahreg Rastguelenian; Andres Arango Martinez}}
+
+\definecolor{navy}{HTML}{16324A}
+\definecolor{teal}{HTML}{006C65}
+\hypersetup{colorlinks,linkcolor=navy,citecolor=teal,urlcolor=teal,
+  pdftitle={Forecasting Next-Day Nicotine Craving},
+  pdfauthor={Kate Sazonova, Nahreg Rastguelenian, Andres Arango Martinez}}
 \graphicspath{{../results/figures/}}
-\newcommand{\draft}[1]{\par\noindent\textit{[#1]}\par}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovecaptionskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}DS675 Milestone 4}
+\fancyhead[R]{\small\color{navy}Next-day craving}
+\fancyfoot[C]{\small\thepage}
+
 \newcommand{\repourl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset}
 \newcommand{\dataseturl}{https://www.kaggle.com/datasets/datascikhan/the-nicotine-craving-and-anxiety-dynamics-dataset/versions/1}
-\newcommand{\proposalurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/main/Smoking\%20Addiction\%20Dataset\%20Sazonova_Milestone\%202.pdf}
-\newcommand{\datarecordurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/main/data/README.md}
-\newcommand{\methodologyurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/main/docs/methodology.md}
+\newcommand{\proposalurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/74865148da32bfd695a93062bf9b1f491c7a6c85/Smoking\%20Addiction\%20Dataset\%20Sazonova_Milestone\%202.pdf}
+\newcommand{\datarecordurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/9d45a246e25862866d0e0cae20871b7d6681145b/data/README.md}
+\newcommand{\auditurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/a6c08bf99f93b7b76c2d5a6ffbf35146351b0f68/work/andres/02_dataset_description/dataset_description.md}
+\newcommand{\methodologyurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/cd2f1c55c356ebd809c86c8aacb233efb3e3ed03/work/andres/04_methodology/propose_methodology.md}
+\newcommand{\preparationurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/tree/9d45a246e25862866d0e0cae20871b7d6681145b/work/andres/05_data_preparation}
+\newcommand{\experimentsurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/tree/f7bbbd24dc079f5a2b984e8d77e0b7fbac8e00ab/work/andres/06_experiments}
+\newcommand{\finalrunurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/tree/f7bbbd24dc079f5a2b984e8d77e0b7fbac8e00ab/work/andres/06_experiments/runs/final_20261203}
+\newcommand{\sweepurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/a6c08bf99f93b7b76c2d5a6ffbf35146351b0f68/work/andres/06_experiments/runs/exploratory_sweep_20261203/review.md}
+\newcommand{\piloturl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/a6c08bf99f93b7b76c2d5a6ffbf35146351b0f68/work/andres/06_experiments/runs/participant_ridge_20261203/review.md}
 \newcommand{\contributionsurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/main/docs/contributions.md}
 
-\title{DS675 Milestone 4\\Smoking Addiction Dataset}
-\author{Kate Sazonova \and Nahreg Rastguelenian \and Andres Arango Martinez}
-\date{Working draft -- experiments pending}
-
 \begin{document}
-\maketitle
+\thispagestyle{plain}
 
-\noindent\textbf{Project links:}
-\href{\proposalurl}{Milestone 2 proposal},
-\href{\repourl}{project repository}~\cite{repository}, and
-\href{\dataseturl}{Kaggle dataset v1}.
-\textbf{Final video: to be added.}
-% Replace the video text with a verified final URL before submission.
+\begingroup
+\setlength{\fboxsep}{12pt}
+\noindent\colorbox{navy}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}\small\sffamily\bfseries DS675 \enspace\textbullet\enspace Mini-Project Milestone 4\par
+    \vspace{3pt}
+    \normalfont\color{white}\LARGE\bfseries Forecasting Next-Day Nicotine Craving\par
+    \vspace{3pt}
+    \small\normalfont\color{white}Kate Sazonova, Nahreg Rastguelenian, and Andres Arango Martinez%
+  }%
+}\par
+\endgroup
+\vspace{5pt}
+\noindent\small
+\href{\proposalurl}{Milestone 2 proposal}\quad
+\href{\repourl}{Project repository}\quad
+\href{\experimentsurl}{Experiment code}\quad
+\href{\finalrunurl}{Verified test run}\quad
+\textit{Video link pending}
+\normalsize
+
+\begin{abstract}
+We tested whether psychological measurements and daily habits improve
+one-day-ahead craving forecasts for previously observed simulated
+nicotine-pouch users. We selected Ridge regression on development data and
+compared four fixed predictor sets, a cutoff-aligned Kaggle Ridge, and three
+baselines on 4,930 observed outcomes. The reference Ridge had a mean absolute
+error (MAE) of 0.531967 craving-score points. The adapted Kaggle Ridge scored
+0.524710, and the participant's historical median scored 0.508347. Adding
+psychology, habits, or both changed MAE by at most 0.000224 points in absolute
+value. All three paired participant-bootstrap intervals included zero.
+\end{abstract}
 
 \input{sections/01_introduction}
 \input{sections/02_data}
 \input{sections/03_methodology}
 \input{sections/04_results}
+\clearpage
 \input{sections/05_discussion}
+\clearpage
 \input{sections/06_conclusions_contributions}
 
 \begingroup

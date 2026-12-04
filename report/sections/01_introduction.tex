@@ -1,13 +1,13 @@
-\section{Introduction}
-We will predict a simulated participant's nicotine craving one day ahead.
-Given the information available at the end of day $t$, the model forecasts
-\texttt{Overall\_Craving\_Score} for the same participant on day $t+1$.
-The study asks how prediction error changes when today's psychological
-measurements, daily habits, or both are added to the participant's profile and
-recent craving and nicotine-use history. This extends Kate Sazonova's proposed feature-group
-comparison with a defined forecast horizon and information cutoff~\cite[pp.~13--14]{proposal}.
+\section{Learning objective}
+At the close of day $t$, we predict the same participant's numeric
+\texttt{Overall\_Craving\_Score} for day $t+1$. We ask how much forecast
+error changes when day-$t$ psychological measurements, daily habits, or
+both are added to a reference that uses profile and recent craving and
+nicotine-use history. This extends the predictor-group question in
+Milestone 2 by specifying a forecast horizon, an information cutoff, and
+a chronological evaluation for previously observed participants~\cite[pp.~13--14]{proposal}.
 
-Nugroho's Kaggle notebook uses the same dataset and includes craving-score
-regression~\cite{nugroho}. Its fitted models use target-day measurements. Our
-proposed experiment evaluates the added predictors when the latest available
-observations come from the preceding day.
+Nugroho's \textit{Time-Series Forecasting} notebook uses the same dataset
+and craving outcome~\cite{nugroho}. Its original fitted Ridge uses
+measurements from the target day. We adapted its inputs to the preceding-day
+cutoff so its performance could be compared on the same forecasting task.

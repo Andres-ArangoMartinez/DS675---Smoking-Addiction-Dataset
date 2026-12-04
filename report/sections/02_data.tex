@@ -1,30 +1,29 @@
 \section{Data}
 We used version~1 of DataSciKhan's \textit{Smoking Addiction Dataset}
-on Kaggle~\cite{dataset}. The verified CSV contains 30,000 records and
-35 columns, with one record per day for each of 1,000 simulated
-participants over 30 indexed days. The fields cover participant profiles,
-nicotine use, craving, psychological states, and daily habits. They
-contain categorical, numerical, and clock-time values.
-The \href{\datarecordurl}{data record} documents provenance and the
-source file's SHA-256 hash.
+on Kaggle~\cite{dataset}. The verified CSV has 30,000 rows and 35 columns.
+Each of 1,000 simulated participants has one row on each of 30 indexed
+days. The fields describe profiles, nicotine pouch use, craving,
+psychological states, and daily habits using categories, numeric
+measurements, and a clock-time field. The \href{\datarecordurl}{data record}
+documents provenance and the CSV's SHA-256 hash.
 
-The data audit checked key uniqueness, types, ranges, and missingness.
-Fourteen columns had missing values. Observed
-\texttt{Overall\_Craving\_Score} values range from 0 to 10. The target
-is missing in 349 records (1.16\%). The audit flagged combinations
-with uncertain definitions, such as a recorded first-pouch time when
-the daily pouch count was zero. We preserved valid zeros and used
-available measurements from days with missing scores to build histories.
+The daily panel supports supervised regression of
+\texttt{Overall\_Craving\_Score} one day ahead for the same participant.
+Observed scores range from 0 to 10. The audit verified unique
+participant-day keys. Fourteen columns were incomplete, and 349 records
+(1.16\%) lacked a target score. We kept valid zeros and retained available
+measurements from days with missing scores. Forecasts required a prior
+observed craving score. Fitting and scoring required a target-day score.
 
-We ordered records by day within each participant. Each forecast uses
-measurements through the preceding day and requires at least one observed
-craving score by then. We joined tables by participant ID and target day.
-Fitting and scoring required an observed target-day score.
+On days 1--20, pooled Pearson correlation across 18,600 observed
+adjacent-day craving pairs was $0.859$. It fell to $-0.054$ after
+subtracting each participant's mean for those days. This
+\href{\methodologyurl}{training-period diagnostic} motivated using the
+latest observed score and historical median as baselines.
 
-The development and test exports store team predictors, Kaggle benchmark
-predictors, historical baselines, and observed outcomes in separate tables.
-The development export lists each fold's fitting and validation keys.
-We prepared the test export after freezing model settings and scoring
-rules. Each manifest records column types, cohort counts, and file
-hashes. The \href{\preparationurl}{preparation code and verifier}
-reproduce and check both exports from the source CSV.
+Each forecast uses measurements through the preceding day. The
+development and test exports store team and Kaggle predictors, observed
+outcomes, and historical baselines in separate tables keyed by
+participant and target day. The development export also records fold
+membership. The \href{\preparationurl}{preparation code and verifier}
+rebuild the exports and check schemas, counts, and hashes.

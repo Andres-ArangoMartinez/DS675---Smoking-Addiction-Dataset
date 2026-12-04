@@ -1,13 +1,30 @@
 \section{Data}
-We use version 1 of the \textit{Smoking Addiction Dataset}, published by
-DataSciKhan on Kaggle~\cite{dataset}. It contains 30,000 daily records and
-35 columns. Each of 1,000 simulated participants has a unique record on each
-of 30 indexed days. The data include categorical profile attributes and
-numeric measurements of nicotine use, craving, psychological states, and
-daily habits. This repeated structure provides the earlier observations
-needed for one-day forecasting.
+We used version~1 of DataSciKhan's \textit{Smoking Addiction Dataset}
+on Kaggle~\cite{dataset}. The verified CSV contains 30,000 records and
+35 columns, with one record per day for each of 1,000 simulated
+participants over 30 indexed days. The fields cover participant profiles,
+nicotine use, craving, psychological states, and daily habits. They
+contain categorical, numerical, and clock-time values.
+The \href{\datarecordurl}{data record} documents provenance and the
+source file's SHA-256 hash.
 
-The numerical target, \texttt{Overall\_Craving\_Score}, ranges from 0 to 10 in
-the observed data. Of 30,000 records, 349 (1.16\%) have a missing target. The
-\href{\datarecordurl}{dataset record} links the CSV hash, provenance checks,
-and statistical audit.
+The data audit checked key uniqueness, types, ranges, and missingness.
+Fourteen columns had missing values. Observed
+\texttt{Overall\_Craving\_Score} values range from 0 to 10. The target
+is missing in 349 records (1.16\%). The audit flagged combinations
+with uncertain definitions, such as a recorded first-pouch time when
+the daily pouch count was zero. We preserved valid zeros and used
+available measurements from days with missing scores to build histories.
+
+We ordered records by day within each participant. Each forecast uses
+measurements through the preceding day and requires at least one observed
+craving score by then. We joined tables by participant ID and target day.
+Fitting and scoring required an observed target-day score.
+
+The development and test exports store team predictors, Kaggle benchmark
+predictors, historical baselines, and observed outcomes in separate tables.
+The development export lists each fold's fitting and validation keys.
+We prepared the test export after freezing model settings and scoring
+rules. Each manifest records column types, cohort counts, and file
+hashes. The \href{\preparationurl}{preparation code and verifier}
+reproduce and check both exports from the source CSV.

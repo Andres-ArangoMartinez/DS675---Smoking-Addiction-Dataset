@@ -1,0 +1,3280 @@
+{
+  "python": "3.14.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "workers": 3,
+  "seed": 42,
+  "threads_per_estimator": 1,
+  "test_evaluation_performed": false,
+  "manifest_sha256": "ad985692075f55410f611c52f4eaa38ca9820a3554deaa49a440bd93a1a786ca",
+  "development_input_sha256": {
+    "features.csv": "b95b753986b5680a91152ffc5cc349134d120fa2d6dd81c22f8c49fb6a3baebd",
+    "targets.csv": "2f24e48fdab972a184613a10bdd01b127f34680e0b1f08afbfe9d00bb817af7d",
+    "history_baselines.csv": "222ed8127790432d2d83a39e7beb810824b34bb0775a6c3192ae343045f31170",
+    "fold_memberships.csv": "50c8c097d340ec994fa81bab528d67bc072b19c4ee6ff01fa4a56b07a4252637"
+  },
+  "source_runners_sha256": {
+    "run_sweep.py": "80ecb86647f68c4347b03d54a9302ce7b996a22c9fbe7974805109af1784b8d0",
+    "run_development.py": "921c6b37bd591445c276d07c70a0aa7842dce259803cf10dd02d0d7f9275007c",
+    "requirements.txt": "857a6ec84882768572103b67eaf07496a50012a09e462a1134ad20df0a7a5d16"
+  },
+  "reference_sha256": {
+    "run.json": "07b5d3fdeb457d310138a27a42eef462007348b35bf45c07540b654b42d5fbea",
+    "family_validation.csv": "1ab0e3f82c6bbfcde788f23b75526492fd97827a12fc1de8e0db41f3dbe41b2e",
+    "feature_validation.csv": "bbd7b62340c97f91598fd5e358ef5d35491f62122991fbb85a7da523dfce986c"
+  },
+  "dependencies": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0",
+    "python-dateutil": "4.0.0",
+    "narwhals": "2.30.0"
+  },
+  "xgboost_version": "3.4.1",
+  "folds": [
+    {
+      "fold": 1,
+      "fit_target_days": [
+        2,
+        10
+      ],
+      "fit_rows": 8901,
+      "validation_target_days": [
+        11,
+        13
+      ],
+      "validation_rows": 2964
+    },
+    {
+      "fold": 2,
+      "fit_target_days": [
+        2,
+        13
+      ],
+      "fit_rows": 11865,
+      "validation_target_days": [
+        14,
+        16
+      ],
+      "validation_rows": 2960
+    },
+    {
+      "fold": 3,
+      "fit_target_days": [
+        2,
+        16
+      ],
+      "fit_rows": 14825,
+      "validation_target_days": [
+        17,
+        20
+      ],
+      "validation_rows": 3964
+    }
+  ],
+  "validation_target_days": [
+    21,
+    25
+  ],
+  "variants": {
+    "reference": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg"
+    ],
+    "add_psychology": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg",
+      "Daily_Anxiety_Score",
+      "Perceived_Stress_Score",
+      "Mood_Score",
+      "Irritability_Score",
+      "Restlessness_Score"
+    ],
+    "add_habits": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg",
+      "Sleep_Duration_Hours",
+      "Sleep_Quality_Score",
+      "Caffeine_Intake_mg",
+      "Exercise_Minutes",
+      "Screen_Time_Hours",
+      "Social_Interaction_Hours"
+    ],
+    "add_both": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg",
+      "Daily_Anxiety_Score",
+      "Perceived_Stress_Score",
+      "Mood_Score",
+      "Irritability_Score",
+      "Restlessness_Score",
+      "Sleep_Duration_Hours",
+      "Sleep_Quality_Score",
+      "Caffeine_Intake_mg",
+      "Exercise_Minutes",
+      "Screen_Time_Hours",
+      "Social_Interaction_Hours"
+    ],
+    "drop_profile": [
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg"
+    ],
+    "drop_craving_history": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d",
+      "Pouch_Strength_mg"
+    ],
+    "drop_pouch_history": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouch_Strength_mg"
+    ],
+    "drop_pouch_strength": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months",
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d"
+    ],
+    "history_only": [
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d",
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d"
+    ],
+    "craving_only": [
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d"
+    ]
+  },
+  "reference_groups": {
+    "profile": [
+      "Age_Group",
+      "Gender",
+      "Occupation_Status",
+      "Nicotine_Use_Duration_Months"
+    ],
+    "craving_history": [
+      "Overall_Craving_Score_lag0",
+      "Overall_Craving_Score_lag1",
+      "Overall_Craving_Score_lag2",
+      "Overall_Craving_Score_mean_3d",
+      "Overall_Craving_Score_std_3d",
+      "Overall_Craving_Score_count_3d",
+      "Overall_Craving_Score_mean_7d",
+      "Overall_Craving_Score_std_7d",
+      "Overall_Craving_Score_count_7d"
+    ],
+    "pouch_history": [
+      "Pouches_Per_Day_lag0",
+      "Pouches_Per_Day_lag1",
+      "Pouches_Per_Day_lag2",
+      "Pouches_Per_Day_mean_3d",
+      "Pouches_Per_Day_std_3d",
+      "Pouches_Per_Day_count_3d",
+      "Pouches_Per_Day_mean_7d",
+      "Pouches_Per_Day_std_7d",
+      "Pouches_Per_Day_count_7d"
+    ],
+    "pouch_strength": [
+      "Pouch_Strength_mg"
+    ]
+  },
+  "anchors": {
+    "ridge": {
+      "alpha": 3
+    },
+    "random_forest": {
+      "max_depth": 6,
+      "max_features": 1.0,
+      "min_samples_leaf": 5,
+      "n_estimators": 100
+    },
+    "xgboost": {
+      "learning_rate": 0.06,
+      "max_depth": 2,
+      "n_estimators": 200,
+      "reg_lambda": 10,
+      "min_child_weight": 15
+    },
+    "lasso": {
+      "alpha": 0.003
+    },
+    "elastic_net": {
+      "alpha": 0.003,
+      "l1_ratio": 0.9
+    }
+  },
+  "effective_reference_defaults": {
+    "ridge": {
+      "alpha": 1.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "random_forest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "xgboost": {
+      "objective": "reg:squarederror",
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": null,
+      "device": "cpu",
+      "early_stopping_rounds": null,
+      "enable_categorical": true,
+      "eval_metric": null,
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": null,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": null,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": "NaN",
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": null,
+      "n_jobs": 1,
+      "num_parallel_tree": null,
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": null,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": null
+    }
+  },
+  "linear_settings": {
+    "max_iter": 30000,
+    "tol": 1e-05,
+    "selection": "cyclic"
+  },
+  "selector_tail_days": 2,
+  "backward_tree_caps": {
+    "random_forest": 20,
+    "xgboost": 100
+  },
+  "permutation_repeats": 8,
+  "n_candidates": 208,
+  "candidates": {
+    "c001": {
+      "family": "ridge",
+      "method": "current",
+      "settings": {
+        "alpha": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c002": {
+      "family": "random_forest",
+      "method": "current",
+      "settings": {
+        "n_estimators": 100,
+        "max_depth": 5,
+        "min_samples_leaf": 5,
+        "max_features": 1.0
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c003": {
+      "family": "xgboost",
+      "method": "current",
+      "settings": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.1,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c004": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.03
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c005": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c006": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.3
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c007": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.6
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c008": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c009": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 2
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c010": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c011": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 5
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c012": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 8
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c013": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 12
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c014": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 20
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c015": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 40
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c016": {
+      "family": "ridge",
+      "method": "grid",
+      "settings": {
+        "alpha": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c017": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 3,
+        "max_features": 0.6,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c018": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 3,
+        "max_features": 0.6,
+        "min_samples_leaf": 20,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c019": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 3,
+        "max_features": 0.6,
+        "min_samples_leaf": 60,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c020": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 3,
+        "max_features": 0.6,
+        "min_samples_leaf": 120,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c021": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 3,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c022": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 3,
+        "max_features": 1.0,
+        "min_samples_leaf": 20,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c023": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 3,
+        "max_features": 1.0,
+        "min_samples_leaf": 60,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c024": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 3,
+        "max_features": 1.0,
+        "min_samples_leaf": 120,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c025": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 5,
+        "max_features": 0.6,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c026": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 5,
+        "max_features": 0.6,
+        "min_samples_leaf": 20,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c027": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 5,
+        "max_features": 0.6,
+        "min_samples_leaf": 60,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c028": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 5,
+        "max_features": 0.6,
+        "min_samples_leaf": 120,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c029": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c030": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_samples_leaf": 20,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c031": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_samples_leaf": 60,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c032": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 5,
+        "max_features": 1.0,
+        "min_samples_leaf": 120,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c033": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 0.6,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c034": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 0.6,
+        "min_samples_leaf": 20,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c035": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 0.6,
+        "min_samples_leaf": 60,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c036": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 0.6,
+        "min_samples_leaf": 120,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c037": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c038": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 1.0,
+        "min_samples_leaf": 20,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c039": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 1.0,
+        "min_samples_leaf": 60,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c040": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 1.0,
+        "min_samples_leaf": 120,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c041": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 200
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c042": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 400
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c043": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 2,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c044": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 4,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c045": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c046": {
+      "family": "random_forest",
+      "method": "grid",
+      "settings": {
+        "max_depth": 7,
+        "max_features": 0.8,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c047": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 1,
+        "n_estimators": 100,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c048": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 1,
+        "n_estimators": 100,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c049": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 1,
+        "n_estimators": 200,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c050": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 1,
+        "n_estimators": 200,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c051": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "n_estimators": 100,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c052": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "n_estimators": 100,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c053": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c054": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c055": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "n_estimators": 100,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c056": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "n_estimators": 100,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c057": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c058": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c059": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 1,
+        "n_estimators": 100,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c060": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 1,
+        "n_estimators": 100,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c061": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 1,
+        "n_estimators": 200,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c062": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 1,
+        "n_estimators": 200,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c063": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 100,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c064": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 100,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c065": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c066": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c067": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 3,
+        "n_estimators": 100,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c068": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 3,
+        "n_estimators": 100,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c069": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c070": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c071": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 1,
+        "n_estimators": 100,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c072": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 1,
+        "n_estimators": 100,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c073": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 1,
+        "n_estimators": 200,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c074": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 1,
+        "n_estimators": 200,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c075": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 100,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c076": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 100,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c077": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c078": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c079": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "n_estimators": 100,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c080": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "n_estimators": 100,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c081": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "reg_lambda": 1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c082": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c083": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 1,
+        "min_child_weight": 5
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c084": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 5
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c085": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 1,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c086": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c087": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 300,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c088": {
+      "family": "xgboost",
+      "method": "grid",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 500,
+        "reg_lambda": 10
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c089": {
+      "family": "lasso",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.0001
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c090": {
+      "family": "lasso",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.0003
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c091": {
+      "family": "lasso",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.001
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c092": {
+      "family": "lasso",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.003
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c093": {
+      "family": "lasso",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.01
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c094": {
+      "family": "lasso",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.03
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c095": {
+      "family": "lasso",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c096": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.0001,
+        "l1_ratio": 0.1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c097": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.0001,
+        "l1_ratio": 0.5
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c098": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.0001,
+        "l1_ratio": 0.9
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c099": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.0003,
+        "l1_ratio": 0.1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c100": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.0003,
+        "l1_ratio": 0.5
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c101": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.0003,
+        "l1_ratio": 0.9
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c102": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.001,
+        "l1_ratio": 0.1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c103": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.001,
+        "l1_ratio": 0.5
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c104": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.001,
+        "l1_ratio": 0.9
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c105": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.003,
+        "l1_ratio": 0.1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c106": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.003,
+        "l1_ratio": 0.5
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c107": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.003,
+        "l1_ratio": 0.9
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c108": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.01,
+        "l1_ratio": 0.1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c109": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.01,
+        "l1_ratio": 0.5
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c110": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.01,
+        "l1_ratio": 0.9
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c111": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.03,
+        "l1_ratio": 0.1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c112": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.03,
+        "l1_ratio": 0.5
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c113": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.03,
+        "l1_ratio": 0.9
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c114": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.1,
+        "l1_ratio": 0.1
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c115": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.1,
+        "l1_ratio": 0.5
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c116": {
+      "family": "elastic_net",
+      "method": "grid",
+      "settings": {
+        "alpha": 0.1,
+        "l1_ratio": 0.9
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c117": {
+      "family": "ridge",
+      "method": "ablation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "add_psychology",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c118": {
+      "family": "ridge",
+      "method": "ablation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "add_habits",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c119": {
+      "family": "ridge",
+      "method": "ablation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "add_both",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c120": {
+      "family": "ridge",
+      "method": "ablation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "drop_profile",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c121": {
+      "family": "ridge",
+      "method": "ablation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "drop_craving_history",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c122": {
+      "family": "ridge",
+      "method": "ablation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "drop_pouch_history",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c123": {
+      "family": "ridge",
+      "method": "ablation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "drop_pouch_strength",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c124": {
+      "family": "ridge",
+      "method": "ablation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "history_only",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c125": {
+      "family": "ridge",
+      "method": "ablation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "craving_only",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c126": {
+      "family": "ridge",
+      "method": "backward",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 22,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c127": {
+      "family": "ridge",
+      "method": "backward",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 20,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c128": {
+      "family": "ridge",
+      "method": "backward",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 16,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c129": {
+      "family": "ridge",
+      "method": "backward",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 12,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c130": {
+      "family": "ridge",
+      "method": "backward",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 8,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c131": {
+      "family": "ridge",
+      "method": "backward",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 5,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c132": {
+      "family": "ridge",
+      "method": "permutation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 22,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c133": {
+      "family": "ridge",
+      "method": "permutation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 20,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c134": {
+      "family": "ridge",
+      "method": "permutation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 16,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c135": {
+      "family": "ridge",
+      "method": "permutation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 12,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c136": {
+      "family": "ridge",
+      "method": "permutation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 8,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c137": {
+      "family": "ridge",
+      "method": "permutation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 5,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c138": {
+      "family": "ridge",
+      "method": "permutation",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 3,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c139": {
+      "family": "ridge",
+      "method": "pca",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 3,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c140": {
+      "family": "ridge",
+      "method": "pca",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 5,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c141": {
+      "family": "ridge",
+      "method": "pca",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 8,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c142": {
+      "family": "ridge",
+      "method": "pca",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 12,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c143": {
+      "family": "ridge",
+      "method": "pca",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 16,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c144": {
+      "family": "ridge",
+      "method": "pca",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 20,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c145": {
+      "family": "ridge",
+      "method": "pca",
+      "settings": {
+        "alpha": 3
+      },
+      "variant": "reference",
+      "size": 24,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c146": {
+      "family": "random_forest",
+      "method": "ablation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "add_psychology",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c147": {
+      "family": "random_forest",
+      "method": "ablation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "add_habits",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c148": {
+      "family": "random_forest",
+      "method": "ablation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "add_both",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c149": {
+      "family": "random_forest",
+      "method": "ablation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "drop_profile",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c150": {
+      "family": "random_forest",
+      "method": "ablation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "drop_craving_history",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c151": {
+      "family": "random_forest",
+      "method": "ablation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "drop_pouch_history",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c152": {
+      "family": "random_forest",
+      "method": "ablation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "drop_pouch_strength",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c153": {
+      "family": "random_forest",
+      "method": "ablation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "history_only",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c154": {
+      "family": "random_forest",
+      "method": "ablation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "craving_only",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c155": {
+      "family": "random_forest",
+      "method": "backward",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 22,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c156": {
+      "family": "random_forest",
+      "method": "backward",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 20,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c157": {
+      "family": "random_forest",
+      "method": "backward",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 16,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c158": {
+      "family": "random_forest",
+      "method": "backward",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 12,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c159": {
+      "family": "random_forest",
+      "method": "backward",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 8,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c160": {
+      "family": "random_forest",
+      "method": "backward",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 5,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c161": {
+      "family": "random_forest",
+      "method": "permutation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 22,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c162": {
+      "family": "random_forest",
+      "method": "permutation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 20,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c163": {
+      "family": "random_forest",
+      "method": "permutation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 16,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c164": {
+      "family": "random_forest",
+      "method": "permutation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 12,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c165": {
+      "family": "random_forest",
+      "method": "permutation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 8,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c166": {
+      "family": "random_forest",
+      "method": "permutation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 5,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c167": {
+      "family": "random_forest",
+      "method": "permutation",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 3,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c168": {
+      "family": "random_forest",
+      "method": "pca",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 3,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c169": {
+      "family": "random_forest",
+      "method": "pca",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 5,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c170": {
+      "family": "random_forest",
+      "method": "pca",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 8,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c171": {
+      "family": "random_forest",
+      "method": "pca",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 12,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c172": {
+      "family": "random_forest",
+      "method": "pca",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 16,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c173": {
+      "family": "random_forest",
+      "method": "pca",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 20,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c174": {
+      "family": "random_forest",
+      "method": "pca",
+      "settings": {
+        "max_depth": 6,
+        "max_features": 1.0,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "variant": "reference",
+      "size": 24,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c175": {
+      "family": "xgboost",
+      "method": "ablation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "add_psychology",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c176": {
+      "family": "xgboost",
+      "method": "ablation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "add_habits",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c177": {
+      "family": "xgboost",
+      "method": "ablation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "add_both",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c178": {
+      "family": "xgboost",
+      "method": "ablation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "drop_profile",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c179": {
+      "family": "xgboost",
+      "method": "ablation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "drop_craving_history",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c180": {
+      "family": "xgboost",
+      "method": "ablation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "drop_pouch_history",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c181": {
+      "family": "xgboost",
+      "method": "ablation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "drop_pouch_strength",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c182": {
+      "family": "xgboost",
+      "method": "ablation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "history_only",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c183": {
+      "family": "xgboost",
+      "method": "ablation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "craving_only",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c184": {
+      "family": "xgboost",
+      "method": "backward",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 22,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c185": {
+      "family": "xgboost",
+      "method": "backward",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 20,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c186": {
+      "family": "xgboost",
+      "method": "backward",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 16,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c187": {
+      "family": "xgboost",
+      "method": "backward",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 12,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c188": {
+      "family": "xgboost",
+      "method": "backward",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 8,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c189": {
+      "family": "xgboost",
+      "method": "backward",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 5,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c190": {
+      "family": "xgboost",
+      "method": "permutation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 22,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c191": {
+      "family": "xgboost",
+      "method": "permutation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 20,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c192": {
+      "family": "xgboost",
+      "method": "permutation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 16,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c193": {
+      "family": "xgboost",
+      "method": "permutation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 12,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c194": {
+      "family": "xgboost",
+      "method": "permutation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 8,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c195": {
+      "family": "xgboost",
+      "method": "permutation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 5,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c196": {
+      "family": "xgboost",
+      "method": "permutation",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 3,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c197": {
+      "family": "xgboost",
+      "method": "pca",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 3,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c198": {
+      "family": "xgboost",
+      "method": "pca",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 5,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c199": {
+      "family": "xgboost",
+      "method": "pca",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 8,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c200": {
+      "family": "xgboost",
+      "method": "pca",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 12,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c201": {
+      "family": "xgboost",
+      "method": "pca",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 16,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c202": {
+      "family": "xgboost",
+      "method": "pca",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 20,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c203": {
+      "family": "xgboost",
+      "method": "pca",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": 24,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c204": {
+      "family": "xgboost",
+      "method": "stop_control",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "reg_lambda": 10,
+        "min_child_weight": 15,
+        "n_estimators": 500
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 0,
+      "patience": 0
+    },
+    "c205": {
+      "family": "xgboost",
+      "method": "early_stopping",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 1,
+      "patience": 15
+    },
+    "c206": {
+      "family": "xgboost",
+      "method": "early_stopping",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 1,
+      "patience": 35
+    },
+    "c207": {
+      "family": "xgboost",
+      "method": "early_stopping",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 2,
+      "patience": 15
+    },
+    "c208": {
+      "family": "xgboost",
+      "method": "early_stopping",
+      "settings": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "reg_lambda": 10,
+        "min_child_weight": 15
+      },
+      "variant": "reference",
+      "size": null,
+      "stop_days": 2,
+      "patience": 35
+    }
+  },
+  "current_ids": {
+    "ridge": "c001",
+    "random_forest": "c002",
+    "xgboost": "c003"
+  },
+  "winners_by_family": {
+    "ridge": "c125",
+    "random_forest": "c157",
+    "xgboost": "c188",
+    "lasso": "c092",
+    "elastic_net": "c107"
+  },
+  "winners_by_method": {
+    "ridge/grid": "c010",
+    "random_forest/grid": "c045",
+    "xgboost/grid": "c086",
+    "lasso/grid": "c092",
+    "elastic_net/grid": "c107",
+    "ridge/ablation": "c125",
+    "ridge/backward": "c126",
+    "ridge/permutation": "c134",
+    "ridge/pca": "c145",
+    "random_forest/ablation": "c147",
+    "random_forest/backward": "c157",
+    "random_forest/permutation": "c162",
+    "random_forest/pca": "c171",
+    "xgboost/ablation": "c183",
+    "xgboost/backward": "c188",
+    "xgboost/permutation": "c194",
+    "xgboost/pca": "c200",
+    "xgboost/early_stopping": "c207"
+  },
+  "early_stopping_control": "c204",
+  "outer_candidate_ids": [
+    "c125",
+    "c134",
+    "c126",
+    "c092",
+    "c107",
+    "c010",
+    "c001",
+    "c157",
+    "c188",
+    "c147",
+    "c183",
+    "c194",
+    "c045",
+    "c162",
+    "c086",
+    "c207",
+    "c003",
+    "c002",
+    "c204",
+    "c145",
+    "c200",
+    "c171"
+  ],
+  "output_sha256": {
+    "candidate_details.json": "eaa749fe1a004bb8ff6900709af5ca01de5bdf9f4a043fee1d1987a40fe21fe7",
+    "fold_scores.csv": "4e5732bb2e40cb8a6eca1a7d27dae267742eb35c8c4588b9298e83ea4874bc37",
+    "rankings.csv": "dcc5283dbc95e46d2ddfe4e4f083b986f0473547421c086960dbb04cbbc0116f",
+    "selection_traces.json": "477f12f010eb83079d556524cdcfed0b5ca918fdf51fc70f967cf0966a58ffc8",
+    "tmp/inner_predictions.csv": "ff0cd361b350e643a9c1d0246c53c051d43d935bfbd3a9d5f7af4b0160be1b44",
+    "tmp/validation_predictions.csv": "b8e0e117dc333ccba59aea6ef799345612dd7794955145cd027e62d863711ba0",
+    "validation.csv": "4e475d5b9cd2549a26afe083e5a74f65889fa2b5ccbaa360d3d3ebe49751e1af",
+    "validation_by_day.csv": "d41ebb0c77336d30068558c49b6ed275a52cb05bf1a796c4aacc46856227a43d"
+  }
+}

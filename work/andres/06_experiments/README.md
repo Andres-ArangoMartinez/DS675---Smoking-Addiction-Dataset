@@ -4,6 +4,19 @@ This experiment follows the agreed next-day craving task and the approved develo
 
 See the [development findings](findings.md) for the model and predictor comparisons and the [independent check](runs/development_v1/verification.json) for the scored keys and reproducibility evidence.
 
+## Exploratory model and feature sweep
+
+The [sweep report](runs/exploratory_sweep_20261203/review.md) compares refined grids, group ablations, backward elimination, permutation ranking, PCA, Lasso, Elastic Net, and XGBoost early stopping. The sweep starts from the published 23 predictors and three expanding folds. After ranking candidates by pooled inner MAE, it evaluates the frozen shortlist on days 21–25.
+
+Use the pinned Python 3.14.4 environment below and a new run ID.
+
+```powershell
+& $expPython -B -X context_aware_warnings=1 work/andres/06_experiments/run_sweep.py --run-id sweep_reproduction
+& $expPython -B work/andres/06_experiments/verify_sweep.py --run-id sweep_reproduction
+```
+
+The run records every configuration and input fingerprint in `run.json`, and reports the pooled ranking, fold MAEs, and days 21–25 comparison in CSV. `candidate_details.json` contains the exact fitted feature lists, PCA variance, Lasso and Elastic Net coefficient support, and early-stopping rounds. `selection_traces.json` records each backward elimination trial and permutation repeat. The verifier recomputes scores from keyed forecasts saved locally under `tmp/`.
+
 ## Shared versus individual Ridge models
 
 The [participant comparison](runs/participant_ridge_20261203/review.md) compares a single shared Ridge with one Ridge per sampled participant and the historical-median baseline. It reports MAE per participant and gives each participant equal weight in the group means.

@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "candidates": 208,
+  "fold_fits": 624,
+  "inner_scored_keys_per_candidate": 9888,
+  "validation_forecast_keys": 5000,
+  "validation_scored_keys": 4932,
+  "validation_methods": 23,
+  "verified": [
+    "input and output hashes",
+    "identical chronological keys",
+    "pooled and daily MAEs",
+    "historical median reconstructed from origin-day craving values",
+    "reference deltas",
+    "candidate ordering and winners",
+    "selection traces and stopping windows"
+  ],
+  "test_evaluation_performed": false
+}

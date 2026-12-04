@@ -1,6 +1,6 @@
 # Milestone 4 report
 
-[Forecasting Next-Day Nicotine Craving](main.tex) is the English-language report for team review. The report covers the approved experiment, its held-out results, and the complementary studies on development data. Confirm the remaining member writing and presentation responsibilities and add the public video URL before submission.
+[Forecasting Next-Day Nicotine Craving](main.tex) is the English-language report for team review. The report covers the approved experiment, its held-out results, and the complementary studies on development data. The [evidence review](../docs/evidence_review.md) maps the report to the rubric and distinguishes source results from project computations.
 
 ## Evidence by section
 

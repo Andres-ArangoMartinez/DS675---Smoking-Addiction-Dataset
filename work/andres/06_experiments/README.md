@@ -1,10 +1,10 @@
-# Andres's individual development experiments
+# Andres's development and held-out experiments
 
 This experiment follows the agreed next-day craving task and the approved development protocol. It compares 29 configurations across Ridge, Random Forest, and XGBoost on the reference predictors, then compares the four predictor variants within the family selected on development data. These are individual experiments for group review. [Learning objective](../../../docs/learning_objective.md) · [Approved methodology](../04_methodology/propose_methodology.md) · [Course guidance and attribution](course_review.md)
 
 See the [development findings](findings.md) for the model and predictor comparisons and the [independent check](runs/development_v1/verification.json) for the scored keys and reproducibility evidence.
 
-## Exploratory model and feature sweep
+## AI-assisted exploratory model and feature sweep
 
 The [sweep report](runs/exploratory_sweep_20261203/review.md) compares refined grids, group ablations, backward elimination, permutation ranking, PCA, Lasso, Elastic Net, and XGBoost early stopping. The sweep starts from the published 23 predictors and three expanding folds. After ranking candidates by pooled inner MAE, it evaluates the frozen shortlist on days 21–25.
 
@@ -52,4 +52,4 @@ Use a new run ID for each execution. The runner fits each pipeline on its own ch
 | `tmp/inner_predictions.csv`, `tmp/validation_predictions.csv` | Keyed forecasts regenerated on each local run. These larger files stay in the ignored `tmp/` directory. |
 | `verification.json` | Independent arithmetic using the saved forecasts and the published outcome keys. Recreate the forecasts before running this check in a clean checkout. |
 
-AI-assisted code and execution are attributed in the [course review](course_review.md). Team members can reproduce the run, inspect the saved cases, and write their own interpretation before results are integrated into the shared deliverables.
+AI-assisted code and execution are attributed in the [course review](course_review.md). The [report](../../../report/README.md) uses the approved test and the two complementary development studies.

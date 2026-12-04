@@ -67,7 +67,6 @@ temp/
 *.nav
 *.snm
 /report/build/
-#/report/main.pdf
 
 # Large generated artifacts; selected compact records/tables/figures remain eligible.
 *.pkl
@@ -88,4 +87,4 @@ temp/
 /results/**/cache/
 
 # Deliberately no blanket PDF rule: the original proposal and
-# report/final_report.pdf must remain eligible for version control.
+# report/main.pdf must remain eligible for version control.

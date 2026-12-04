@@ -1,8 +1,9 @@
 \section{Discussion}
 \subsection{What the comparison with Kaggle establishes}
-Nugroho's published Ridge used target-day measurements, fitted on days
-1--20, and reported MAE 0.2566, RMSE 0.3272, and $R^2=0.9625$ on days
-26--30~\cite[cell~29, zero-based]{nugroho}. Its rolling calculations could
+Nugroho's notebook reports MAE 0.2566, RMSE 0.3272, and $R^2=0.9625$
+for Ridge on days 26--30~\cite[cell~29, zero-based]{nugroho}. Those values
+come from the notebook's saved output. Its model used target-day
+measurements and fitted on days 1--20. Its rolling calculations could
 span participant boundaries. These published scores describe a different
 information set. The matched experiment retains the Ridge setting and
 predictor families, aligns every input to the preceding day, builds

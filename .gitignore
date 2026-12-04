@@ -67,7 +67,7 @@ temp/
 *.nav
 *.snm
 /report/build/
-/report/main.pdf
+#/report/main.pdf
 
 # Large generated artifacts; selected compact records/tables/figures remain eligible.
 *.pkl

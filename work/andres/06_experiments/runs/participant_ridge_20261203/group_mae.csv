@@ -1,0 +1,2 @@
+group,participants,validation_rows,participants_improved,shared_mae,individual_mae,historical_median_mae,shared_minus_individual_mae
+first_5,5,25,1,0.57217221414635833,0.9163233828081182,0.51600000000000001,-0.34415116866175988

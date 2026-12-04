@@ -1,0 +1,95 @@
+{
+  "stage": "exploratory_shared_vs_individual_ridge",
+  "manifest_sha256": "ad985692075f55410f611c52f4eaa38ca9820a3554deaa49a440bd93a1a786ca",
+  "runner_sha256_utf8_lf": "c81741787e2415374b56ff90042944b38c15e8b9cd9bdf6618951412d32e0a3f",
+  "shared_experiment_sha256_utf8_lf": "921c6b37bd591445c276d07c70a0aa7842dce259803cf10dd02d0d7f9275007c",
+  "model": "Ridge",
+  "settings": {
+    "alpha": 1
+  },
+  "predictors": [
+    "Age_Group",
+    "Gender",
+    "Occupation_Status",
+    "Nicotine_Use_Duration_Months",
+    "Overall_Craving_Score_lag0",
+    "Overall_Craving_Score_lag1",
+    "Overall_Craving_Score_lag2",
+    "Overall_Craving_Score_mean_3d",
+    "Overall_Craving_Score_std_3d",
+    "Overall_Craving_Score_count_3d",
+    "Overall_Craving_Score_mean_7d",
+    "Overall_Craving_Score_std_7d",
+    "Overall_Craving_Score_count_7d",
+    "Pouches_Per_Day_lag0",
+    "Pouches_Per_Day_lag1",
+    "Pouches_Per_Day_lag2",
+    "Pouches_Per_Day_mean_3d",
+    "Pouches_Per_Day_std_3d",
+    "Pouches_Per_Day_count_3d",
+    "Pouches_Per_Day_mean_7d",
+    "Pouches_Per_Day_std_7d",
+    "Pouches_Per_Day_count_7d",
+    "Pouch_Strength_mg"
+  ],
+  "fit_target_days": [
+    2,
+    20
+  ],
+  "validation_target_days": [
+    21,
+    25
+  ],
+  "reserved_test_target_days": [
+    26,
+    30
+  ],
+  "shared_fit_rows": 18789,
+  "shared_fit_participants": 1000,
+  "eligibility": "At least one observed outcome on a prepared key in each of fitting and validation.",
+  "draw_method": "random.Random(seed).shuffle on lexicographically sorted eligible IDs",
+  "seed": 42,
+  "eligible_participants": 1000,
+  "historical_median": "Published participant median of observed cravings through each forecast origin.",
+  "aggregation": "Mean of the participant MAEs within each group, with equal participant weight.",
+  "continuation_rule": "Strictly lower mean MAE and strictly lower MAE for at least 3 of the first 5.",
+  "continued_to_next_10": false,
+  "shared_preprocessing": {
+    "dropped_all_missing": [],
+    "warnings": []
+  },
+  "individual_preprocessing": {
+    "P0777": {
+      "dropped_all_missing": [],
+      "warnings": []
+    },
+    "P0508": {
+      "dropped_all_missing": [],
+      "warnings": []
+    },
+    "P0896": {
+      "dropped_all_missing": [],
+      "warnings": []
+    },
+    "P0923": {
+      "dropped_all_missing": [],
+      "warnings": []
+    },
+    "P0034": {
+      "dropped_all_missing": [],
+      "warnings": []
+    }
+  },
+  "versions": {
+    "python": "3.14.4",
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "output_sha256": {
+    "participant_mae.csv": "4f61a12a3809cbc85dc66633466719a62519810b0efa044b1b9c05cfb16da0a0",
+    "group_mae.csv": "321be00e309b5972dc187fb90fd2bcd8e0d994a5829364bd034d671c0fe0ba3a",
+    "validation_predictions.csv": "2ae582b55a49b60af4de979719b5560091e94b58ed45c693417c256a76c7155f"
+  }
+}

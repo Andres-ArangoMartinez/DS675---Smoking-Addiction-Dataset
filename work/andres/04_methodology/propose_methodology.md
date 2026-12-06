@@ -205,4 +205,4 @@ We will report a pointwise 95% percentile interval for each overall test differe
 | Sound evaluation | Report checks for temporal alignment, participant boundaries, fold isolation, fitted preprocessing, and matching scoring keys. Link the trial-fit checks and the final recalculation from saved predictions. |
 | Fair Kaggle comparison | Cite the notebook version and cells, show the protocol differences from Section 4, and report the matched Ridge alongside the team variants and baselines. |
 
-Link each reported result to its run. The proposal specifies the design for the rubric's **Excellent (5/5)** level. The completed report will substantiate it with these checks and measured results. [Milestone 4 rubric](../../../docs/Rubric.md) · [Experiment record template](../../../docs/experiment_template.md)
+Link each reported result to its run. The proposal specifies the design for the rubric's **Excellent (5/5)** level. The completed report will substantiate it with these checks and measured results. [Milestone 4 rubric](../../../docs/Rubric.md) · [Completed execution record](../../../docs/work_plan.md)

@@ -1,4 +1,4 @@
-README.md - Overview of the files in this directory.
+**Overview of the files in this directory:**
 
 candidate_fold_metrics.csv - Training and validation MAE, generalization gaps and fitting diagnostics for each candidate and chronological fold.
 

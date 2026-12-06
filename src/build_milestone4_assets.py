@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 from collections import defaultdict
+from decimal import Decimal
 from pathlib import Path
 
 import matplotlib as mpl
@@ -22,6 +23,7 @@ RUN = RUNS / "final_20261203"
 SWEEP = RUNS / "exploratory_sweep_20261203"
 PILOT = RUNS / "participant_ridge_20261203"
 SOURCE = ROOT / "data/provenance_AI_assisted/sources.json"
+KATE = ROOT / "work/kate/evaluation"
 DAYS = (26, 27, 28, 29, 30)
 METHODS = {
     "reference": "Ridge reference",
@@ -233,6 +235,88 @@ def write_differences(path, differences):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
+
+def keyed(rows, field, expected):
+    keyed_rows = {row[field]: row for row in rows}
+    if len(keyed_rows) != len(rows) or set(keyed_rows) != set(expected):
+        raise ValueError(f"Unexpected or duplicate {field} values")
+    return keyed_rows
+
+
+def recorded_rows(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def write_paired_tables(tables, andres_metrics, andres_contrasts):
+    fit_models = tuple(METHODS)[:5]
+    record = json.loads((RUN / "forecast_record.json").read_bytes())
+    andres_fit = record["fit_audits"]
+    kate_fit = keyed(recorded_rows(KATE / "final_fit_log.csv"), "method", fit_models)
+    kate_metrics = keyed([row for row in recorded_rows(KATE / "test_metrics.csv")
+                          if row["day"] == "overall"], "method", METHODS)
+    kate_bootstrap = keyed(recorded_rows(KATE / "test_bootstrap.csv"), "variant", VARIANTS)
+    if (set(andres_fit) != set(fit_models)
+            or record["fitting_rows"] != 23721
+            or any(int(andres_fit[key]["fit_rows"]) != 23721
+                   or int(kate_fit[key]["fit_rows"]) != 23721 for key in fit_models)
+            or any(int(andres_metrics[key]["scored_rows"]) != 4930
+                   or int(kate_metrics[key]["n"]) != 4930 for key in METHODS)):
+        raise ValueError("Held-out tables require the recorded fitting and scoring cohorts")
+
+    metrics = [
+        r"\begin{tabular}{@{}lrrrrrrrr@{}}\toprule",
+        r" & \multicolumn{4}{c}{Andres} & \multicolumn{4}{c}{Kate} \\",
+        r"\cmidrule(lr){2-5}\cmidrule(l){6-9}",
+        r"Method & \href{\andresfiturl}{Fit MAE} & Test MAE & RMSE & $R^2$"
+        r" & \href{\katefiturl}{Fit MAE} & Test MAE & RMSE & $R^2$ \\",
+        r"\midrule",
+    ]
+    names = ("Reference Ridge", "Add psychology", "Add habits", "Add both",
+             "Adapted Kaggle Ridge", "Training mean", "Persistence", "Historical median")
+    for method, label in zip(METHODS, names, strict=True):
+        cells = [label]
+        for fit, scores, fit_field, fields in (
+            (andres_fit, andres_metrics, "training_mae", ("mae", "rmse", "r2")),
+            (kate_fit, kate_metrics, "train_MAE", ("MAE", "RMSE", "R2")),
+        ):
+            cells.append(f"{float(fit[method][fit_field]):.6f}" if method in fit else "--")
+            for field in fields:
+                value = f"{float(scores[method][field]):.6f}"
+                if method == "historical_median":
+                    value = rf"\textbf{{{value}}}"
+                elif value.startswith("-"):
+                    value = "$" + value + "$"
+                cells.append(value)
+        metrics.append(" & ".join(cells) + r" \\")
+
+    contrasts = [
+        r"\begin{tabular}{@{}lrrrr@{}}\toprule",
+        r" & \multicolumn{2}{c}{Andres} & \multicolumn{2}{c}{Kate} \\",
+        r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}",
+        r"Added predictors & $\Delta$MAE & 95\% interval & $\Delta$MAE & 95\% interval \\",
+        r"\midrule",
+    ]
+    for variant, label in VARIANTS.items():
+        a = andres_contrasts["overall", variant]
+        k = kate_bootstrap[variant]
+        if int(a["scored_rows"]) != 4930:
+            raise ValueError("Contrast cohort differs from the primary test cohort")
+        cells = [label]
+        for row, fields in ((a, ("delta_mae", "ci95_lower", "ci95_upper")),
+                            (k, ("delta_MAE", "lower", "upper"))):
+            delta, lower, upper = (Decimal(row[field]) * 1000 for field in fields)
+            if not lower <= delta <= upper:
+                raise ValueError(f"Invalid confidence interval for {variant}")
+            cells.extend((rf"\({delta:+.6f}\)", rf"\([{lower:+.6f},\,{upper:+.6f}]\)"))
+        contrasts.append(" & ".join(cells) + r" \\")
+
+    for name, lines in (("milestone4_paired_test_metrics.tex", metrics),
+                        ("milestone4_paired_test_contrasts.tex", contrasts)):
+        lines.extend([r"\bottomrule", r"\end{tabular}"])
+        (tables / name).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
 def build(output):
     record = json.loads((RUN / "score_record.json").read_bytes())
     hashes = record["output_sha256"]
@@ -240,7 +324,7 @@ def build(output):
         csv_rows(RUN / name, hashes[name], canonical_lf=True)
         for name in ("test_metrics.csv", "test_metrics_by_day.csv", "paired_mae_differences.csv")
     )
-    metrics = {row["method"]: row for row in metrics}
+    metrics = keyed(metrics, "method", METHODS)
     daily = {(int(row["target_day"]), row["method"]): row for row in daily}
     differences = {(row["period"], row["variant"]): row for row in differences}
     figures, tables = output / "figures", output / "tables"
@@ -252,7 +336,8 @@ def build(output):
                          *development_scores())
     write_metrics(tables / "milestone4_test_metrics.tex", metrics)
     write_differences(tables / "milestone4_test_differences.tex", differences)
-    print(f"Generated two figures and two tables from verified inputs under {output}")
+    write_paired_tables(tables, metrics, differences)
+    print(f"Generated two figures and four tables from verified inputs under {output}")
 
 
 if __name__ == "__main__":

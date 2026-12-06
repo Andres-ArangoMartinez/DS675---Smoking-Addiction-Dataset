@@ -33,4 +33,5 @@ Nahreg independently compared the four predictor sets on 4,932 observed particip
 | Predictor definitions, fitting, and evaluation | [Approved methodology](docs/methodology.md) · [Prepared development tables](data/processed/next_day/development/) · [Preparation guide](work/andres/05_data_preparation/README.md) |
 | Related work and versioned Kaggle benchmark | [Related-work review](work/andres/01_related_work_sources/Background.md) · [Kaggle comparison](docs/methodology.md#comparison-with-kaggle-work) |
 | Modeling code, figures, and tables | [Executable entry points](src/README.md) · [Recorded outputs](results/README.md) · [Notebook index](notebooks/README.md) |
+| AI-assistance conversations and transcript status | [Evidence archive](work/andres/evidence%20_%20AI_assistance/README.md) |
 | Group documentation | [Contribution record](docs/contributions.md) · [Execution record](docs/work_plan.md) · [Decision log](docs/decisions.md) · [Presentation guide](presentation/README.md) |

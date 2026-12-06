@@ -1,6 +1,6 @@
 # Milestone 4 evidence review
 
-Use this page to trace the report's claims and see what the recorded checks reproduced. The [execution record](work_plan.md) identifies the analyses, and the [contribution record](contributions.md) attributes the work and AI assistance.
+Use this page to trace the report's claims and see what the recorded checks reproduced. The [execution record](work_plan.md) identifies the analyses, and the [contribution record](contributions.md) attributes the work and AI assistance. For conversation records and outstanding transcript exports, see the [AI-assistance evidence archive](../work/andres/evidence%20_%20AI_assistance/README.md).
 
 ## Traceability of the report
 

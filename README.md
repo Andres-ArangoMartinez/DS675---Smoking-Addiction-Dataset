@@ -6,9 +6,24 @@ We forecast the next day's `Overall_Craving_Score` for previously observed simul
 
 ## Held-out findings
 
-Eight methods issued forecasts on days 26–30 and scored the same 4,930 observed participant-days. The reference Ridge scored **0.531967 MAE**, the cutoff-aligned Kaggle Ridge **0.524710**, and the participant's historical median **0.508347**. All three 95% paired bootstrap intervals for added predictor groups included zero. The AI-assisted exploratory sweep and individual Ridge pilot used development data through day 25. [Frozen evaluation](work/andres/06_experiments/runs/final_20261203/README.md) · [Development studies](work/andres/06_experiments/README.md)
+Andres and Kate evaluated eight methods on the same 4,930 observed participant-days from days 26–30.
+
+| Test MAE | Andres | Kate |
+| --- | ---: | ---: |
+| Reference Ridge | 0.531967 | 0.531907 |
+| Adapted Kaggle Ridge | 0.524710 | 0.524142 |
+| Participant historical median | **0.508347** | **0.508347** |
+
+Adding psychology, habits, or both changed MAE by less than 0.0004 craving-score points in either implementation. All six pointwise 95% paired participant-bootstrap intervals included zero. The adapted Kaggle Ridge gave the lowest error among fitted models. The historical median gave the lowest error overall. The AI-assisted sweep and participant-specific Ridge pilot used development data through day 25.
+
+| Implementation | Run evidence |
+| --- | --- |
+| Andres | [Frozen evaluation and reproduction](work/andres/06_experiments/runs/final_20261203/README.md) · [Original pre-scoring forecasts](work/andres/06_experiments/runs/final_20261203/forecasts.csv) |
+| Kate | [Experiment summary](work/kate/reporting/results.md) · [Training notebook](work/kate/training/train_nicotine_forecasting.ipynb) and [guide](work/kate/training/README.md) · [Evaluation notebook](work/kate/evaluation/evaluation_nicotine_final.ipynb) and [guide](work/kate/evaluation/README.md) |
 
 ## Evidence and reproduction
+
+Nahreg independently compared the four predictor sets on 4,932 observed participant-days in development (days 21–25). Adding daily habits lowered MAE by 0.000301 points. All three intervals for adding predictors included zero. [Experiment and reproduction guide](work/nahreg/experiments/README.md)
 
 | What to find | Location |
 | --- | --- |
@@ -19,5 +34,3 @@ Eight methods issued forecasts on days 26–30 and scored the same 4,930 observe
 | Related work and versioned Kaggle benchmark | [Related-work review](work/andres/01_related_work_sources/Background.md) · [Kaggle comparison](docs/methodology.md#comparison-with-kaggle-work) |
 | Modeling code, figures, and tables | [Executable entry points](src/README.md) · [Recorded outputs](results/README.md) · [Notebook index](notebooks/README.md) |
 | Group documentation | [Contribution record](docs/contributions.md) · [Work plan and execution record](docs/work_plan.md) · [Presentation guide](presentation/README.md) |
-
-The course submission consists of one **5–8-page report** and one **5–10-minute group video**. The submitted report must link the original proposal, code, and group video. The Week 14 discussion post includes both deliverables. [Submission requirements](docs/Rubric.md#submitting-your-work)

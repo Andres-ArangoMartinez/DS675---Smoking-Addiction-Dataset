@@ -59,25 +59,26 @@ All fitted models improved on the training mean and persistence.
 
 \begin{table}[!htbp]
   \centering\small
-  \setlength{\tabcolsep}{4pt}
-  \caption{Both evaluations scored the same 4,930 outcomes on days
-  26--30, with 5,000 forecasts per method. Kate's fitting MAE uses
-  23,721 outcomes from days 2--25.
-  \href{\finalrunurl}{Andres's run} and \href{\katetesturl}{Kate's scores}.}
+  \setlength{\tabcolsep}{3pt}
+  \caption{Held-out MAE, RMSE, and $R^2$ on the same 4,930 observed
+  outcomes from days 26--30. Each method issued 5,000 forecasts. Fit MAE
+  uses the 23,721 outcomes from days 2--25 and is reported for the Ridge
+  models. \href{\finalrunurl}{Andres's run} and \href{\katetesturl}{Kate's scores}.}
   \label{tab:test}
-  \begin{tabular}{@{}lrrrrrrr@{}}\toprule
-    & \multicolumn{3}{c}{Andres, test} & \multicolumn{3}{c}{Kate, test} & Kate, fit \\
-    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-8}
-    Method & MAE & RMSE & $R^2$ & MAE & RMSE & $R^2$ & MAE \\
+  \begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+    & \multicolumn{4}{c}{Andres} & \multicolumn{4}{c}{Kate} \\
+    \cmidrule(lr){2-5}\cmidrule(l){6-9}
+    Method & \href{\andresfiturl}{Fit MAE} & Test MAE & RMSE & $R^2$
+    & \href{\katefiturl}{Fit MAE} & Test MAE & RMSE & $R^2$ \\
     \midrule
-    Reference Ridge & 0.531967 & 0.678204 & 0.838833 & 0.531907 & 0.678168 & 0.838850 & 0.537736 \\
-    Add psychology & 0.531773 & 0.677983 & 0.838938 & 0.531679 & 0.677944 & 0.838956 & 0.536479 \\
-    Add habits & 0.532124 & 0.678522 & 0.838682 & 0.531925 & 0.678383 & 0.838748 & 0.537368 \\
-    Add both & 0.531743 & 0.677970 & 0.838944 & 0.531509 & 0.677828 & 0.839012 & 0.536295 \\
-    Adapted Kaggle Ridge & 0.524710 & 0.670719 & 0.842371 & 0.524142 & 0.670317 & 0.842560 & 0.521612 \\
-    Training mean & 1.359607 & 1.689387 & $-0.000031$ & 1.359607 & 1.689387 & $-0.000031$ & -- \\
-    Persistence & 0.699290 & 0.894204 & 0.719826 & 0.699290 & 0.894204 & 0.719826 & -- \\
-    Historical median & \textbf{0.508347} & \textbf{0.656576} & \textbf{0.848948} & \textbf{0.508347} & \textbf{0.656576} & \textbf{0.848948} & -- \\
+    Reference Ridge & 0.537719 & 0.531967 & 0.678204 & 0.838833 & 0.537736 & 0.531907 & 0.678168 & 0.838850 \\
+    Add psychology & 0.536468 & 0.531773 & 0.677983 & 0.838938 & 0.536479 & 0.531679 & 0.677944 & 0.838956 \\
+    Add habits & 0.537355 & 0.532124 & 0.678522 & 0.838682 & 0.537368 & 0.531925 & 0.678383 & 0.838748 \\
+    Add both & 0.536286 & 0.531743 & 0.677970 & 0.838944 & 0.536295 & 0.531509 & 0.677828 & 0.839012 \\
+    Adapted Kaggle Ridge & 0.521137 & 0.524710 & 0.670719 & 0.842371 & 0.521612 & 0.524142 & 0.670317 & 0.842560 \\
+    Training mean & -- & 1.359607 & 1.689387 & $-0.000031$ & -- & 1.359607 & 1.689387 & $-0.000031$ \\
+    Persistence & -- & 0.699290 & 0.894204 & 0.719826 & -- & 0.699290 & 0.894204 & 0.719826 \\
+    Historical median & -- & \textbf{0.508347} & \textbf{0.656576} & \textbf{0.848948} & -- & \textbf{0.508347} & \textbf{0.656576} & \textbf{0.848948} \\
     \bottomrule
   \end{tabular}
 \end{table}

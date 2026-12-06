@@ -16,17 +16,25 @@ have 28, 29, and 34 inputs. All daily inputs are available by the end of day
 $t$. The \href{\methodologyurl\#predictor-groups}{predictor specification}
 lists their source columns.
 
-Both implementations fit preprocessing anew on the training rows of each
+Each implementation fits preprocessing anew on the training rows of each
 fold. The primary pipeline drops all-missing columns, imputes numeric values
 by the training median, and flags missing numeric entries in columns with
 missing training values. It imputes categorical values by the training mode,
 one-hot encodes them, and maps unseen levels to zeros. Ridge standardizes
 imputed numeric values with training statistics. Indicators and tree-model
-inputs stay unscaled. Nahreg uses numeric median imputation without missingness
-indicators and an explicit missing category for categorical inputs.
+inputs stay unscaled. Nahreg and Kate use numeric median imputation without
+missingness indicators, a dedicated categorical missing level, and
+one-hot encoding. Kate scales numeric Ridge inputs only, uses no clipping,
+and disables early stopping in her XGBoost search.
+
 Andres's verifier checks the fitting statistics and common scoring keys.
-Nahreg's notebook checks the file hashes, fold boundaries, and alignment
-of each participant's lagged craving score with the preceding day.
+Nahreg's notebook checks file hashes, fold boundaries, and lag alignment.
+Kate's \href{\katetrainurl}{training script} reconstructs features within
+participants from the raw data, compares them with the shared export,
+and checks a missing lag and a participant boundary. It perturbs future
+records and checks that forecasts through target day~11 retain identical
+inputs. It also changes a validation column and checks that fitting-only
+imputation and scaling remain unchanged.
 
 \subsection{Chronological development and model selection}
 All splits follow target day across participants. This tests the intended use of
@@ -85,8 +93,8 @@ fitting and evaluation cohorts.
   \textcolor{foldunused}{\rule{8pt}{8pt}}\, Outside stage
   \endgroup
   \caption{Expanding training windows by target day. Day 1 supplies
-  initial history. Both development implementations used the three inner
-  folds and days 21--25. Only the frozen team evaluation uses days 26--30.}
+  initial history. All three implementations used the inner folds and
+  days 21--25. Andres and Kate used days 26--30 for held-out evaluation.}
   \label{fig:folds}
 \end{figure}
 
@@ -109,59 +117,71 @@ fitting and evaluation cohorts.
 \subsection{Tuning and selection}
 Ridge shrinks coefficients for correlated inputs~\cite{hoerl,pedregosa}.
 Random Forest and XGBoost test whether nonlinear effects and interactions
-improve future-day predictions~\cite{breiman,chen}. The primary search ranks
-configurations using the reference inputs. Nahreg repeats selection for each
-predictor set. Both use pooled inner-fold MAE and seed 42 for stochastic fits.
+improve future-day predictions~\cite{breiman,chen}. All three searches rank
+candidates by pooled inner-fold MAE and use seed 42 for stochastic fits.
+Andres and Kate tune on the reference inputs. Nahreg tunes the variants
+separately and retains the best inner-fold candidate per family and set.
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering\small
-  \caption{Tuning techniques and selected hyperparameters. The settings
-  for each predictor set can be checked against the
-  \href{\experimentsurl}{Andres run records},
-  \href{\nahregurl}{Nahreg notebook}, and
-  \href{\nahregsettingsurl}{Nahreg's saved rankings}.}
+  \caption{Search spaces and selected settings. A selected setting is
+  the reference winner for that family unless a predictor set is named.
+  \href{\experimentsurl}{Andres's records},
+  \href{\nahregsettingsurl}{Nahreg's rankings}, and
+  \href{\kategridurl}{Kate's configuration}.}
   \label{tab:tuning}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.092\linewidth}*{3}{>{\raggedright\arraybackslash}p{.277\linewidth}}@{}}
     \toprule
-    & \textbf{Andres's initial experiment} & \textbf{Nahreg's experiment} \\
+    & \textbf{Andres} & \textbf{Nahreg} & \textbf{Kate} \\
     \midrule
     Ridge &
-    Tested 0.01, 0.1, 1, 10, 100. Selected $\alpha=1$ for the
-    reference and reused it for all four variants. Kaggle fixed $\alpha=1$. &
-    Tested 0.1, 1, 10, 100, 500. Selected $\alpha=1$ for each
-    team set and $\alpha=10$ for the 49 Kaggle inputs. \\[3pt]
+    Tested $\alpha$ of 0.01, 0.1, 1, 10, 100. Selected 1 for all team
+    sets. Fixed Kaggle at 1. &
+    Tested 0.1, 1, 10, 100, 500. Selected 1 for all team sets and 10
+    for the Kaggle inputs. &
+    Tested 0.01, 0.1, 1, 10, 100, 1000. Selected 1 for all team sets.
+    Fixed Kaggle at 1. \\[3pt]
     Forest &
-    Sampled 12 combinations of 100/200 trees, depths 5/10/20,
-    minimum leaf sizes 1/5/10 and feature fractions 0.6/1.
-    Selected 100 trees, depth 5, minimum leaf
-    size 5, all features. &
-    200 trees fixed. Searched depths 6, 10, 15, unlimited and minimum
-    leaf sizes 2, 5, 10. Selected depth 6 throughout, leaf size 2 with
-    psychology alone and 10 otherwise. \\[3pt]
+    Sampled 12 settings from 100/200 trees, depths 5/10/20,
+    leaf minima 1/5/10, and feature fractions 0.6/1.
+    Selected 100 trees, depth 5, leaf minimum 5, fraction 1. &
+    Fixed 200 trees. Tested depths 6/10/15/unlimited and leaf minima
+    2/5/10. Selected depth 6 throughout, leaf minimum 2 with
+    psychology alone and 10 otherwise. &
+    Fixed 60 trees and a feature fraction of 0.7. Tested depths
+    6/12/unlimited and leaf minima 5/20. Selected depth 6 and
+    leaf minimum 5. \\[3pt]
     XGBoost &
-    Sampled 12 combinations of 100/200 rounds, depths 2/4/6,
-    rates 0.03/0.10 and $L_2$ penalties 1/10.
-    Selected 100 rounds, depth 2,
-    rate 0.10, $L_2=1$. &
-    Searched 150/300 rounds, depths 3/5/7, rates 0.03/0.05/0.10.
-    Selected depth 3 throughout. Reference and habits used 150 rounds
-    at 0.05, psychology and both used 300 at 0.03. Fixed $L_2=1$
-    and 80\% row and column sampling. \\[3pt]
+    Sampled 12 settings from 100/200 rounds, depths 2/4/6,
+    rates 0.03/0.10, and $L_2$ penalties 1/10.
+    Selected 100 rounds, depth 2, rate 0.10, $L_2=1$. &
+    Tested 150/300 rounds, depths 3/5/7, and rates 0.03/0.05/0.10.
+    Selected depth 3 throughout. Reference and habits used 150 at
+    0.05, psychology and both 300 at 0.03. Fixed $L_2=1$ and
+    80\% row and column sampling. &
+    Tested 100/250 rounds, depths 2/4, and rates 0.03/0.10.
+    The saved winner used 100 rounds, depth 2, and rate 0.10.
+    Fixed child weight at 5 and row and column sampling at 90\%. \\[3pt]
     Selection &
-    Tuned 29 candidates on reference inputs. Selected the family with lowest
+    Tuned 29 reference settings. Chose the family with lowest
     reference MAE on days 21--25. &
-    Tuned 35 candidates per team set and five Ridge candidates on the
-    Kaggle set. Scored inner-fold winners on days 21--25. \\
+    Tuned 35 settings per team set and five Ridge settings for the
+    Kaggle inputs. Scored the winners on days 21--25. &
+    Tuned 20 reference settings (60 fold fits after three trial fits).
+    Selected by reference MAE on days 21--25. \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-For the primary comparison, we chose the lowest-error family on days 21--25,
-then held its settings fixed. Thus the four fits differ in the available
-information. After freezing the protocol, we refitted all four models and the
-adapted Kaggle Ridge on the same 23,721 outcomes through day 25. Each later
-forecast can use yesterday's newly observed values while all fitted parameters
-stay fixed.
+Andres and Kate each carried their winning Ridge settings across the four
+predictor sets. Within each pipeline, the fits differ in the available
+predictors. Each then refitted the four variants and the adapted Kaggle
+Ridge on the same 23,721 outcomes from days 2--25. Kate's
+\href{\kateevalurl}{evaluation script} reconstructs the test inputs from
+each participant's history, clones the development pipelines, and refits
+their preprocessing and coefficients on those outcomes. During testing,
+each forecast can use yesterday's newly observed values while the fitted
+parameters stay fixed.
 
 \subsection{Comparators and scoring}
 The training mean used the common fitting outcomes. Persistence used
@@ -177,8 +197,8 @@ and sleep quality times duration. All five fitted models used the same cutoff,
 fitting keys, and scoring keys. The \href{\methodologyurl\#4-kaggle-comparison-under-the-same-forecast-protocol}{benchmark specification}
 gives the exact fields and formulas.
 
-We saved 5,000 keyed forecasts per method on days 26--30 before joining
-outcomes. All eight methods scored the same 4,930 observed participant-days,
+Both held-out runs saved 5,000 keyed forecasts per method on days 26--30
+before joining outcomes. All eight methods scored the same 4,930 observed participant-days,
 with equal weight per row. MAE gives the average absolute miss in score points.
 RMSE gives larger misses more weight. For each period, $R^2$ measures the
 proportional reduction in squared error relative to predicting its observed
@@ -191,7 +211,9 @@ participants with replacement and retains every scored row for each
 drawn copy. The three contrasts share the draws and remain row-weighted.
 The \href{\finalrunurl}{final run} includes the frozen configuration,
 input fingerprints, and independent checks of keys, metrics, and
-interval endpoints.
+interval endpoints. Kate's \href{\katetesturl}{test metrics} and
+\href{\kateciurl}{intervals} use the same scoring and resampling rules.
+We verified the common scoring cohort by participant and target day.
 
 \subsection{Complementary development experiments}
 The team used an \href{\sweepurl}{AI-assisted sweep} to examine whether changes in

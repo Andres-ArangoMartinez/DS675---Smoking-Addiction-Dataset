@@ -43,6 +43,14 @@
 \newcommand{\nahregurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/1950b4ce7d87eaa28deff77fbdc5e5c29adf6967/work/nahreg/experiments/experiment_notebook.ipynb}
 \newcommand{\nahregsettingsurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/8eec958ed37fd33f2efbb0d31f47f7788dfcd6ad/work/nahreg/experiments/best_per_cell.csv}
 
+\newcommand{\kateresultsurl}{\repourl/blob/162bff287fb887292052d6fbed17eba7471afe17/work/kate/reporting/results.md}
+\newcommand{\katetrainurl}{\repourl/blob/162bff287fb887292052d6fbed17eba7471afe17/work/kate/training/train.py}
+\newcommand{\kateevalurl}{\repourl/blob/162bff287fb887292052d6fbed17eba7471afe17/work/kate/evaluation/final_evaluation.py}
+\newcommand{\kategridurl}{\repourl/blob/162bff287fb887292052d6fbed17eba7471afe17/work/kate/training/frozen_configuration.json}
+\newcommand{\kateouterurl}{\repourl/blob/162bff287fb887292052d6fbed17eba7471afe17/work/kate/training/outer_metrics.csv}
+\newcommand{\katetesturl}{\repourl/blob/162bff287fb887292052d6fbed17eba7471afe17/work/kate/evaluation/test_metrics.csv}
+\newcommand{\kateciurl}{\repourl/blob/162bff287fb887292052d6fbed17eba7471afe17/work/kate/evaluation/test_bootstrap.csv}
+
 \begin{document}
 \thispagestyle{plain}
 
@@ -62,21 +70,23 @@
 \noindent\small
 \href{\proposalurl}{Milestone 2 proposal}\quad
 \href{\repourl}{Project repository}\quad
-\href{\experimentsurl}{Primary experiment}\quad
-\href{\nahregurl}{Nahreg notebook}\quad
-\href{\finalrunurl}{Final test and reproduction}
+\href{\finalrunurl}{Primary test and reproduction}\par
+\noindent
+\href{\nahregurl}{Nahreg's development notebook}\quad
+\href{\kateresultsurl}{Kate's experiment and results}
 \normalsize
 
 \begin{abstract}
 We tested whether psychological measurements and daily habits improve
 one-day-ahead craving forecasts for previously observed simulated
-nicotine-pouch users. We selected Ridge regression on development data and
-compared four predictor sets, a cutoff-aligned Kaggle Ridge, and three
-baselines on 4,930 observed outcomes. Adding psychology, habits, or both
-changed mean absolute error (MAE) by at most 0.000224 craving-score points.
-All three paired 95\% participant-bootstrap intervals included zero.
-The historical median gave the lowest MAE (0.508347), followed by the
-adapted Kaggle Ridge (0.524710) and the best team Ridge variant (0.531743).
+nicotine-pouch users. Andres and Kate each selected Ridge on development
+data and compared four predictor sets, a cutoff-aligned Kaggle Ridge, and
+three baselines on the same 4,930 held-out outcomes. Across their two
+pipelines, adding psychology, habits, or both changed mean absolute error
+(MAE) by at most 0.000398 points on the 0--10 scale. All six pointwise 95\%
+paired participant-bootstrap intervals included zero. The participant's
+historical median gave the lowest MAE (0.508347) in both evaluations,
+followed by the adapted Kaggle Ridge.
 \end{abstract}
 
 \input{sections/01_introduction}

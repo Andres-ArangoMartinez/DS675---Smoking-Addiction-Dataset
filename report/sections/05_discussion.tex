@@ -1,13 +1,15 @@
 \section{Discussion}
 \subsection{Do habits or psychological measures improve the forecast?}
-The main test asks whether daily measurements add information beyond
-profile and history. Habits reduced validation MAE in both implementations
-(Table~\ref{tab:dev}) and slightly increased test MAE. Psychology alone
-and both groups together showed the opposite pattern. Even the largest
-observed test improvement was 0.000224 points on the 0--10 scale.
-By comparison, the historical median reduced MAE by 0.023620 points
-relative to the same reference. The paired intervals for adding predictors
-span small gains and losses (Table~\ref{tab:changes}).
+Habits gave a small gain in development and a small loss on the test
+in both held-out implementations. Psychology alone and both groups
+showed the reverse pattern. Kate's combined variant used 34 predictors
+instead of 23 and reduced test MAE by 0.075\% relative to her reference.
+Even this largest gain was under 0.0004 points on the 0--10 scale.
+The historical median reduced MAE by roughly 0.024 points relative
+to either reference. Both pipelines therefore support the same practical
+conclusion for this task. Their intervals quantify uncertainty on the
+same outcomes, and a formal equivalence test would require a prespecified
+margin.
 
 \subsection{What the comparison with Kaggle establishes}
 Nugroho's saved Ridge results for days 26--30 were MAE 0.2566, RMSE 0.3272,
@@ -15,12 +17,14 @@ and $R^2=0.9625$~\cite[cell~29, zero-based]{nugroho}. That notebook fitted on
 days 1--20, used target-day measurements, and allowed rolling windows to cross
 participant boundaries. Its reported scores therefore describe a different prediction task and training period. Our adaptation kept the Ridge setting and predictor
 families, used only information through the preceding day, and built windows
-within each participant. We refitted it on the same days 2--25 as the team models. With common fitting and scoring rows, the adapted
-Kaggle pipeline outperformed the four team variants. The historical median
-ranked first, consistent with the differences in typical craving in
-Figure~\ref{fig:training}. The Kaggle comparison evaluates entire pipelines.
-The four team variants isolate the contribution of added predictors under the
-same Ridge procedure.
+within each participant. Andres and Kate each refitted their adaptation
+on the same days 2--25 as their four variants. Their adapted Ridge models
+used the same 49 predictors and $\alpha=1$, with the preprocessing
+choices described in Methodology. Both outperformed their corresponding
+variants. Kate's analysis retained extreme anxiety-ratio values because
+the benchmark specifies a $10^{-6}$ denominator adjustment. The Kaggle
+comparison evaluates complete pipelines. The four team variants estimate
+the value of adding predictors while holding the Ridge procedure fixed.
 
 \subsection{What can a participant's craving history tell us?}
 The simplest strong forecast in both periods was each participant's
@@ -50,6 +54,8 @@ found uncertain field definitions and could not establish how the
 overall craving score was constructed or validated. Associations in
 this panel therefore describe the simulation. The bootstrap intervals
 quantify participant-level variation conditional on the five test days
-and the fitted models. A longer panel would let us test whether the ranking
+and the fitted models. Both held-out runs use those same participants and days,
+so they assess sensitivity to implementation on a shared test set.
+A longer panel would let us test whether the ranking
 persists across other periods. Forecasting for a new participant would
 require a separate evaluation with participants held out.

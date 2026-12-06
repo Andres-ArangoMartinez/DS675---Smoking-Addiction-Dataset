@@ -1,30 +1,39 @@
 \section{Conclusions and contributions}
 For previously observed participants in this simulation, adding daily
 psychological measurements and habits yielded small, inconsistent
-changes in next-day forecast error. The historical median gave the lowest
-held-out MAE. The cutoff-aligned Kaggle Ridge ranked second, ahead of the
-four team variants. These results make the participant's own craving
+changes in next-day forecast error. In both held-out evaluations, the
+historical median gave the lowest MAE and the adapted Kaggle Ridge was
+the strongest fitted model. These results make the participant's own craving
 history the benchmark for judging the added predictors in this task.
 
-\paragraph{Documented contributions.}
+\paragraph{\href{\contributionsurl}{Documented contributions}.}
 Kate Sazonova prepared the original dataset review, reviewed two Kaggle
 notebooks, and proposed the feature-group experiment in
-Milestone~2~\cite{proposal}. Nahreg Rastguelenian reviewed and endorsed
+Milestone~2~\cite{proposal}. She implemented chronological tuning,
+predictor checks, the matched Kaggle benchmark, and a full held-out
+evaluation with paired uncertainty estimates. She wrote the
+\href{\kateresultsurl}{experimental summary}. Nahreg Rastguelenian reviewed and endorsed
 the refined next-day learning objective and implemented the
 \href{\nahregurl}{development comparison} of three model families, including
 the participant-level uncertainty analysis on days 21--25. Andres Arango
 Martinez reviewed related work, audited the dataset, drafted the protocol,
 verified data preparation, and conducted the initial development comparison
-and individual Ridge pilot. He led the \href{\finalrunurl}{frozen evaluation}
-and integrated the report. The group agreed to try AI-assisted model
-refinement, and Andres directed its implementation and verification.
-The evidence is linked in the \href{\contributionsurl}{contribution record}.
+and individual Ridge pilot. He led the \href{\finalrunurl}{frozen evaluation},
+integrated the report, and directed the team's AI-assisted sweep.
 
+\begin{samepage}
 \paragraph{Reproduction and attribution.}
 The \href{\preparationurl}{preparation workflow} rebuilds the common input
 tables. The \href{\finalrunurl}{final-run guide} gives the pinned environment
 and commands for fitting, forecasting, scoring, and independent verification.
+Kate's \href{\katetrainurl}{training} and \href{\kateevalurl}{evaluation}
+scripts and published predictions provide a second implementation.
+A local rerun reproduced the reported Ridge and baseline results to the
+displayed precision. The forest and XGBoost scores differed from the upload,
+and the top XGBoost setting changed. Ridge remained the selected family.
+The report records the uploaded tree-model values.
 The \href{\assetcodeurl}{asset generator} reconstructs the two empirical
-figures and the held-out results tables. OpenAI Codex
-assisted with implementation, execution checks, figure generation, and
-report drafting under Andres's direction.
+figures and the tables from Andres's run. OpenAI Codex assisted with
+implementation, execution checks, figure generation, and report drafting
+under Andres's direction.\par
+\end{samepage}

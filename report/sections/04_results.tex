@@ -1,69 +1,139 @@
 \section{Results}
 \subsection{Development results and model choice}
-In Andres's initial comparison, Ridge ($\alpha=1$) had a pooled inner MAE
-of 0.527363 and a days 21--25 reference MAE of 0.520618. Random Forest and
-XGBoost gave reference MAEs of 0.521596 and 0.522159 on those same 4,932
-outcomes. We therefore froze the Ridge settings for the primary feature comparison.
-Nahreg tuned each predictor set separately and also selected Ridge with
-$\alpha=1$ each time. Table~\ref{tab:dev} compares both implementations on
-the same validation outcomes. Adding habits lowered MAE by 0.000032 in
-Andres's run and by 0.000301 in Nahreg's. Each comparison uses its own
-reference because the two preprocessing pipelines differ.
-Nahreg's three participant-bootstrap intervals for the changes included zero.
-The historical median scored 0.502332 in both runs.
+Ridge ranked first on the reference inputs in Andres's and Kate's searches
+(Table~\ref{tab:families}). Nahreg's search also selected $\alpha=1$ for
+each team predictor set. The tuning grids differed, so the family ranking
+describes the settings evaluated for this task.
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Reference MAE for each model family. Inner scores pool 9,888
+  observations. Outer scores use the same 4,932 outcomes from days 21--25.
+  \href{\experimentsurl}{Andres's records} and \href{\kateresultsurl}{Kate's summary}.}
+  \label{tab:families}
+  \begin{tabular}{@{}lrrrr@{}}\toprule
+    & \multicolumn{2}{c}{Andres} & \multicolumn{2}{c}{Kate} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Family & Inner & Outer & Inner & Outer \\
+    \midrule
+    Ridge & \textbf{0.527363} & \textbf{0.520618} & \textbf{0.527313} & \textbf{0.520545} \\
+    Random Forest & 0.529538 & 0.521596 & 0.528845 & 0.521811 \\
+    XGBoost & 0.529405 & 0.522159 & 0.530019 & 0.523242 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Adding habits gave the smallest validation MAE among the Ridge variants
+in all three implementations, with a reduction of 0.000032 for Andres
+and 0.000301 for Kate and Nahreg (Table~\ref{tab:dev}). Kate and Nahreg's
+four variants yielded the same 5,000 forecasts per variant to within
+$2\times10^{-13}$. The different searches led to numerically equivalent validation forecasts
+for these four variants.
+Their adapted Kaggle models used different penalties and gave different
+forecasts. Nahreg's three paired intervals for the feature-group changes
+included zero. The historical median scored 0.502332 in all three runs.
 
 \begin{table}[!htbp]
   \centering\small
   \caption{Validation MAE on 4,932 observed participant-days, days 21--25.
-  Each addition includes the reference predictors. Lower values are better.
-  \href{\experimentsurl}{Andres's run} and \href{\nahregurl}{Nahreg's notebook}.}
+  Each addition includes the reference predictors.
+  \href{\experimentsurl}{Andres's run}, \href{\nahregurl}{Nahreg's notebook},
+  and \href{\kateouterurl}{Kate's scores}.}
   \label{tab:dev}
   \begin{tabular}{@{}lrrrr@{}}\toprule
     Implementation & Reference & + Psychology & + Habits & + Both \\
     \midrule
     Andres & 0.520618 & 0.521384 & 0.520586 & 0.521455 \\
     Nahreg & 0.520545 & 0.521334 & 0.520244 & 0.521150 \\
+    Kate & 0.520545 & 0.521334 & 0.520244 & 0.521150 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Held-out forecasts}
-The historical median had the smallest MAE, smallest RMSE, and highest
-$R^2$ (Table~\ref{tab:test}). It ranked first by MAE on every test day.
-The adapted Kaggle Ridge ranked second by MAE each day and reduced pooled
-MAE by 0.007258 points relative to the team reference. The historical
-median improved on the adapted Ridge by a further 0.016363 points.
+In both evaluations, the historical median had the smallest MAE and
+RMSE and the highest $R^2$. The adapted Kaggle Ridge was the strongest
+fitted model and reduced MAE by 0.007257 points for Andres and 0.007765
+for Kate, each relative to their own reference. The historical median
+beat those adapted models by a further 0.016363 and 0.015795 points,
+respectively (Table~\ref{tab:test}).
 All fitted models improved on the training mean and persistence.
 
 \begin{table}[!htbp]
   \centering\small
-  \caption{Held-out scores on the same 4,930 observed outcomes, days 26--30.
-  Each method issued 5,000 forecasts. MAE and RMSE are in craving-score points.}
+  \setlength{\tabcolsep}{4pt}
+  \caption{Both evaluations scored the same 4,930 outcomes on days
+  26--30, with 5,000 forecasts per method. Kate's fitting MAE uses
+  23,721 outcomes from days 2--25.
+  \href{\finalrunurl}{Andres's run} and \href{\katetesturl}{Kate's scores}.}
   \label{tab:test}
-  \input{../results/tables/milestone4_test_metrics.tex}
+  \begin{tabular}{@{}lrrrrrrr@{}}\toprule
+    & \multicolumn{3}{c}{Andres, test} & \multicolumn{3}{c}{Kate, test} & Kate, fit \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-8}
+    Method & MAE & RMSE & $R^2$ & MAE & RMSE & $R^2$ & MAE \\
+    \midrule
+    Reference Ridge & 0.531967 & 0.678204 & 0.838833 & 0.531907 & 0.678168 & 0.838850 & 0.537736 \\
+    Add psychology & 0.531773 & 0.677983 & 0.838938 & 0.531679 & 0.677944 & 0.838956 & 0.536479 \\
+    Add habits & 0.532124 & 0.678522 & 0.838682 & 0.531925 & 0.678383 & 0.838748 & 0.537368 \\
+    Add both & 0.531743 & 0.677970 & 0.838944 & 0.531509 & 0.677828 & 0.839012 & 0.536295 \\
+    Adapted Kaggle Ridge & 0.524710 & 0.670719 & 0.842371 & 0.524142 & 0.670317 & 0.842560 & 0.521612 \\
+    Training mean & 1.359607 & 1.689387 & $-0.000031$ & 1.359607 & 1.689387 & $-0.000031$ & -- \\
+    Persistence & 0.699290 & 0.894204 & 0.719826 & 0.699290 & 0.894204 & 0.719826 & -- \\
+    Historical median & \textbf{0.508347} & \textbf{0.656576} & \textbf{0.848948} & \textbf{0.508347} & \textbf{0.656576} & \textbf{0.848948} & -- \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 \subsection{Incremental value of psychology and habits}
-Relative to the reference Ridge, psychology reduced pooled test MAE by
-0.000194 points, habits increased it by 0.000156, and the combination reduced
-it by 0.000224. The corresponding 95\% intervals for MAE reduction were
-$[-0.001270,+0.001664]$, $[-0.000872,+0.000582]$, and
-$[-0.001320,+0.001741]$. The daily contrasts varied in direction
-(Table~\ref{tab:changes}, Figure~\ref{fig:comparisons}(b)).
+In both held-out runs, adding psychology alone or both groups reduced
+pooled MAE slightly, and adding habits alone increased it slightly.
+Adding both produced the largest reduction in each run (0.000224 for
+Andres and 0.000398 for Kate). All six paired intervals included zero.
+In each run, every addition yielded a mixture of gains and losses
+across the five test days (Tables~\ref{tab:changes} and~\ref{tab:kate-changes}).
 
 \begin{table}[!htbp]
   \centering\small
-  \caption{Paired MAE reduction relative to the reference. Positive values
-  favor the added predictors. Each day had 1,000 issued forecasts per method.}
+  \caption{Andres's paired MAE reductions. Positive values favor adding
+  predictors to the reference. Intervals are pointwise and pooled
+  over the observed test days.}
   \label{tab:changes}
   \input{../results/tables/milestone4_test_differences.tex}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Kate's paired MAE reductions. The
+  \href{\kateciurl}{95\% intervals} apply to the pooled test contrasts.}
+  \label{tab:kate-changes}
+  \begin{tabular}{@{}lrrrr@{}}\toprule
+    & Observed & \multicolumn{3}{c}{MAE reduction from adding} \\
+    \cmidrule(lr){3-5}
+    Day & outcomes & Psychology & Habits & Both \\
+    \midrule
+    26 &   987 & $+0.000354$ & $+0.000606$ & $+0.000285$ \\
+    27 &   987 & $+0.001333$ & $-0.000883$ & $+0.001661$ \\
+    28 &   985 & $-0.000459$ & $+0.001941$ & $+0.000788$ \\
+    29 &   992 & $+0.000049$ & $-0.000178$ & $+0.000375$ \\
+    30 &   979 & $-0.000138$ & $-0.001579$ & $-0.001129$ \\
+    Overall & 4,930 & $+0.000228$ & $-0.000017$ & $+0.000398$ \\
+    \addlinespace
+    \multicolumn{2}{@{}l}{95\% lower bound} & $-0.001232$ & $-0.000715$ & $-0.001147$ \\
+    \multicolumn{2}{@{}l}{95\% upper bound} & $+0.001687$ & $+0.000727$ & $+0.001901$ \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 \subsection{Model complexity and the team exploration}
 \label{sec:exploratory-results}
 In Andres's run, one forest scored 0.357 fitting MAE and 0.536 validation MAE,
 versus 0.530 in validation for the selected forest. Ridge at $\alpha=100$
-scored 0.530035 versus 0.527363 at $\alpha=1$. The more flexible forest's lower training error did not carry forward, and stronger shrinkage also worsened Ridge validation error.
+scored 0.530035 versus 0.527363 at $\alpha=1$. The more flexible forest's lower training error did not carry forward,
+and stronger shrinkage also worsened Ridge validation error. Kate's
+unrestricted forest with a five-observation leaf minimum reached fitting MAE
+0.359 and validation MAE 0.542 in fold~3. Her final Ridge variants showed small
+fitting-to-test changes (Table~\ref{tab:test}). Days can differ in
+forecast difficulty, so these gaps describe performance across periods.
 
 The \href{\sweepurl}{team sweep} ranked 208 configurations by pooled MAE
 across the three inner folds and evaluated the shortlist on days 21--25.
@@ -78,7 +148,7 @@ carried through to the predictor-selection and PCA comparisons below.
 \begin{figure}[H]
   \centering
   \includegraphics[width=.88\linewidth]{milestone4_heldout_comparison}
-  \caption{Test and development comparisons. Panels (a--b) use days
+  \caption{Test and development comparisons. Panels (a--b) use Andres's days
   26--30, with pointwise 95\% paired participant-bootstrap intervals in (b).
   Panels (c--d) use days 21--25 from the \href{\sweepurl}{AI-assisted sweep}
   and \href{\piloturl}{five-participant pilot}.

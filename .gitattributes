@@ -8,3 +8,6 @@
 # Keep manifest hashes reproducible across Git checkouts.
 /data/processed/next_day/development/*.csv -text
 /data/processed/next_day/development/*.json -text
+
+# Preserve the recorded SHA-256 of the original pre-scoring forecasts.
+/work/andres/06_experiments/runs/final_20261203/forecasts.csv -text

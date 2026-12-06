@@ -1,6 +1,7 @@
 \section{Data and preparation}
 We used version~1 of DataSciKhan's \textit{Smoking Addiction Dataset}
-on Kaggle~\cite{dataset}. The verified CSV has 30,000 rows and 35 columns.
+on Kaggle~\cite{dataset}. The \href{\rawdataurl}{verified CSV} has
+30,000 rows and 35 columns.
 Each of 1,000 simulated participants has one row on each of 30 indexed
 days. The fields describe profiles, nicotine pouch use, craving,
 psychological states, and daily habits using categories, numeric
@@ -24,11 +25,10 @@ adjacent-day craving pairs was 0.859. Subtracting each participant's mean
 over those days reduced it to $-0.054$ on the same pairs
 (Figure~\ref{fig:training}). This suggests that differences in typical
 craving across participants account for much of the pooled association.
-A comparison with each person's historical median therefore tests whether a model can improve on that person's typical level. We used the participant means only for this diagnostic.
-An earlier \href{\auditurl\#161-temporal-structure-within--and-between-participant-variation}{descriptive audit}
-summarized all 30 days. This diagnostic uses days 1--20. The
-\href{\methodologyurl\#1-forecast-cohort-and-chronological-split}{protocol}
-uses target days 2--25 for model selection.
+This motivates the historical median as a benchmark for each person's
+typical level. Participant centering was used only for this diagnostic.
+The \href{\methodologyurl\#1-forecast-cohort-and-chronological-split}{protocol}
+uses target days 2--25 for model development.
 
 \begin{figure}[!htbp]
   \centering

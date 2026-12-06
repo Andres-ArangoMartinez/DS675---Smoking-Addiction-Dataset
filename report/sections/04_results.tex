@@ -26,12 +26,10 @@ describes the settings evaluated for this task.
 Adding habits gave the smallest validation MAE among the Ridge variants
 in all three implementations, with a reduction of 0.000032 for Andres
 and 0.000301 for Kate and Nahreg (Table~\ref{tab:dev}). Kate and Nahreg's
-four variants yielded the same 5,000 forecasts per variant to within
-$2\times10^{-13}$. The different searches led to numerically equivalent validation forecasts
-for these four variants.
-Their adapted Kaggle models used different penalties and gave different
-forecasts. Nahreg's three paired intervals for the feature-group changes
-included zero. The historical median scored 0.502332 in all three runs.
+four variants yielded validation forecasts within $2\times10^{-13}$
+of each other. Their adapted Kaggle models used different penalties.
+Nahreg's three paired intervals for the feature-group changes included
+zero. The historical median scored 0.502332 in all three runs.
 
 \begin{table}[!htbp]
   \centering\small
@@ -85,67 +83,53 @@ All fitted models improved on the training mean and persistence.
 \end{table}
 
 \subsection{Incremental value of psychology and habits}
-In both held-out runs, adding psychology alone or both groups reduced
-pooled MAE slightly, and adding habits alone increased it slightly.
-Adding both produced the largest reduction in each run (0.000224 for
-Andres and 0.000398 for Kate). All six paired intervals included zero.
-In each run, every addition yielded a mixture of gains and losses
-across the five test days (Tables~\ref{tab:changes} and~\ref{tab:kate-changes}).
+Psychology alone and both groups together slightly reduced pooled MAE.
+Habits alone slightly increased it. Adding both gave the largest reduction
+in each run, and all six paired intervals included zero
+(Table~\ref{tab:changes}). Each addition yielded both gains and losses
+across the five test days. The \href{\andresciurl}{Andres contrasts} and
+\href{\katedifferencesurl}{Kate contrasts} give the daily values.
 
 \begin{table}[!htbp]
   \centering\small
-  \caption{Andres's paired MAE reductions. Positive values favor adding
-  predictors to the reference. Intervals are pointwise and pooled
-  over the observed test days.}
+  \setlength{\tabcolsep}{4pt}
+  \caption{Pooled MAE reduction on the same 4,930 test outcomes.
+  Each run uses its own reference Ridge. Positive values favor the added
+  inputs. Intervals are pointwise paired 95\% participant-bootstrap
+  intervals. \href{\andresciurl}{Andres's estimates} and
+  \href{\kateciurl}{Kate's estimates}.}
   \label{tab:changes}
-  \input{../results/tables/milestone4_test_differences.tex}
-\end{table}
-
-\begin{table}[!htbp]
-  \centering\small
-  \caption{Kate's paired MAE reductions. The
-  \href{\kateciurl}{95\% intervals} apply to the pooled test contrasts.}
-  \label{tab:kate-changes}
   \begin{tabular}{@{}lrrrr@{}}\toprule
-    & Observed & \multicolumn{3}{c}{MAE reduction from adding} \\
-    \cmidrule(lr){3-5}
-    Day & outcomes & Psychology & Habits & Both \\
+    & \multicolumn{2}{c}{Andres} & \multicolumn{2}{c}{Kate} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Added predictors & $\Delta$MAE & 95\% interval & $\Delta$MAE & 95\% interval \\
     \midrule
-    26 &   987 & $+0.000354$ & $+0.000606$ & $+0.000285$ \\
-    27 &   987 & $+0.001333$ & $-0.000883$ & $+0.001661$ \\
-    28 &   985 & $-0.000459$ & $+0.001941$ & $+0.000788$ \\
-    29 &   992 & $+0.000049$ & $-0.000178$ & $+0.000375$ \\
-    30 &   979 & $-0.000138$ & $-0.001579$ & $-0.001129$ \\
-    Overall & 4,930 & $+0.000228$ & $-0.000017$ & $+0.000398$ \\
-    \addlinespace
-    \multicolumn{2}{@{}l}{95\% lower bound} & $-0.001232$ & $-0.000715$ & $-0.001147$ \\
-    \multicolumn{2}{@{}l}{95\% upper bound} & $+0.001687$ & $+0.000727$ & $+0.001901$ \\
+    Psychology & \(+0.000193765\) & \([-0.001269969,\,+0.001664469]\) & \(+0.000228318\) & \([-0.001232450,\,+0.001687106]\) \\
+    Habits & \(-0.000156439\) & \([-0.000871830,\,+0.000582483]\) & \(-0.000017132\) & \([-0.000714563,\,+0.000727478]\) \\
+    Both groups & \(+0.000223854\) & \([-0.001319955,\,+0.001741159]\) & \(+0.000398431\) & \([-0.001146910,\,+0.001901349]\) \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Model complexity and the team exploration}
 \label{sec:exploratory-results}
-In Andres's run, one forest scored 0.357 fitting MAE and 0.536 validation MAE,
-versus 0.530 in validation for the selected forest. Ridge at $\alpha=100$
-scored 0.530035 versus 0.527363 at $\alpha=1$. The more flexible forest's lower training error did not carry forward,
-and stronger shrinkage also worsened Ridge validation error. Kate's
-unrestricted forest with a five-observation leaf minimum reached fitting MAE
-0.359 and validation MAE 0.542 in fold~3. Her final Ridge variants showed small
-fitting-to-test changes (Table~\ref{tab:test}). Days can differ in
-forecast difficulty, so these gaps describe performance across periods.
+One flexible forest in Andres's search scored 0.357 MAE in fitting and
+0.536 in validation, compared with 0.530 validation MAE for the selected
+forest. In Kate's third fold, the unrestricted forest scored 0.359 in
+fitting and 0.542 in validation. Stronger Ridge shrinkage also raised
+inner-fold MAE in Andres's search (0.530035 at $\alpha=100$ versus
+0.527363 at $\alpha=1$).
 
-The \href{\sweepurl}{team sweep} ranked 208 configurations by pooled MAE
-across the three inner folds and evaluated the shortlist on days 21--25.
-Tables~\ref{tab:sweep-settings} and~\ref{tab:sweep-regularization} give the
-validation MAE for the 18 method-specific winners. The selected refined-grid
-settings were Ridge $\alpha=3$,
-Random Forest with 100 trees, depth 6, minimum leaf size 5, and all
-features eligible for splits, and XGBoost with 200 rounds, depth 2,
-learning rate 0.06, $L_2=10$, and minimum child weight 15. These settings
-carried through to the predictor-selection and PCA comparisons below.
+The \href{\sweepurl}{AI-assisted sweep} ranked 208 configurations on the
+inner folds and scored the shortlist on days 21--25. Ridge with nine
+craving-history inputs gave the lowest validation MAE among shortlisted
+learned models (0.519596). The historical median scored 0.502332. PCA
+raised validation MAE for all three families, including Ridge (0.552949).
+Early stopping lowered XGBoost MAE from 0.523681 for the matched
+500-round control to 0.522683. The sweep record gives the selected
+settings and validation scores for all 18 method-specific winners.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=.88\linewidth]{milestone4_heldout_comparison}
   \caption{Test and development comparisons. Panels (a--b) use Andres's days
@@ -155,58 +139,6 @@ carried through to the predictor-selection and PCA comparisons below.
   \href{\assetcodeurl}{Code to reproduce the comparisons}.}
   \label{fig:comparisons}
 \end{figure}
-
-\begin{table}[H]
-  \centering\small
-  \caption{Inner-fold winners by exploration technique. Each cell gives
-  the selected input setting and its MAE on days 21--25.}
-  \label{tab:sweep-settings}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.235\linewidth}@{}}
-    \toprule
-    \textbf{Technique} & \textbf{Ridge} & \textbf{Random Forest} & \textbf{XGBoost} \\
-    \midrule
-    Refined grid & 23 reference inputs\newline 0.520647 &
-    23 reference inputs\newline 0.521413 & 23 reference inputs\newline 0.522567 \\[3pt]
-    \raggedright Predictor groups & 9 craving-history inputs\newline 0.519596 &
-    Reference + habits (29)\newline 0.521707 & 9 craving-history inputs\newline 0.522397 \\[3pt]
-    Backward elimination & 22 retained inputs\newline 0.520439 &
-    16 retained inputs\newline 0.521284 & 8 retained inputs\newline 0.521477 \\[3pt]
-    Permutation ranking & 16 retained inputs\newline 0.520147 &
-    20 retained inputs\newline 0.521218 & 8 retained inputs\newline 0.521749 \\[3pt]
-    PCA & 24 components\newline 0.552949 &
-    12 components\newline 0.568484 & 12 components\newline 0.560444 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-PCA operates on the encoded and scaled columns, so 24 components can be
-fitted from 23 raw fields. Among the shortlisted learned models, Ridge with nine craving-history
-inputs had the lowest validation MAE (0.519596). The historical median
-scored 0.502332. PCA raised validation MAE for all three families.
-
-\begin{table}[H]
-  \centering\small
-  \caption{Selected regularization and stopping settings in the same sweep.}
-  \label{tab:sweep-regularization}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.57\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
-    \toprule
-    \textbf{Technique} & \textbf{Selected hyperparameters} & \textbf{MAE}\newline Days 21--25 \\
-    \midrule
-    Lasso & $\alpha=0.003$. The refit retained 13 active raw predictors. & 0.520131 \\[3pt]
-    Elastic Net & $\alpha=0.003$ and L1 ratio 0.90. The refit retained 13
-    active raw predictors. & 0.520248 \\[3pt]
-    XGBoost early stopping & Two-day stopping slice and patience of 15
-    rounds. Selected 125, 168, and 124 rounds in the three folds and 225
-    for the development refit. Other XGBoost settings were fixed at the
-    refined-grid winner's values. & 0.522683 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Early stopping improved on the otherwise matched 500-round control
-(0.523681). The best XGBoost version on days 21--25 used eight inputs from
-backward elimination and 200 rounds (0.521477). These experiments used
-development data through day 25.
 
 \subsection{Shared and participant-specific Ridge}
 The shared Ridge averaged 0.5722 MAE across the five sampled participants,

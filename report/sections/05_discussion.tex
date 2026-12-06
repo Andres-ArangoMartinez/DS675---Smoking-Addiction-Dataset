@@ -13,18 +13,18 @@ margin.
 
 \subsection{What the comparison with Kaggle establishes}
 Nugroho's saved Ridge results for days 26--30 were MAE 0.2566, RMSE 0.3272,
-and $R^2=0.9625$~\cite[cell~29, zero-based]{nugroho}. That notebook fitted on
-days 1--20, used target-day measurements, and allowed rolling windows to cross
-participant boundaries. Its reported scores therefore describe a different prediction task and training period. Our adaptation kept the Ridge setting and predictor
-families, used only information through the preceding day, and built windows
-within each participant. Andres and Kate each refitted their adaptation
-on the same days 2--25 as their four variants. Their adapted Ridge models
-used the same 49 predictors and $\alpha=1$, with the preprocessing
-choices described in Methodology. Both outperformed their corresponding
-variants. Kate's analysis retained extreme anxiety-ratio values because
-the benchmark specifies a $10^{-6}$ denominator adjustment. The Kaggle
-comparison evaluates complete pipelines. The four team variants estimate
-the value of adding predictors while holding the Ridge procedure fixed.
+and $R^2=0.9625$~\cite[cell~29, zero-based]{nugroho}. The author's
+\href{\nugrohogithuburl}{separate GitHub revision} reports the same three
+Ridge values in that cell. The original Kaggle notebook fitted on days
+1--20, used target-day measurements, and allowed rolling windows to cross
+participants. These scores describe a different prediction task and fitting
+period. Andres and Kate retained the 49-input design and $\alpha=1$,
+limited inputs to information through the preceding day, and built windows
+within each participant. They used the same fitting and scoring rows as for
+their four variants. The adapted models had the lowest MAE among the
+fitted models in both evaluations. The Kaggle comparison evaluates complete
+pipelines. Within each team implementation, the four variants estimate the
+value of added predictors under the same Ridge procedure.
 
 \subsection{What can a participant's craving history tell us?}
 The simplest strong forecast in both periods was each participant's

@@ -126,7 +126,7 @@ Give each existing document one clear purpose:
 - methodology.md: the current proposed or agreed scientific protocol.
 - decisions.md: brief records of consequential decisions or changes.
 - contributions.md: actual contributions and supporting evidence.
-- experiment_template.md: a short record of an individual experiment.
+- [retired experiment template filename]: a short record of an individual experiment.
 
 Keep shared information in one primary location and link to it.
 Do not repeat full procedures across these documents.

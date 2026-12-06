@@ -1,5 +1,7 @@
 # Set up DS675 project structure
 
+Editorial note for Milestone 4. The transcript and two accompanying prompt excerpts mark references to the retired experiment template in brackets. The transcript’s repository links point to the corresponding setup revisions. The unedited records are preserved in the [pinned setup archive](https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/tree/86dca3e6700ee6dff5600038baf5badd8d2a202b/work/andres/evidence%20_%20AI_assistance/Repository%20setup).
+
 > User context
 >
 > Attachments:
@@ -35,7 +37,7 @@
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/data/raw/.gitkeep` (+1 -0)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/contributions.md` (+15 -0)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/decisions.md` (+15 -0)
-> - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/experiment_template.md` (+33 -0)
+> - Wrote `[retired experiment template path]` (+33 -0)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/methodology.md` (+91 -0)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/work_plan.md` (+14 -0)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/notebooks/README.md` (+5 -0)
@@ -86,7 +88,7 @@
 > Understood. I’ll use English for the rest of this chat. The repository documentation is already in English, and my completion summary will clearly identify what I created and verified so the chat can serve as evidence of AI assistance.
 </details>
 
-Completed locally: **31 new files**, all documentation in English. Start with [README.md](<./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/README.md>).
+Completed locally: **31 new files**, all documentation in English. Start with [README.md](https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/dd8abd83736990fc41375903bb5ee819b5420633/README.md).
 
 Created the collaboration guide, `.gitignore`, five planning/traceability documents, directory guides and placeholders, and the LaTeX report with six sections and bibliography.
 
@@ -129,11 +131,11 @@ For authorship evidence, this chat documents AI assistance in creating and check
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/README.md` (+15 -42)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/contributions.md` (+7 -11)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/decisions.md` (+7 -11)
-> - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/experiment_template.md` (+9 -30)
+> - Wrote `[retired experiment template path]` (+9 -30)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/work_plan.md` (+29 -10)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/methodology.md` (+33 -66)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/data/README.md` (+13 -16)
-> - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/experiment_template.md` (+1 -1)
+> - Wrote `[retired experiment template path]` (+1 -1)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/notebooks/README.md` (+2 -2)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/presentation/README.md` (+4 -4)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/results/README.md` (+5 -9)
@@ -173,7 +175,7 @@ For authorship evidence, this chat documents AI assistance in creating and check
 
 Improved the existing repository locally, keeping its folder structure.
 
-- **Simpler navigation:** [README.md](<./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/README.md>) now gives teammates a next step and evaluators direct routes to evidence.
+- **Simpler navigation:** [README.md](https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/7b689f0159acadd2c866c4202616114eb433f3b3/README.md) now gives teammates a next step and evaluators direct routes to evidence.
 - **Lighter collaboration:** Issues are optional; substantive shared changes retain teammate review. Experiment records link shared settings instead of repeating them.
 - **Cleaner report:** drafting guidance moved into comments, compilation instructions appear only in the report guide, and bibliography entries contain source information.
 
@@ -208,7 +210,7 @@ The team still needs to agree on the prediction scenario, dataset/features, eval
 > Leave owners unassigned unless an actual agreement is documented.
 > Do not create another tracking document.
 >
-> 2. Make docs/experiment_template.md directly reusable under
+> 2. Make [retired experiment template path] directly reusable under
 > results/experiments/<experiment-id>/record.md without requiring
 > manual link repairs. Keep shared information referenced rather
 > than duplicated, and retain enough detail to reproduce each run.
@@ -243,7 +245,7 @@ The team still needs to agree on the prediction scenario, dataset/features, eval
 >
 > <details><summary>Edited 3 files</summary>
 >
-> - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/experiment_template.md` (+2 -2)
+> - Wrote `[retired experiment template path]` (+2 -2)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/work_plan.md` (+8 -5)
 > - Wrote `./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/report/README.md` (+10 -2)
 >
@@ -252,9 +254,9 @@ The team still needs to agree on the prediction scenario, dataset/features, eval
 
 Updated three files:
 
-- [work_plan.md](<./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/work_plan.md>): added a small **Current tasks** table with proposed steps and unassigned owners.
-- [experiment_template.md](<./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/docs/experiment_template.md>): links now work unchanged when copied into an experiment folder; version and reproducibility details remain required.
-- [report/README.md](<./ML NJIT/MiniProject/DS675 - Smoking Addiction Dataset/report/README.md>): added the writing workflow and clarified that one teammate can compile and share the PDF.
+- [work_plan.md](https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/ee92598fa30cd88d6395f0336a64150a0b597ced/docs/work_plan.md): added a small **Current tasks** table with proposed steps and unassigned owners.
+- [retired experiment template]: links now work unchanged when copied into an experiment folder; version and reproducibility details remain required.
+- [report/README.md](https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/ee92598fa30cd88d6395f0336a64150a0b597ced/report/README.md): added the writing workflow and clarified that one teammate can compile and share the PDF.
 
 Passed 56 link/path checks, including the template’s intended location. Reviewed the diff and whitespace checks. Scientific content, rubric requirements, and folder structure remain unchanged. No commits or remote changes were made.
 

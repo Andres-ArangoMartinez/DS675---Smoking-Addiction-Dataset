@@ -31,6 +31,8 @@ With the pinned environment below, reproduce the comparison using a new run ID.
 
 ## Reproduce from the repository root
 
+Use the [pinned reproduction checkout](../../../docs/evidence_review.md#repeat-the-checks) for the archived development and final runs and for reruns that use their manifests. The preparation verifier checks the original protocol fingerprint.
+
 Use Python 3.14.4. The original run used Windows x64 and the pinned CPU environment. The command verifies the shared export with the preparation verifier and reads the development tables and features as published. [Dependencies](requirements.txt) · [Shared input manifest](../../../data/processed/next_day/development/manifest.json)
 
 ```powershell

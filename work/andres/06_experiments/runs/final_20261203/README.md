@@ -21,7 +21,7 @@ The working test export is in this run’s Git-ignored `tmp/` directory. The tes
 
 ## Reproduce locally
 
-Run from the repository root with the development export and canonical CSV in place. Use a new run ID. The three evaluation stages are implemented in [run_final.py](../../run_final.py). [verify_final.py](../../verify_final.py) recalculates metrics using the standard library and uses NumPy only for the bootstrap random draws.
+Run from the root of the [pinned reproduction checkout](../../../../../docs/evidence_review.md#repeat-the-checks) with the development export and canonical CSV in place. The archived run checks the original protocol and methodology document fingerprints. Use a new run ID. The three evaluation stages are implemented in [run_final.py](../../run_final.py). [verify_final.py](../../verify_final.py) recalculates metrics using the standard library and uses NumPy only for the bootstrap random draws.
 
 ```powershell
 py -3.14 -m venv work/andres/06_experiments/.venv

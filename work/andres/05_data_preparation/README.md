@@ -4,6 +4,8 @@ This step builds the working tables for the supervised regression experiment. Ea
 
 ## Generate the development tables
 
+For the archived export, use the [pinned reproduction checkout](../../../docs/evidence_review.md#repeat-the-checks) before running these commands or the preparation notebook. The verifier checks the original protocol fingerprint.
+
 Run from the repository root with the [tracked CSV](../../../data/raw/Nicotine_Craving_Anxiety_Dynamics_30Days.csv) in place. The generator uses the standard library and supports Python 3.10 or later. Use Python 3.14.4 with the versions in [requirements.txt](requirements.txt) to reproduce the verified export and execute the verifier and notebook. The manifest records the Python version. Use a fresh output directory when comparing runs across interpreter versions.
 
 ```powershell
@@ -73,7 +75,7 @@ The tests cover exact lags with missing data, a zero outcome, participant bounda
 | Fitting-only preprocessing (§§2–3) | The notebook recalculates the fitted statistics and checks how the fitted transforms handle a validation-only category and missing value. |
 | Comparable Kaggle inputs (§4) | The verifier rebuilds the 49 predictors and checks that the adapted benchmark uses the same forecast keys. |
 
-Use these verified tables for the trial fits and comparisons in the [execution plan](../../../docs/work_plan.md). Record the shared manifest revision or hash alongside predictions and metrics.
+Use these verified tables for the trial fits and comparisons in the [execution record](../../../docs/work_plan.md). Record the shared manifest revision or hash alongside predictions and metrics.
 
 ## Prepare the final test after model selection
 

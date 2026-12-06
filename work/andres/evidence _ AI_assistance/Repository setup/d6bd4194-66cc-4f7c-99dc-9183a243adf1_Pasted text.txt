@@ -79,7 +79,7 @@ docs/
     work_plan.md
     decisions.md
     contributions.md
-    experiment_template.md
+    [retired experiment template filename]
 data/
     README.md
     raw/

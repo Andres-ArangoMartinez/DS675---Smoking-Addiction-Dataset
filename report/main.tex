@@ -1,10 +1,10 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1in,headheight=15pt]{geometry}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.87in,headheight=15pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[expansion=false]{microtype}
 \usepackage{graphicx}
-\usepackage{booktabs,float}
+\usepackage{booktabs,float,array}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{xcolor,fancyhdr}
 \usepackage{hyperref}
@@ -17,6 +17,9 @@
 \graphicspath{{../results/figures/}}
 \setlength{\emergencystretch}{1em}
 \setlength{\abovecaptionskip}{5pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\raggedbottom
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{navy}DS675 Milestone 4}
@@ -35,6 +38,7 @@
 \newcommand{\sweepurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/a6c08bf99f93b7b76c2d5a6ffbf35146351b0f68/work/andres/06_experiments/runs/exploratory_sweep_20261203/review.md}
 \newcommand{\piloturl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/a6c08bf99f93b7b76c2d5a6ffbf35146351b0f68/work/andres/06_experiments/runs/participant_ridge_20261203/review.md}
 \newcommand{\assetcodeurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/bf2d681363da5251945201ff586cf5023965255a/src/build_milestone4_assets.py}
+\newcommand{\courseurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/b40bff0cd280133fe62f5ff4432265521f830537/work/andres/06_experiments/course_review.md}
 \newcommand{\contributionsurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/main/docs/contributions.md}
 \newcommand{\nahregurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/1950b4ce7d87eaa28deff77fbdc5e5c29adf6967/work/nahreg/experiments/experiment_notebook.ipynb}
 \newcommand{\nahregsettingsurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/8eec958ed37fd33f2efbb0d31f47f7788dfcd6ad/work/nahreg/experiments/best_per_cell.csv}
@@ -58,9 +62,9 @@
 \noindent\small
 \href{\proposalurl}{Milestone 2 proposal}\quad
 \href{\repourl}{Project repository}\quad
-\href{\experimentsurl}{Experiment code}\quad
-\href{\finalrunurl}{Verified test run}\quad
-\href{\assetcodeurl}{Figure and table code}
+\href{\experimentsurl}{Primary experiment}\quad
+\href{\nahregurl}{Nahreg notebook}\quad
+\href{\finalrunurl}{Final test and reproduction}
 \normalsize
 
 \begin{abstract}
@@ -79,9 +83,7 @@ adapted Kaggle Ridge (0.524710) and the best team Ridge variant (0.531743).
 \input{sections/02_data}
 \input{sections/03_methodology}
 \input{sections/04_results}
-\clearpage
 \input{sections/05_discussion}
-\clearpage
 \input{sections/06_conclusions_contributions}
 
 \begingroup

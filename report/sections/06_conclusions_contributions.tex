@@ -21,13 +21,10 @@ refinement, and Andres directed its implementation and verification.
 The evidence is linked in the \href{\contributionsurl}{contribution record}.
 
 \paragraph{Reproduction and attribution.}
-The repository contains the source CSV and its provenance, the shared
-development export, the scripts for fitting and scoring, and the frozen
-test evidence. The \href{\assetcodeurl}{asset generator} in
-\texttt{src/build\_milestone4\_assets.py} checks source and results
-fingerprints, reconstructs the training diagnostic, and uses the recorded
-test and development scores for the figures and tables. Its pinned
-dependencies are in \texttt{src/requirements-report.txt}. The experiment uses scikit-learn Ridge and
-Random Forest and the XGBoost regressor~\cite{pedregosa,chen}. OpenAI Codex
+The \href{\preparationurl}{preparation workflow} rebuilds the common input
+tables. The \href{\finalrunurl}{final-run guide} gives the pinned environment
+and commands for fitting, forecasting, scoring, and independent verification.
+The \href{\assetcodeurl}{asset generator} reconstructs the two empirical
+figures and the held-out results tables. OpenAI Codex
 assisted with implementation, execution checks, figure generation, and
 report drafting under Andres's direction.

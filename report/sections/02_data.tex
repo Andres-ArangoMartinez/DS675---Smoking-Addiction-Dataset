@@ -8,7 +8,7 @@ measurements, and a clock-time field. The \href{\datarecordurl}{data record}
 documents provenance and the CSV's SHA-256 hash.
 
 \subsection{Integrity and missingness}
-Observed craving scores range from 0 to 10. The
+The 29,651 observed craving scores range from 0 to 10. The
 \href{\auditurl\#17-integrity-missingness-and-consistency}{data audit}
 verified unique participant-day keys. Fourteen columns were incomplete,
 and 349 records (1.16\%) lacked a target score. We preserved valid zeros
@@ -24,15 +24,14 @@ adjacent-day craving pairs was 0.859. Subtracting each participant's mean
 over those days reduced it to $-0.054$ on the same pairs
 (Figure~\ref{fig:training}). This suggests that differences in typical
 craving across participants account for much of the pooled association.
-It motivated using both the latest observed score and the historical
-median as baselines. We used the participant means only for this diagnostic.
+A comparison with each person's historical median therefore tests whether a model can improve on that person's typical level. We used the participant means only for this diagnostic.
 An earlier \href{\auditurl\#161-temporal-structure-within--and-between-participant-variation}{descriptive audit}
 summarized all 30 days. The \href{\methodologyurl\#1-forecast-cohort-and-chronological-split}{protocol}
 restricted this diagnostic to days 1--20 and model selection to days 2--25.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{milestone4_training_pairs}
+  \includegraphics[width=.9\linewidth]{milestone4_training_pairs}
   \caption{Adjacent-day craving on days 1--20. Both panels use 18,600
   observed pairs. Panel (b) subtracts each participant's mean.
   Colors show pair counts on a shared log scale.

@@ -1,18 +1,21 @@
 \section{Discussion}
 \subsection{Do habits or psychological measures improve the forecast?}
-Nahreg's separate search and the frozen team test tell a similar story.
-The three paired intervals in each evaluation included zero, and the
-small shifts in error changed direction between validation and test.
-The added measurements gave little consistent predictive gain over
-profile and history in this panel (Table~\ref{tab:changes}).
+The main test asks whether daily measurements add information beyond
+profile and history. Habits reduced validation MAE in both implementations
+(Table~\ref{tab:dev}) and slightly increased test MAE. Psychology alone
+and both groups together showed the opposite pattern. Even the largest
+observed test improvement was 0.000224 points on the 0--10 scale.
+By comparison, the historical median reduced MAE by 0.023620 points
+relative to the same reference. The paired intervals for adding predictors
+span small gains and losses (Table~\ref{tab:changes}).
 
 \subsection{What the comparison with Kaggle establishes}
 Nugroho's saved Ridge results for days 26--30 were MAE 0.2566, RMSE 0.3272,
 and $R^2=0.9625$~\cite[cell~29, zero-based]{nugroho}. That notebook fitted on
 days 1--20, used target-day measurements, and allowed rolling windows to cross
-participant boundaries. Our adaptation kept the Ridge setting and predictor
+participant boundaries. Its reported scores therefore describe a different prediction task and training period. Our adaptation kept the Ridge setting and predictor
 families, used only information through the preceding day, and built windows
-within each participant. With common fitting and scoring rows, the adapted
+within each participant. We refitted it on the same days 2--25 as the team models. With common fitting and scoring rows, the adapted
 Kaggle pipeline outperformed the four team variants. The historical median
 ranked first, consistent with the differences in typical craving in
 Figure~\ref{fig:training}. The Kaggle comparison evaluates entire pipelines.
@@ -21,7 +24,10 @@ same Ridge procedure.
 
 \subsection{What can a participant's craving history tell us?}
 The simplest strong forecast in both periods was each participant's
-historical median. The training-period diagnostic suggests why.
+historical median. Its held-out $R^2$ summarizes errors against the pooled test
+mean, so differences between participants contribute to its value.
+Accuracy for day-to-day changes within a person is a different question.
+The training-period diagnostic illustrates the distinction.
 Typical craving differed substantially across participants, while adjacent
 scores within a participant had little linear association after centering
 (Figure~\ref{fig:training}). The team sweep also found that a Ridge using

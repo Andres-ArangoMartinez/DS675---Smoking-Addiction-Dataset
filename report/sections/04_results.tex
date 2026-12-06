@@ -3,20 +3,29 @@
 In Andres's initial comparison, Ridge ($\alpha=1$) had a pooled inner MAE
 of 0.527363 and a days 21--25 reference MAE of 0.520618. Random Forest and
 XGBoost gave reference MAEs of 0.521596 and 0.522159 on those same 4,932
-outcomes. We carried Ridge forward to the four predictor sets. Within Ridge,
-habits improved development MAE
-by 0.000032 points. Psychology and both groups increased it by
-0.000765 and 0.000836, respectively. The historical median gave the
-lowest development MAE, 0.502332. The
-\href{\experimentsurl}{development runs} record the inner rankings
-and four-way feature comparison.
+outcomes. We therefore froze the Ridge settings for the primary feature comparison.
+Nahreg tuned each predictor set separately and also selected Ridge with
+$\alpha=1$ each time. Table~\ref{tab:dev} compares both implementations on
+the same validation outcomes. Adding habits lowered MAE by 0.000032 in
+Andres's run and by 0.000301 in Nahreg's. Each comparison uses its own
+reference because the two preprocessing pipelines differ.
+Nahreg's three participant-bootstrap intervals for the changes included zero.
+The historical median scored 0.502332 in both runs.
 
-Nahreg's implementation also selected Ridge in each of the four predictor
-sets. On days 21--25, adding habits moved MAE from 0.520545 to 0.520244.
-Adding psychology or both groups raised it to 0.521334 and 0.521150,
-respectively. The three paired 95\% intervals included zero. The
-\href{\nahregurl}{notebook} reports these estimates on the same 4,932
-observed participant-days.
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Validation MAE on 4,932 observed participant-days, days 21--25.
+  Each addition includes the reference predictors. Lower values are better.
+  \href{\experimentsurl}{Andres's run} and \href{\nahregurl}{Nahreg's notebook}.}
+  \label{tab:dev}
+  \begin{tabular}{@{}lrrrr@{}}\toprule
+    Implementation & Reference & + Psychology & + Habits & + Both \\
+    \midrule
+    Andres & 0.520618 & 0.521384 & 0.520586 & 0.521455 \\
+    Nahreg & 0.520545 & 0.521334 & 0.520244 & 0.521150 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{Held-out forecasts}
 The historical median had the smallest MAE, smallest RMSE, and highest
@@ -35,13 +44,12 @@ All fitted models improved on the training mean and persistence.
 \end{table}
 
 \subsection{Incremental value of psychology and habits}
-Adding habits slightly lowered MAE in development and raised it on the final
-test. Psychology and both groups slightly reduced pooled test MAE, while the directions varied by
-day (Table~\ref{tab:changes}). The 95\% intervals in craving-score points
-were $[-0.001270,+0.001664]$ for psychology, $[-0.000872,+0.000582]$ for
-habits, and $[-0.001320,+0.001741]$ for both. Each included zero
-(Figure~\ref{fig:comparisons}(b)). In this panel, any incremental benefit was
-small relative to the improvement from using the historical median.
+Relative to the reference Ridge, psychology reduced pooled test MAE by
+0.000194 points, habits increased it by 0.000156, and the combination reduced
+it by 0.000224. The corresponding 95\% intervals for MAE reduction were
+$[-0.001270,+0.001664]$, $[-0.000872,+0.000582]$, and
+$[-0.001320,+0.001741]$. The daily contrasts varied in direction
+(Table~\ref{tab:changes}, Figure~\ref{fig:comparisons}(b)).
 
 \begin{table}[!htbp]
   \centering\small
@@ -51,26 +59,25 @@ small relative to the improvement from using the historical median.
   \input{../results/tables/milestone4_test_differences.tex}
 \end{table}
 
-\clearpage
-\subsection{Exploratory training checks}
+\subsection{Model complexity and the team exploration}
 \label{sec:exploratory-results}
 In Andres's run, one forest scored 0.357 fitting MAE and 0.536 validation MAE,
 versus 0.530 in validation for the selected forest. Ridge at $\alpha=100$
-scored 0.530035 versus 0.527363 at $\alpha=1$. The
-\href{\piloturl}{individual-model pilot} used a fixed $\alpha=1$ in both
-the shared and per-participant fits.
+scored 0.530035 versus 0.527363 at $\alpha=1$. The more flexible forest's lower training error did not carry forward, and stronger shrinkage also worsened Ridge validation error.
 
 The \href{\sweepurl}{team sweep} ranked 208 configurations by pooled MAE
 across the three inner folds and evaluated the shortlist on days 21--25.
-The selected refined-grid settings were Ridge $\alpha=3$,
+Tables~\ref{tab:sweep-settings} and~\ref{tab:sweep-regularization} give the
+validation MAE for the 18 method-specific winners. The selected refined-grid
+settings were Ridge $\alpha=3$,
 Random Forest with 100 trees, depth 6, minimum leaf size 5, and all
 features eligible for splits, and XGBoost with 200 rounds, depth 2,
 learning rate 0.06, $L_2=10$, and minimum child weight 15. These settings
 carried through to the predictor-selection and PCA comparisons below.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{milestone4_heldout_comparison}
+  \includegraphics[width=.88\linewidth]{milestone4_heldout_comparison}
   \caption{Test and development comparisons. Panels (a--b) use days
   26--30, with pointwise 95\% paired participant-bootstrap intervals in (b).
   Panels (c--d) use days 21--25 from the \href{\sweepurl}{AI-assisted sweep}
@@ -84,7 +91,7 @@ carried through to the predictor-selection and PCA comparisons below.
   \caption{Inner-fold winners by exploration technique. Each cell gives
   the selected input setting and its MAE on days 21--25.}
   \label{tab:sweep-settings}
-  \begin{tabular}{@{}p{.21\linewidth}p{.235\linewidth}p{.235\linewidth}p{.235\linewidth}@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.235\linewidth}@{}}
     \toprule
     \textbf{Technique} & \textbf{Ridge} & \textbf{Random Forest} & \textbf{XGBoost} \\
     \midrule
@@ -102,7 +109,8 @@ carried through to the predictor-selection and PCA comparisons below.
   \end{tabular}
 \end{table}
 
-Among the shortlisted learned models, Ridge with nine craving-history
+PCA operates on the encoded and scaled columns, so 24 components can be
+fitted from 23 raw fields. Among the shortlisted learned models, Ridge with nine craving-history
 inputs had the lowest validation MAE (0.519596). The historical median
 scored 0.502332. PCA raised validation MAE for all three families.
 
@@ -110,7 +118,7 @@ scored 0.502332. PCA raised validation MAE for all three families.
   \centering\small
   \caption{Selected regularization and stopping settings in the same sweep.}
   \label{tab:sweep-regularization}
-  \begin{tabular}{@{}p{.20\linewidth}p{.57\linewidth}p{.17\linewidth}@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.57\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
     \toprule
     \textbf{Technique} & \textbf{Selected hyperparameters} & \textbf{MAE}\newline Days 21--25 \\
     \midrule

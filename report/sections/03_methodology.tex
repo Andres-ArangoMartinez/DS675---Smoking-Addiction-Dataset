@@ -1,47 +1,43 @@
 \section{Methodology}
 \subsection{Forecast inputs and preprocessing}
-The forecast origin is day $t$, one day before the target. Each variant
-uses a single model shared across participants. IDs and day indices
-identify the forecast rows. The reference has 23
-inputs: four profile fields (age group, gender, occupation, and months of
-nicotine use) and 19 recent-history inputs. For craving and pouch count,
-we used exact-day values at $t$, $t-1$, and $t-2$ and the mean, population
-standard deviation, and observation count over trailing 3- and 7-day
-windows. Day-$t$ pouch strength completes the reference. Missing lags
-keep their day positions, and rolling summaries use observed values
-inside each window. A window with one observation has standard deviation
-zero. An empty window has count zero and missing mean and standard
-deviation.
+Each primary variant fits one model across participants. Participant ID and
+target day identify forecasts. For the 23-input reference, four fields describe
+profile (age group, gender, occupation, and months of nicotine use). For both
+craving and daily pouch count, we take values on days $t$, $t-1$, and $t-2$
+and the mean, population standard deviation, and observed count over trailing
+3- and 7-day windows. Day-$t$ pouch strength completes the reference.
+Missing days retain their positions. One observation gives a window standard
+deviation of zero. Empty windows have zero count and missing summaries.
 
-We added five day-$t$ psychological measures (anxiety, stress, mood,
-irritability, and restlessness), six habit measures (sleep duration and
-quality, caffeine, exercise, screen time, and social interaction), or
-both. The resulting variants had 28, 29, and 34 inputs before preprocessing.
-The \href{\methodologyurl\#predictor-groups}{predictor specification}
-defines the exact fields and derivations.
+To this reference we add five psychological measures (anxiety, stress, mood,
+irritability, restlessness), six habit measures (sleep duration and quality,
+caffeine, exercise, screen time, social interaction), or both. These variants
+have 28, 29, and 34 inputs. All daily inputs are available by the end of day
+$t$. The \href{\methodologyurl\#predictor-groups}{predictor specification}
+lists their source columns.
 
-For each fit, we dropped predictors that were entirely missing on the
-fitting rows. Numeric columns used the fitting median and a binary
-indicator when the column had missing fitting values. Categorical columns
-used the fitting mode (lexicographic tie break) and one-hot encoding.
-Unseen categories mapped to zeros for that field. Ridge standardized
-imputed numeric values using fitting means and population standard
-deviations, with unit scale for constants. Indicators stayed unscaled.
-The tree models used unscaled features. The transformations were fitted
-independently for each fold or variant and applied unchanged to its
-evaluation rows.
+Both implementations fit preprocessing anew on the training rows of each
+fold. The primary pipeline drops all-missing columns, imputes numeric values
+by the training median, and flags missing numeric entries in columns with
+missing training values. It imputes categorical values by the training mode,
+one-hot encodes them, and maps unseen levels to zeros. Ridge standardizes
+imputed numeric values with training statistics. Indicators and tree-model
+inputs stay unscaled. Nahreg uses numeric median imputation without missingness
+indicators and an explicit missing category for categorical inputs.
+Andres's verifier checks the fitting statistics and common scoring keys.
+Nahreg's notebook checks the file hashes, fold boundaries, and alignment
+of each participant's lagged craving score with the preceding day.
 
 \subsection{Chronological development and model selection}
-Day~1 supplied initial history. Table~\ref{tab:cohorts} distinguishes rows
-eligible for forecasting from those with observed outcomes. All three
-inner folds used the reference inputs. We fitted on days 2--10, 2--13,
-and 2--16 and scored on days 11--13, 14--16, and 17--20, respectively.
-The three blocks contributed 2,964, 2,960, and 3,964 distinct scored keys.
-We ranked each family's candidates by MAE pooled over all 9,888 keys.
-Figure~\ref{fig:folds} shows the full timeline. Andres's initial search
-selected the model used for the primary evaluation. Nahreg repeated model
-selection separately for each predictor set on the same development windows
-(Table~\ref{tab:tuning}).
+All splits follow target day across participants. This tests the intended use of
+predicting a later score for someone whose history is already available.
+Within a fold, the model learns from all eligible participants and predicts
+each person's next score from that person's own inputs. Day~1 supplies initial
+history. Figure~\ref{fig:folds} shows the expanding training windows and the
+later validation and test blocks. The inner validation blocks contain 2,964,
+2,960, and 3,964 observed outcomes. Pooling absolute errors gives each of
+those 9,888 participant-days equal weight. Table~\ref{tab:cohorts} gives the
+fitting and evaluation cohorts.
 
 \begin{figure}[!htbp]
   \centering
@@ -110,15 +106,14 @@ selection separately for each predictor set on the same development windows
   \end{tabular}
 \end{table}
 
-Ridge uses $L_2$ shrinkage for correlated lags and summaries~\cite{hoerl,pedregosa}.
-Random Forest and XGBoost allow nonlinear effects and interactions through
-averaged or boosted trees~\cite{breiman,chen}. Table~\ref{tab:tuning} records
-which settings each implementation compared and selected. The repository
-records the candidate order, fitting and validation scores, and tie rules.
-Stochastic fits used seed~42. \href{\experimentsurl}{Andres's development records}
-and \href{\nahregurl}{Nahreg's notebook} describe the two implementations.
+\subsection{Tuning and selection}
+Ridge shrinks coefficients for correlated inputs~\cite{hoerl,pedregosa}.
+Random Forest and XGBoost test whether nonlinear effects and interactions
+improve future-day predictions~\cite{breiman,chen}. The primary search ranks
+configurations using the reference inputs. Nahreg repeats selection for each
+predictor set. Both use pooled inner-fold MAE and seed 42 for stochastic fits.
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering\small
   \caption{Tuning techniques and selected hyperparameters. The settings
   for each predictor set can be checked against the
@@ -126,91 +121,61 @@ and \href{\nahregurl}{Nahreg's notebook} describe the two implementations.
   \href{\nahregurl}{Nahreg notebook}, and
   \href{\nahregsettingsurl}{Nahreg's saved rankings}.}
   \label{tab:tuning}
-  \begin{tabular}{@{}p{.14\linewidth}p{.40\linewidth}p{.40\linewidth}@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}@{}}
     \toprule
     & \textbf{Andres's initial experiment} & \textbf{Nahreg's experiment} \\
     \midrule
     Ridge &
-    \textbf{Grid search} $\alpha\in\{0.01,0.1,1,10,100\}$.\newline
-    \textbf{Selected} $\alpha=1$ on the reference set and reused it across
-    all four team sets. The matched Kaggle Ridge kept the source's $\alpha=1$. &
-    \textbf{Grid search} $\alpha\in\{0.1,1,10,100,500\}$.\newline
-    \textbf{Selected} $\alpha=1$ for each team set and $\alpha=10$ for the
-    separately tuned 49-input Kaggle Ridge. \\[2pt]
-    \raggedright Random Forest &
-    \textbf{Sampled grid} with 12 settings for tree count, maximum depth,
-    minimum leaf size, and feature fraction.\newline
-    \textbf{Selected} 100 trees, depth 5, minimum leaf size 5, all features. &
-    \textbf{Full grid} with depths 6, 10, 15, or unlimited and minimum leaf
-    sizes 2, 5, or 10.\newline
-    \textbf{Selected} 200 trees and depth 6 for all four sets. Minimum leaf
-    size was 2 with the psychology-only extension and 10 for the other three sets. \\[2pt]
+    Tested 0.01, 0.1, 1, 10, 100. Selected $\alpha=1$ for the
+    reference and reused it for all four variants. Kaggle fixed $\alpha=1$. &
+    Tested 0.1, 1, 10, 100, 500. Selected $\alpha=1$ for each
+    team set and $\alpha=10$ for the 49 Kaggle inputs. \\[3pt]
+    Forest &
+    Sampled 12 combinations of 100/200 trees, depths 5/10/20,
+    minimum leaf sizes 1/5/10 and feature fractions 0.6/1.
+    Selected 100 trees, depth 5, minimum leaf
+    size 5, all features. &
+    200 trees fixed. Searched depths 6, 10, 15, unlimited and minimum
+    leaf sizes 2, 5, 10. Selected depth 6 throughout, leaf size 2 with
+    psychology alone and 10 otherwise. \\[3pt]
     XGBoost &
-    \textbf{Sampled grid} with 12 settings for rounds, maximum depth,
-    learning rate, and $L_2$ penalty.\newline
-    \textbf{Selected} 100 rounds, depth 2, rate 0.10, $L_2=1$. &
-    \textbf{Full grid} with 150 or 300 rounds, depths 3, 5, or 7, and
-    rates 0.03, 0.05, or 0.10.\newline
-    \textbf{Selected} 150 rounds at rate 0.05 for the reference and its habits-only extension,
-    and 300 at rate 0.03 for psychology alone or with habits. All four
-    used depth 3, $L_2=1$, and 80\% row and column sampling. \\[2pt]
+    Sampled 12 combinations of 100/200 rounds, depths 2/4/6,
+    rates 0.03/0.10 and $L_2$ penalties 1/10.
+    Selected 100 rounds, depth 2,
+    rate 0.10, $L_2=1$. &
+    Searched 150/300 rounds, depths 3/5/7, rates 0.03/0.05/0.10.
+    Selected depth 3 throughout. Reference and habits used 150 rounds
+    at 0.05, psychology and both used 300 at 0.03. Fixed $L_2=1$
+    and 80\% row and column sampling. \\[3pt]
     Selection &
-    Ranked each family on pooled inner-fold MAE. Chose Ridge on days
-    21--25, then kept its settings fixed across the four predictor sets. &
-    Ranked models by pooled inner-fold MAE separately for each predictor
-    set. Refit the winners through day 20 and scored days 21--25. \\[2pt]
-    Leakage checks &
-    Used cutoff-aligned inputs and verified fit-only preprocessing and
-    common scoring keys. Imputed categories by mode and added numeric
-    missingness indicators. &
-    Checked input hashes, fold boundaries, and previous-day craving lags.
-    Fitted preprocessing within each fold, with an explicit missing category
-    for categorical values. \\
+    Tuned 29 candidates on reference inputs. Selected the family with lowest
+    reference MAE on days 21--25. &
+    Tuned 35 candidates per team set and five Ridge candidates on the
+    Kaggle set. Scored inner-fold winners on days 21--25. \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-We refitted each family's inner winner on days 2--20 and selected the
-lowest reference MAE on the shared days 21--25. Ridge with $\alpha=1$
-won that comparison. We used those settings for all four variants.
-After freezing the feature lists, settings, and scoring rules, we
-refitted the four variants and the adapted Kaggle Ridge independently
-on the same 23,721 observed outcomes from days~2--25. Completed test-day
-measurements could enter later history while the models and preprocessing
-stayed fixed.
-
-\subsection{Complementary development experiments}
-The team used an \href{\sweepurl}{AI-assisted sweep} to examine whether changes in
-regularization, feature selection, dimensionality reduction, or stopping
-rules helped on the same chronological folds. Andres led implementation
-and verification. The team chose the shortlist by pooled inner-fold MAE
-and scored it on days 21--25. Selectors used the last two days of each
-fitting window to score inputs. Early stopping used its own slice within
-the fitting window, and PCA was fitted within each fold.
-
-Andres also ran a \href{\piloturl}{five-participant pilot} to see whether
-separate models improved on a shared Ridge. He fixed $\alpha=1$ and the
-23 reference inputs for both approaches, and used the same validation
-observations for each pair of forecasts.
+For the primary comparison, we chose the lowest-error family on days 21--25,
+then held its settings fixed. Thus the four fits differ in the available
+information. After freezing the protocol, we refitted all four models and the
+adapted Kaggle Ridge on the same 23,721 outcomes through day 25. Each later
+forecast can use yesterday's newly observed values while all fitted parameters
+stay fixed.
 
 \subsection{Comparators and scoring}
 The training mean used the common fitting outcomes. Persistence used
 each participant's latest observed craving score, and the historical
 median used all their observed scores through the forecast origin.
 
-\begin{samepage}
-We retained Nugroho's Ridge penalty ($\alpha=1$) and 49-input structure
-for the matched benchmark~\cite{nugroho}. The 31 daily inputs came from
-day $t$, with first-pouch time converted to minutes after midnight. The
-14 historical inputs used three exact-day lags and 3- and 7-day means
-and population standard deviations for craving and anxiety within
-participants. Four day-$t$ engineered inputs captured morning-to-evening
-ratios for craving and anxiety, stress times peak craving, and sleep
-quality times duration. The \href{\methodologyurl\#4-kaggle-comparison-under-the-same-forecast-protocol}{benchmark specification}
-defines the exclusions, categorical fields, and ratio denominators.
-The benchmark used the same fit-specific preprocessing rules, fitting
-keys, forecast cutoff, and scoring keys as the team models.\par
-\end{samepage}
+For the matched Kaggle comparison we retained Nugroho's 49-input design and
+Ridge penalty ($\alpha=1$)~\cite{nugroho}. Its 31 daily inputs used day $t$,
+including first-pouch time in minutes after midnight. Fourteen history inputs
+used within-person lags and rolling summaries of craving and anxiety. Four
+engineered inputs used craving and anxiety ratios, stress times peak craving,
+and sleep quality times duration. All five fitted models used the same cutoff,
+fitting keys, and scoring keys. The \href{\methodologyurl\#4-kaggle-comparison-under-the-same-forecast-protocol}{benchmark specification}
+gives the exact fields and formulas.
 
 We saved 5,000 keyed forecasts per method on days 26--30 before joining
 outcomes. All eight methods scored the same 4,930 observed participant-days,
@@ -227,3 +192,20 @@ drawn copy. The three contrasts share the draws and remain row-weighted.
 The \href{\finalrunurl}{final run} includes the frozen configuration,
 input fingerprints, and independent checks of keys, metrics, and
 interval endpoints.
+
+\subsection{Complementary development experiments}
+The team used an \href{\sweepurl}{AI-assisted sweep} to examine whether changes in
+regularization, feature selection, dimensionality reduction, or stopping
+rules helped on the same chronological folds. Andres led implementation
+and verification. The team chose the shortlist by pooled inner-fold MAE
+and scored it on days 21--25. Selectors used the last two days of each
+fitting window to score inputs. Early stopping used its own slice within
+the fitting window, and PCA was fitted within each fold. These choices adapt the course exercises
+on validation, regularization, attribute selection, and PCA to time-ordered data.
+The \href{\courseurl}{course crosswalk} identifies the
+corresponding DS675 lectures and notebooks.
+
+Andres also ran a \href{\piloturl}{five-participant pilot} to see whether
+separate models improved on a shared Ridge. He fixed $\alpha=1$ and the
+23 reference inputs for both approaches, and used the same validation
+observations for each pair of forecasts. The pilot would expand to ten more participants only if individual fits lowered the five-person mean MAE and improved at least three individual scores.

@@ -1,11 +1,13 @@
 \section{Learning objective}
-At the close of day $t$, we predict the same participant's numeric
-\texttt{Overall\_Craving\_Score} for day $t+1$. We ask how much forecast
-error changes when day-$t$ psychological measurements, daily habits, or
-both are added to a reference that uses profile and recent craving and
-nicotine-use history. This extends the predictor-group question in
-Milestone 2 by specifying a forecast horizon, an information cutoff, and
-a chronological evaluation for previously observed participants~\cite[pp.~13--14]{proposal}.
+How much do today's psychological measurements and habits improve a forecast
+of tomorrow's desire to use nicotine? We study this as supervised regression.
+At the close of day $t$, we predict the next day's numeric
+\texttt{Overall\_Craving\_Score} for a participant already under observation.
+Our reference uses that person's profile and recent craving and nicotine-use
+history. We add psychological measurements, habits, or both and compare the
+resulting errors on identical participant-days. This makes the feature-group
+question in Kate Sazonova's Milestone~2 proposal testable at a specified
+horizon and information cutoff~\cite[pp.~13--14]{proposal}.
 
 The Milestone 2 review also considered \textit{Smoking Addiction Insights},
 which predicts peak craving intensity~\cite[p.~9]{proposal}. Nugroho's

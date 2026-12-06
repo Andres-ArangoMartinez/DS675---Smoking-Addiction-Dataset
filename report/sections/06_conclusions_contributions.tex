@@ -1,21 +1,24 @@
 \section{Conclusions and contributions}
-For this simulated next-day task, the profile-and-history Ridge
-outperformed persistence and the training mean. Daily psychological
-measurements and habits gave little incremental benefit under the fixed
-modeling procedure. The cutoff-aligned Kaggle adaptation improved on
-the team variants, and the historical median gave the most accurate
-forecasts in the held-out comparison.
+For previously observed participants in this simulation, adding daily
+psychological measurements and habits yielded small, inconsistent
+changes in next-day forecast error. The historical median gave the lowest
+held-out MAE. The cutoff-aligned Kaggle Ridge ranked second, ahead of the
+four team variants. These results make the participant's own craving
+history the benchmark for judging the added predictors in this task.
 
 \paragraph{Documented contributions.}
 Kate Sazonova prepared the original dataset review, reviewed two Kaggle
 notebooks, and proposed the feature-group experiment in
 Milestone~2~\cite{proposal}. Nahreg Rastguelenian reviewed and endorsed
-the refined next-day learning objective. Andres Arango Martinez prepared
-the related-work review and dataset audit, drafted the approved protocol,
-verified the preparation workflow, and led the recorded experiment and
-report integration. The \href{\contributionsurl}{team contribution record}
-links these roles to the proposal, objective, audit, and
-\href{\finalrunurl}{recorded evaluation}.
+the refined next-day learning objective and implemented the
+\href{\nahregurl}{development comparison} of three model families, including
+the participant-level uncertainty analysis on days 21--25. Andres Arango
+Martinez reviewed related work, audited the dataset, drafted the protocol,
+verified data preparation, and conducted the initial development comparison
+and individual Ridge pilot. He led the \href{\finalrunurl}{frozen evaluation}
+and integrated the report. The group agreed to try AI-assisted model
+refinement, and Andres directed its implementation and verification.
+The evidence is linked in the \href{\contributionsurl}{contribution record}.
 
 \paragraph{Reproduction and attribution.}
 The repository contains the source CSV and its provenance, the shared

@@ -38,6 +38,61 @@ inner folds used the reference inputs. We fitted on days 2--10, 2--13,
 and 2--16 and scored on days 11--13, 14--16, and 17--20, respectively.
 The three blocks contributed 2,964, 2,960, and 3,964 distinct scored keys.
 We ranked each family's candidates by MAE pooled over all 9,888 keys.
+Figure~\ref{fig:folds} shows the full timeline. Andres's initial search
+selected the model used for the primary evaluation. Nahreg repeated model
+selection separately for each predictor set on the same development windows
+(Table~\ref{tab:tuning}).
+
+\begin{figure}[!htbp]
+  \centering
+  \begingroup
+  \definecolor{foldfit}{HTML}{386789}
+  \definecolor{foldvalidation}{HTML}{D4A35C}
+  \definecolor{foldtest}{HTML}{459F8B}
+  \definecolor{foldunused}{HTML}{EDF1F4}
+  \setlength{\fboxsep}{0pt}
+  \newlength{\foldlabelwidth}
+  \newlength{\folddaywidth}
+  \setlength{\foldlabelwidth}{1.22in}
+  \setlength{\folddaywidth}{\dimexpr(\linewidth-\foldlabelwidth)/30\relax}
+  \newcount\foldday
+  \newcommand{\foldrow}[5]{%
+    \makebox[\foldlabelwidth][l]{#1}%
+    \foldday=1
+    \loop
+      \def\foldcolor{foldunused}%
+      \ifnum\foldday>1
+        \ifnum\foldday<#2\relax
+          \def\foldcolor{foldfit}%
+        \else
+          \ifnum\foldday<#3\relax \def\foldcolor{#4}\fi
+        \fi
+      \fi
+      \makebox[\folddaywidth][c]{#5}%
+      \advance\foldday by 1
+    \ifnum\foldday<31\repeat
+    \par
+  }
+  \newcommand{\foldtile}{%
+    \textcolor{\foldcolor}{\rule{0.87\folddaywidth}{8pt}}}
+  \footnotesize\sffamily
+  \foldrow{\textbf{Target day}}{2}{2}{foldunused}{\the\foldday}
+  \foldrow{Inner fold 1}{11}{14}{foldvalidation}{\foldtile}
+  \foldrow{Inner fold 2}{14}{17}{foldvalidation}{\foldtile}
+  \foldrow{Inner fold 3}{17}{21}{foldvalidation}{\foldtile}
+  \foldrow{Development refit}{21}{26}{foldvalidation}{\foldtile}
+  \foldrow{Final evaluation}{26}{31}{foldtest}{\foldtile}
+  \vspace{3pt}
+  \textcolor{foldfit}{\rule{8pt}{8pt}}\, Fit \quad
+  \textcolor{foldvalidation}{\rule{8pt}{8pt}}\, Validate \quad
+  \textcolor{foldtest}{\rule{8pt}{8pt}}\, Test \quad
+  \textcolor{foldunused}{\rule{8pt}{8pt}}\, Outside stage
+  \endgroup
+  \caption{Expanding training windows by target day. Day 1 supplies
+  initial history. Both development implementations used the three inner
+  folds and days 21--25. Only the frozen team evaluation uses days 26--30.}
+  \label{fig:folds}
+\end{figure}
 
 \begin{table}[!htbp]
   \centering\small
@@ -55,26 +110,88 @@ We ranked each family's candidates by MAE pooled over all 9,888 keys.
   \end{tabular}
 \end{table}
 
-Ridge shrinks coefficients for correlated lags and summaries using an
-$L_2$ penalty~\cite{hoerl,pedregosa}. Random Forest and XGBoost allow
-nonlinear effects and interactions through averaged or boosted
-trees~\cite{breiman,chen}. We tested Ridge penalties
-$\alpha \in \{0.01, 0.1, 1, 10, 100\}$ and sampled 12 configurations each for Random Forest and XGBoost.
-The forest grid varied tree count, depth, minimum leaf size, and feature
-fraction. The XGBoost grid varied boosting rounds, depth, learning rate,
-and $L_2$ penalty under squared-error loss. The sampled grids and
-stochastic fits used seed~42. The \href{\experimentsurl}{development
-records} contain the complete grids, fitting and validation scores,
-candidate order, warnings, and tie rules.
+Ridge uses $L_2$ shrinkage for correlated lags and summaries~\cite{hoerl,pedregosa}.
+Random Forest and XGBoost allow nonlinear effects and interactions through
+averaged or boosted trees~\cite{breiman,chen}. Table~\ref{tab:tuning} records
+which settings each implementation compared and selected. The repository
+records the candidate order, fitting and validation scores, and tie rules.
+Stochastic fits used seed~42. \href{\experimentsurl}{Andres's development records}
+and \href{\nahregurl}{Nahreg's notebook} describe the two implementations.
+
+\begin{table}[!htbp]
+  \centering\small
+  \caption{Tuning techniques and selected hyperparameters. The settings
+  for each predictor set can be checked against the
+  \href{\experimentsurl}{Andres run records},
+  \href{\nahregurl}{Nahreg notebook}, and
+  \href{\nahregsettingsurl}{Nahreg's saved rankings}.}
+  \label{tab:tuning}
+  \begin{tabular}{@{}p{.14\linewidth}p{.40\linewidth}p{.40\linewidth}@{}}
+    \toprule
+    & \textbf{Andres's initial experiment} & \textbf{Nahreg's experiment} \\
+    \midrule
+    Ridge &
+    \textbf{Grid search} $\alpha\in\{0.01,0.1,1,10,100\}$.\newline
+    \textbf{Selected} $\alpha=1$ on the reference set and reused it across
+    all four team sets. The matched Kaggle Ridge kept the source's $\alpha=1$. &
+    \textbf{Grid search} $\alpha\in\{0.1,1,10,100,500\}$.\newline
+    \textbf{Selected} $\alpha=1$ for each team set and $\alpha=10$ for the
+    separately tuned 49-input Kaggle Ridge. \\[2pt]
+    \raggedright Random Forest &
+    \textbf{Sampled grid} with 12 settings for tree count, maximum depth,
+    minimum leaf size, and feature fraction.\newline
+    \textbf{Selected} 100 trees, depth 5, minimum leaf size 5, all features. &
+    \textbf{Full grid} with depths 6, 10, 15, or unlimited and minimum leaf
+    sizes 2, 5, or 10.\newline
+    \textbf{Selected} 200 trees and depth 6 for all four sets. Minimum leaf
+    size was 2 with the psychology-only extension and 10 for the other three sets. \\[2pt]
+    XGBoost &
+    \textbf{Sampled grid} with 12 settings for rounds, maximum depth,
+    learning rate, and $L_2$ penalty.\newline
+    \textbf{Selected} 100 rounds, depth 2, rate 0.10, $L_2=1$. &
+    \textbf{Full grid} with 150 or 300 rounds, depths 3, 5, or 7, and
+    rates 0.03, 0.05, or 0.10.\newline
+    \textbf{Selected} 150 rounds at rate 0.05 for the reference and its habits-only extension,
+    and 300 at rate 0.03 for psychology alone or with habits. All four
+    used depth 3, $L_2=1$, and 80\% row and column sampling. \\[2pt]
+    Selection &
+    Ranked each family on pooled inner-fold MAE. Chose Ridge on days
+    21--25, then kept its settings fixed across the four predictor sets. &
+    Ranked models by pooled inner-fold MAE separately for each predictor
+    set. Refit the winners through day 20 and scored days 21--25. \\[2pt]
+    Leakage checks &
+    Used cutoff-aligned inputs and verified fit-only preprocessing and
+    common scoring keys. Imputed categories by mode and added numeric
+    missingness indicators. &
+    Checked input hashes, fold boundaries, and previous-day craving lags.
+    Fitted preprocessing within each fold, with an explicit missing category
+    for categorical values. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 We refitted each family's inner winner on days 2--20 and selected the
 lowest reference MAE on the shared days 21--25. Ridge with $\alpha=1$
 won that comparison. We used those settings for all four variants.
 After freezing the feature lists, settings, and scoring rules, we
 refitted the four variants and the adapted Kaggle Ridge independently
-on the same 23,721 observed outcomes from days 2--25. Completed test-day
+on the same 23,721 observed outcomes from days~2--25. Completed test-day
 measurements could enter later history while the models and preprocessing
 stayed fixed.
+
+\subsection{Complementary development experiments}
+The team used an \href{\sweepurl}{AI-assisted sweep} to examine whether changes in
+regularization, feature selection, dimensionality reduction, or stopping
+rules helped on the same chronological folds. Andres led implementation
+and verification. The team chose the shortlist by pooled inner-fold MAE
+and scored it on days 21--25. Selectors used the last two days of each
+fitting window to score inputs. Early stopping used its own slice within
+the fitting window, and PCA was fitted within each fold.
+
+Andres also ran a \href{\piloturl}{five-participant pilot} to see whether
+separate models improved on a shared Ridge. He fixed $\alpha=1$ and the
+23 reference inputs for both approaches, and used the same validation
+observations for each pair of forecasts.
 
 \subsection{Comparators and scoring}
 The training mean used the common fitting outcomes. Persistence used

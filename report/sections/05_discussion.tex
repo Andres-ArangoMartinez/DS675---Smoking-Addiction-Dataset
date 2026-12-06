@@ -1,43 +1,40 @@
 \section{Discussion}
+\subsection{Do habits or psychological measures improve the forecast?}
+Nahreg's separate search and the frozen team test tell a similar story.
+The three paired intervals in each evaluation included zero, and the
+small shifts in error changed direction between validation and test.
+The added measurements gave little consistent predictive gain over
+profile and history in this panel (Table~\ref{tab:changes}).
+
 \subsection{What the comparison with Kaggle establishes}
-Nugroho's notebook reports MAE 0.2566, RMSE 0.3272, and $R^2=0.9625$
-for Ridge on days 26--30~\cite[cell~29, zero-based]{nugroho}. Those values
-come from the notebook's saved output. Its model used target-day
-measurements and fitted on days 1--20. Its rolling calculations could
-span participant boundaries. These published scores describe a different
-information set. The matched experiment retains the Ridge setting and
-predictor families, aligns every input to the preceding day, builds
-rolling windows within participants, and uses the same fitting and
-scoring keys as our models. On those terms, the wider Kaggle predictor
-set performed better than the team variants, and the historical median
-performed best. The median minimizes absolute error on each participant's
-observed history. Its test performance is consistent with the differences in
-typical craving seen in Figure~\ref{fig:training}.
-The matched Kaggle comparison concerns entire pipelines.
-The fixed Ridge comparisons isolate the effect of adding the specified
-feature groups under one modeling procedure.
+Nugroho's saved Ridge results for days 26--30 were MAE 0.2566, RMSE 0.3272,
+and $R^2=0.9625$~\cite[cell~29, zero-based]{nugroho}. That notebook fitted on
+days 1--20, used target-day measurements, and allowed rolling windows to cross
+participant boundaries. Our adaptation kept the Ridge setting and predictor
+families, used only information through the preceding day, and built windows
+within each participant. With common fitting and scoring rows, the adapted
+Kaggle pipeline outperformed the four team variants. The historical median
+ranked first, consistent with the differences in typical craving in
+Figure~\ref{fig:training}. The Kaggle comparison evaluates entire pipelines.
+The four team variants isolate the contribution of added predictors under the
+same Ridge procedure.
 
-\subsection{Complementary experiments on development data}
-The \href{\sweepurl}{AI-assisted exploratory sweep} ranked 208 configurations in
-the inner folds and compared a shortlist on days 21--25. It covered
-refined grids, group ablations, feature selection, PCA, Lasso, Elastic
-Net, and early stopping. A Ridge with nine craving-history predictors
-and $\alpha=3$ reduced validation MAE from 0.520618 to 0.519596. The
-historical median still gave 0.502332 (Figure~\ref{fig:comparisons}(c)).
-The best Ridge PCA variant retained 97.83\% of standardized input
-variance and still raised validation MAE to 0.552949. The selected PCA
-variants also raised MAE for both tree families. These checks suggest
-that much of the useful signal was already in craving history and that
-retaining variance alone was a poor guide to predictive value here. The exploratory configurations were evaluated through day
-25. The held-out table follows the frozen protocol.
+\subsection{What can a participant's craving history tell us?}
+The simplest strong forecast in both periods was each participant's
+historical median. The training-period diagnostic suggests why.
+Typical craving differed substantially across participants, while adjacent
+scores within a participant had little linear association after centering
+(Figure~\ref{fig:training}). The team sweep also found that a Ridge using
+only recent craving history improved on the reference Ridge and that
+retaining 97.83\% of standardized input variance in PCA increased error.
+Input variance was a poor proxy for predictive value here
+(Section~\ref{sec:exploratory-results}).
 
-A separate \href{\piloturl}{individual Ridge pilot} compared participant-specific
-fits with the shared Ridge for five sampled participants. The shared
-and individual fits averaged 0.5722 and 0.9163 MAE across participants,
-respectively (Figure~\ref{fig:comparisons}(d)). Only one of five
-improved with individual fitting, and the continuation rule stopped
-the pilot. This small comparison illustrates the challenge of
-fitting a separate model from each short history.
+For the five participants in the pilot, personal history worked better on
+average as an input to a shared model than as the sole training data for
+an individual model. Each individual fit had only 17--19 training
+observations. The pilot gives an example of that constraint
+(Figure~\ref{fig:comparisons}(d)).
 
 \subsection{Limits of interpretation}
 The test evaluates five later days for the same 1,000 simulated

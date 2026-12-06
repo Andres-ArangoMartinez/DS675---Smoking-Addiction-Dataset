@@ -4,6 +4,8 @@ The [final evaluation](../work/andres/06_experiments/runs/final_20261203/README.
 
 The [development data manifest](../data/processed/next_day/development/manifest.json) records the source fingerprints and cohort sizes. The [preparation guide](../work/andres/05_data_preparation/README.md) explains how to reproduce the data exports. The [fold 1 trial](../work/andres/06_experiments/runs/fold1_trial_20261203/metrics.csv) checks a candidate from each family on the first validation fold.
 
+The discussion also reports [Nahreg’s separate validation experiment](../work/nahreg/experiments/README.md). Its notebook records seven MAEs for days 21–25 and paired intervals for changes from the reference Ridge.
+
 ## Report assets
 
 | Asset | Input evidence |

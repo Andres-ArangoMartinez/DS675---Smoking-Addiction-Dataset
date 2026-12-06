@@ -10,8 +10,10 @@
 | [Data and preparation](sections/02_data.tex) | [Dataset audit](../work/andres/02_dataset_description/dataset_description.md), [provenance](../data/README.md), and [preparation and verification](../work/andres/05_data_preparation/README.md) |
 | [Methodology](sections/03_methodology.tex) | [Approved protocol](../docs/methodology.md), [inner tuning](../work/andres/06_experiments/runs/inner_tuning_20261203/verification.json), and [frozen configuration](../work/andres/06_experiments/runs/final_20261203/frozen_config.json) |
 | [Results](sections/04_results.tex) | [Verified development comparison](../work/andres/06_experiments/runs/feature_comparison_20261203/review.md), [final run](../work/andres/06_experiments/runs/final_20261203/README.md), and [independent numerical verification](../work/andres/06_experiments/runs/final_20261203/verification.json) |
-| [Discussion](sections/05_discussion.tex) | [Kaggle comparison](../docs/methodology.md#comparison-with-kaggle-work), [exploratory sweep](../work/andres/06_experiments/runs/exploratory_sweep_20261203/review.md), and [individual Ridge pilot](../work/andres/06_experiments/runs/participant_ridge_20261203/review.md) |
+| [Discussion](sections/05_discussion.tex) | [Kaggle comparison](../docs/methodology.md#comparison-with-kaggle-work), [Nahreg’s development experiment](../work/nahreg/experiments/README.md), [exploratory sweep](../work/andres/06_experiments/runs/exploratory_sweep_20261203/review.md), and [individual Ridge pilot](../work/andres/06_experiments/runs/participant_ridge_20261203/review.md) |
 | [Conclusions and contributions](sections/06_conclusions_contributions.tex) | [Contribution record](../docs/contributions.md), [experiment index](../work/andres/06_experiments/README.md), and [report asset code](../src/build_milestone4_assets.py) |
+| Fold diagram and tuning comparison in Methodology | [Fold manifest](../data/processed/next_day/development/manifest.json), [Andres's candidate plan](../work/andres/06_experiments/runs/inner_tuning_20261203/candidate_plan.json), and [Nahreg's selected settings](../work/nahreg/experiments/best_per_cell.csv) |
+| Exploratory training checks in Results | [Team sweep settings and validation](../work/andres/06_experiments/runs/exploratory_sweep_20261203/review.md) |
 
 ## Regenerate the figures and tables
 
@@ -24,7 +26,7 @@ $reportPython = 'report/.venv/Scripts/python.exe'
 & $reportPython src/build_milestone4_assets.py
 ~~~
 
-The generator checks the raw CSV's byte hash and checks the verified test, sweep, and pilot score tables after normalizing line endings to LF. It regenerates the two [vector figures](../results/figures/) and two [LaTeX tables](../results/tables/) from those inputs. To reproduce the forecasts and their scores as well, follow the [final evaluation commands](../work/andres/06_experiments/runs/final_20261203/README.md#reproduce-locally).
+The generator checks the raw CSV's byte hash and checks the verified test, sweep, and pilot score tables after normalizing line endings to LF. It regenerates the two [vector figures](../results/figures/) and two [LaTeX tables](../results/tables/) from those inputs. The fold diagram and the added tuning tables compile directly from LaTeX. To reproduce the forecasts and their scores, follow the [final evaluation commands](../work/andres/06_experiments/runs/final_20261203/README.md#reproduce-locally).
 
 ## Compile and review
 

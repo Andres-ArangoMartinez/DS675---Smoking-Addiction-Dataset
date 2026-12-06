@@ -4,7 +4,7 @@
 \usepackage{lmodern}
 \usepackage[expansion=false]{microtype}
 \usepackage{graphicx}
-\usepackage{booktabs}
+\usepackage{booktabs,float}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{xcolor,fancyhdr}
 \usepackage{hyperref}
@@ -36,6 +36,8 @@
 \newcommand{\piloturl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/a6c08bf99f93b7b76c2d5a6ffbf35146351b0f68/work/andres/06_experiments/runs/participant_ridge_20261203/review.md}
 \newcommand{\assetcodeurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/bf2d681363da5251945201ff586cf5023965255a/src/build_milestone4_assets.py}
 \newcommand{\contributionsurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/main/docs/contributions.md}
+\newcommand{\nahregurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/1950b4ce7d87eaa28deff77fbdc5e5c29adf6967/work/nahreg/experiments/experiment_notebook.ipynb}
+\newcommand{\nahregsettingsurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/8eec958ed37fd33f2efbb0d31f47f7788dfcd6ad/work/nahreg/experiments/best_per_cell.csv}
 
 \begin{document}
 \thispagestyle{plain}
@@ -65,12 +67,12 @@
 We tested whether psychological measurements and daily habits improve
 one-day-ahead craving forecasts for previously observed simulated
 nicotine-pouch users. We selected Ridge regression on development data and
-compared four fixed predictor sets, a cutoff-aligned Kaggle Ridge, and three
-baselines on 4,930 observed outcomes. The reference Ridge had a mean absolute
-error (MAE) of 0.531967 craving-score points. The adapted Kaggle Ridge scored
-0.524710, and the participant's historical median scored 0.508347. Adding
-psychology, habits, or both changed MAE by at most 0.000224 points in absolute
-value. All three paired participant-bootstrap intervals included zero.
+compared four predictor sets, a cutoff-aligned Kaggle Ridge, and three
+baselines on 4,930 observed outcomes. Adding psychology, habits, or both
+changed mean absolute error (MAE) by at most 0.000224 craving-score points.
+All three paired 95\% participant-bootstrap intervals included zero.
+The historical median gave the lowest MAE (0.508347), followed by the
+adapted Kaggle Ridge (0.524710) and the best team Ridge variant (0.531743).
 \end{abstract}
 
 \input{sections/01_introduction}

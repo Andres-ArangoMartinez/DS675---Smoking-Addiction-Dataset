@@ -1,4 +1,4 @@
-# **Nicotine Craving Forecasting – Experimental Results Summary**
+# **Nicotine Craving Forecasting - Experimental Results Summary**
 
 ## **1. Research objective**
 

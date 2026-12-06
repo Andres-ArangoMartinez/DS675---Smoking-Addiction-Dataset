@@ -26,7 +26,17 @@ $reportPython = 'report/.venv/Scripts/python.exe'
 & $reportPython src/build_milestone4_assets.py
 ~~~
 
-The generator checks the raw CSV's byte hash and checks the verified test, sweep, and pilot score tables after normalizing line endings to LF. It regenerates the two [vector figures](../results/figures/) and two [LaTeX tables](../results/tables/) from those inputs. The report uses the generated primary test contrasts. The fold diagram, tuning tables, side-by-side test metrics, and Kate's test contrasts compile directly from LaTeX. The side-by-side table transcribes the two published metric CSVs to six decimal places. To reproduce the forecasts and their scores, follow the [final evaluation commands](../work/andres/06_experiments/runs/final_20261203/README.md#reproduce-locally).
+The generator checks the primary inputs against their recorded SHA-256 fingerprints. It regenerates the two vector figures, the side-by-side test metrics and pooled contrasts used in the report, and two individual-run tables. It checks the method sets, cohort counts, and interval ordering. The fold diagram and tuning table compile directly from LaTeX. [Source tables and figures](../results/README.md#report-assets)
+
+The [original pre-scoring forecasts](../work/andres/06_experiments/runs/final_20261203/forecasts.csv) and [frozen-run commands](../work/andres/06_experiments/runs/final_20261203/README.md#reproduce-locally) support the primary evaluation. Kate's [training notebook](../work/kate/training/train_nicotine_forecasting.ipynb) reads the [development manifest](../data/processed/next_day/development/manifest.json) and writes the frozen configuration and five pipelines to `model_results/`. Her [evaluation notebook](../work/kate/evaluation/evaluation_nicotine_final.ipynb) reads those artifacts and the same development inputs, then writes the separate [test manifest](../work/kate/evaluation/manifest.json). The [training guide](../work/kate/training/README.md), [evaluation guide](../work/kate/evaluation/README.md), and [published forecasts](../work/kate/evaluation/test_forecasts_before_outcomes.csv) document the second implementation.
+
+Run the numerical regression checks in the same environment.
+
+~~~powershell
+& $reportPython -B -m unittest discover -s src -p test_milestone4_assets.py -v
+~~~
+
+For a fresh notebook run, place the original CSV and all files from the development export in the same workspace. Run the training notebook before the evaluation notebook and keep its `model_results/` directory in that workspace. The evaluation notebook creates `test_export/` and `final_results/`. Use the three package versions documented in Kate's training notebook for the verified setup. The [evidence review](../docs/evidence_review.md#final-integration-on-december-6-2026) records the additional local versions and numerical comparison.
 
 ## Compile and review
 
@@ -41,4 +51,4 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 Pop-Location
 ~~~
 
-Review the PDF page by page and check the final log and the external links. The [rubric](../docs/Rubric.md) calls for one 5--8 page report and one 5--10 minute team video. Coordinate one editor per section as described in [CONTRIBUTING.md](../CONTRIBUTING.md). The root README links to the tracked PDF, **report/main.pdf**. Rebuild that file after editing the source. Local review copies belong under **report/build/**.
+Review the PDF page by page and check the final log and the external links. The [rubric](../docs/Rubric.md) specifies a 5–8-page report. Coordinate one editor per section as described in [CONTRIBUTING.md](../CONTRIBUTING.md). The root README links to the tracked PDF, **report/main.pdf**. Rebuild that file after editing the source. Local review copies belong under **report/build/**.

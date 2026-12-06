@@ -35,13 +35,20 @@
 \newcommand{\methodologyurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/cd2f1c55c356ebd809c86c8aacb233efb3e3ed03/work/andres/04_methodology/propose_methodology.md}
 \newcommand{\preparationurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/tree/9d45a246e25862866d0e0cae20871b7d6681145b/work/andres/05_data_preparation}
 \newcommand{\experimentsurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/tree/f7bbbd24dc079f5a2b984e8d77e0b7fbac8e00ab/work/andres/06_experiments}
-\newcommand{\finalrunurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/tree/f7bbbd24dc079f5a2b984e8d77e0b7fbac8e00ab/work/andres/06_experiments/runs/final_20261203}
+\newcommand{\finalrunurl}{\repourl/tree/2a5c90c065e07034af8d6ce506bdd20d3c5c3909/work/andres/06_experiments/runs/final_20261203}
+\newcommand{\andresforecasturl}{\repourl/blob/2a5c90c065e07034af8d6ce506bdd20d3c5c3909/work/andres/06_experiments/runs/final_20261203/forecasts.csv}
+\newcommand{\katetrainnoteurl}{\repourl/blob/2a5c90c065e07034af8d6ce506bdd20d3c5c3909/work/kate/training/train_nicotine_forecasting.ipynb}
+\newcommand{\kateevalnoteurl}{\repourl/blob/2a5c90c065e07034af8d6ce506bdd20d3c5c3909/work/kate/evaluation/evaluation_nicotine_final.ipynb}
+\newcommand{\kateevidenceurl}{\repourl/tree/2a5c90c065e07034af8d6ce506bdd20d3c5c3909/work/kate/evaluation}
+\newcommand{\kateforecasturl}{\repourl/blob/2a5c90c065e07034af8d6ce506bdd20d3c5c3909/work/kate/evaluation/test_forecasts_before_outcomes.csv}
+\newcommand{\evidencereviewurl}{\repourl/blob/main/docs/evidence_review.md}
 \newcommand{\sweepurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/a6c08bf99f93b7b76c2d5a6ffbf35146351b0f68/work/andres/06_experiments/runs/exploratory_sweep_20261203/review.md}
 \newcommand{\piloturl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/a6c08bf99f93b7b76c2d5a6ffbf35146351b0f68/work/andres/06_experiments/runs/participant_ridge_20261203/review.md}
 \newcommand{\assetcodeurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/bf2d681363da5251945201ff586cf5023965255a/src/build_milestone4_assets.py}
 \newcommand{\courseurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/b40bff0cd280133fe62f5ff4432265521f830537/work/andres/06_experiments/course_review.md}
 \newcommand{\contributionsurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/main/docs/contributions.md}
 \newcommand{\nahregurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/1950b4ce7d87eaa28deff77fbdc5e5c29adf6967/work/nahreg/experiments/experiment_notebook.ipynb}
+\newcommand{\nahregguideurl}{\repourl/blob/8eec958ed37fd33f2efbb0d31f47f7788dfcd6ad/work/nahreg/experiments/README.md}
 \newcommand{\nahregsettingsurl}{https://github.com/Andres-ArangoMartinez/DS675---Smoking-Addiction-Dataset/blob/8eec958ed37fd33f2efbb0d31f47f7788dfcd6ad/work/nahreg/experiments/best_per_cell.csv}
 
 \newcommand{\kateresultsurl}{\repourl/blob/162bff287fb887292052d6fbed17eba7471afe17/work/kate/reporting/results.md}
@@ -78,7 +85,7 @@
 \href{\finalrunurl}{Primary test and reproduction}\par
 \noindent
 \href{\nahregurl}{Nahreg's development notebook}\quad
-\href{\kateresultsurl}{Kate's experiment and results}
+\href{\kateevidenceurl}{Kate's evaluation and evidence}
 \normalsize
 
 \begin{abstract}
@@ -88,7 +95,7 @@ nicotine-pouch users. Andres and Kate each selected Ridge on development
 data and compared four predictor sets, a cutoff-aligned Kaggle Ridge, and
 three baselines on the same 4,930 held-out outcomes. Across their two
 pipelines, adding psychology, habits, or both changed mean absolute error
-(MAE) by at most 0.000398 points on the 0--10 scale. All six pointwise 95\%
+(MAE) by less than 0.0004 points on the 0--10 scale. All six pointwise 95\%
 paired participant-bootstrap intervals included zero. The participant's
 historical median gave the lowest MAE (0.508347) in both evaluations,
 followed by the adapted Kaggle Ridge.

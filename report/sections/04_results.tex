@@ -65,22 +65,7 @@ All fitted models improved on the training mean and persistence.
   uses the 23,721 outcomes from days 2--25 and is reported for the Ridge
   models. \href{\finalrunurl}{Andres's run} and \href{\katetesturl}{Kate's scores}.}
   \label{tab:test}
-  \begin{tabular}{@{}lrrrrrrrr@{}}\toprule
-    & \multicolumn{4}{c}{Andres} & \multicolumn{4}{c}{Kate} \\
-    \cmidrule(lr){2-5}\cmidrule(l){6-9}
-    Method & \href{\andresfiturl}{Fit MAE} & Test MAE & RMSE & $R^2$
-    & \href{\katefiturl}{Fit MAE} & Test MAE & RMSE & $R^2$ \\
-    \midrule
-    Reference Ridge & 0.537719 & 0.531967 & 0.678204 & 0.838833 & 0.537736 & 0.531907 & 0.678168 & 0.838850 \\
-    Add psychology & 0.536468 & 0.531773 & 0.677983 & 0.838938 & 0.536479 & 0.531679 & 0.677944 & 0.838956 \\
-    Add habits & 0.537355 & 0.532124 & 0.678522 & 0.838682 & 0.537368 & 0.531925 & 0.678383 & 0.838748 \\
-    Add both & 0.536286 & 0.531743 & 0.677970 & 0.838944 & 0.536295 & 0.531509 & 0.677828 & 0.839012 \\
-    Adapted Kaggle Ridge & 0.521137 & 0.524710 & 0.670719 & 0.842371 & 0.521612 & 0.524142 & 0.670317 & 0.842560 \\
-    Training mean & -- & 1.359607 & 1.689387 & $-0.000031$ & -- & 1.359607 & 1.689387 & $-0.000031$ \\
-    Persistence & -- & 0.699290 & 0.894204 & 0.719826 & -- & 0.699290 & 0.894204 & 0.719826 \\
-    Historical median & -- & \textbf{0.508347} & \textbf{0.656576} & \textbf{0.848948} & -- & \textbf{0.508347} & \textbf{0.656576} & \textbf{0.848948} \\
-    \bottomrule
-  \end{tabular}
+  \input{../results/tables/milestone4_paired_test_metrics.tex}
 \end{table}
 
 \subsection{Incremental value of psychology and habits}
@@ -96,20 +81,12 @@ across the five test days. The \href{\andresciurl}{Andres contrasts} and
   \setlength{\tabcolsep}{4pt}
   \caption{Pooled MAE reduction on the same 4,930 test outcomes.
   Each run uses its own reference Ridge. Positive values favor the added
-  inputs. Intervals are pointwise paired 95\% participant-bootstrap
+  inputs. Values are in $10^{-3}$ craving-score points.
+  Intervals are pointwise paired 95\% participant-bootstrap
   intervals. \href{\andresciurl}{Andres's estimates} and
   \href{\kateciurl}{Kate's estimates}.}
   \label{tab:changes}
-  \begin{tabular}{@{}lrrrr@{}}\toprule
-    & \multicolumn{2}{c}{Andres} & \multicolumn{2}{c}{Kate} \\
-    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-    Added predictors & $\Delta$MAE & 95\% interval & $\Delta$MAE & 95\% interval \\
-    \midrule
-    Psychology & \(+0.000193765\) & \([-0.001269969,\,+0.001664469]\) & \(+0.000228318\) & \([-0.001232450,\,+0.001687106]\) \\
-    Habits & \(-0.000156439\) & \([-0.000871830,\,+0.000582483]\) & \(-0.000017132\) & \([-0.000714563,\,+0.000727478]\) \\
-    Both groups & \(+0.000223854\) & \([-0.001319955,\,+0.001741159]\) & \(+0.000398431\) & \([-0.001146910,\,+0.001901349]\) \\
-    \bottomrule
-  \end{tabular}
+  \input{../results/tables/milestone4_paired_test_contrasts.tex}
 \end{table}
 
 \subsection{Model complexity and the team exploration}

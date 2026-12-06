@@ -1,4 +1,6 @@
-README.md - overview of the files in this directory.
+**Overview of the files in this directory:**
+
+bootstrap_replicates.csv - Individual bootstrap replicate results.
 
 evaluation_nicotine_final.ipynb - Google Colab notebook implementing final refitting, test evaluation and bootstrap analysis.
 

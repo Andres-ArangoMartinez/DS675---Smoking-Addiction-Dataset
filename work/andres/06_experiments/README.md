@@ -6,6 +6,8 @@ See the [development findings](findings.md) for the model and predictor comparis
 
 ## AI-assisted exploratory model and feature sweep
 
+The group agreed to explore AI-assisted model refinement. Andres directed the implementation and verification, and the run files are stored here for reproduction.
+
 The [sweep report](runs/exploratory_sweep_20261203/review.md) compares refined grids, group ablations, backward elimination, permutation ranking, PCA, Lasso, Elastic Net, and XGBoost early stopping. The sweep starts from the published 23 predictors and three expanding folds. After ranking candidates by pooled inner MAE, it evaluates the frozen shortlist on days 21–25.
 
 Use the pinned Python 3.14.4 environment below and a new run ID.
@@ -52,4 +54,4 @@ Use a new run ID for each execution. The runner fits each pipeline on its own ch
 | `tmp/inner_predictions.csv`, `tmp/validation_predictions.csv` | Keyed forecasts regenerated on each local run. These larger files stay in the ignored `tmp/` directory. |
 | `verification.json` | Independent arithmetic using the saved forecasts and the published outcome keys. Recreate the forecasts before running this check in a clean checkout. |
 
-AI-assisted code and execution are attributed in the [course review](course_review.md). The [report](../../../report/README.md) uses the approved test and the two complementary development studies.
+AI-assisted code and execution are attributed in the [course review](course_review.md). The [report](../../../report/README.md) discusses the approved test, the team sweep, the participant pilot, and [Nahreg's separate development comparison](../../nahreg/experiments/README.md).

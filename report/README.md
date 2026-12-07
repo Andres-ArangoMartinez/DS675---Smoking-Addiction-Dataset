@@ -2,6 +2,8 @@
 
 [Read the report (PDF)](main.pdf) or open its [LaTeX source](main.tex). The report covers the approved experiment, held-out results from Andres and Kate, and the complementary studies on development data. The [evidence review](../docs/evidence_review.md) maps the report to the rubric. The [AI-assistance archive](../work/andres/evidence%20_%20AI_assistance/README.md) and [student intervention record](../work/andres/evidence%20_%20AI_assistance/student_intervention.md) trace Andres's instructions and review to the report and its supporting artifacts.
 
+The [final group presentation video (MP4, 7:30)](../presentation/DS675-Milestone4-Video.mp4) accompanies this report and includes narration from all three team members.
+
 ## Evidence by section
 
 | Report section | Source evidence |

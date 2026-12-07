@@ -80,6 +80,7 @@ temp/
 *.pt
 *.pth
 *.mp4
+!/presentation/DS675-Milestone4-Video.mp4
 *.mov
 *.avi
 *.zip

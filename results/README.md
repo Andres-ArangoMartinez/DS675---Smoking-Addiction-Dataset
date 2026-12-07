@@ -8,6 +8,12 @@ The discussion also reports [Nahreg’s separate validation experiment](../work/
 
 Kate's [held-out metrics](../work/kate/evaluation/test_metrics.csv) and [paired intervals](../work/kate/evaluation/test_bootstrap.csv) accompany the primary results. Andres's [original forecasts](../work/andres/06_experiments/runs/final_20261203/forecasts.csv) and Kate's [pre-scoring forecasts](../work/kate/evaluation/test_forecasts_before_outcomes.csv) support the independent score checks.
 
+## MAE contrast conventions
+
+The final tables use **reference MAE minus variant MAE** for [Andres](../work/andres/06_experiments/runs/final_20261203/paired_mae_differences.csv) and [Kate](../work/kate/evaluation/test_differences.csv). Positive values indicate a lower MAE for the variant. Table 6 displays these differences in thousandths of a craving-score point.
+
+[Nahreg's development comparisons](../work/nahreg/experiments/holdout_comparisons.csv) use **first listed method minus second listed method**. Negative values favor the first method. When the first method is the variant and the second is the reference, negate the estimate and reverse and negate the interval endpoints to express the result using the final-table convention.
+
 ## Report assets
 
 | Asset | Input evidence |

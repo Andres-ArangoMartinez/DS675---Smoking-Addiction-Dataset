@@ -36,4 +36,4 @@ Use [`data/processed/next_day/development/`](processed/next_day/development/) as
 
 The [.gitignore](../.gitignore) allows exactly the seven shared development files alongside the directory markers. The legacy `data/processed/next_day_protocol_v1.csv`, ad hoc copies, and the separate test export stay local. The [Git attributes](../.gitattributes) preserve the shared files' bytes so the manifest hashes work across checkouts.
 
-The [approved methodology](../docs/methodology.md) uses days 2–20 for training and tuning and days 21–25 for model-family validation. Generate the separate export under `data/processed/next_day/test/` after freezing model settings and scoring rules for days 26–30.
+The [approved methodology](../docs/methodology.md) uses days 2–20 for training and tuning and days 21–25 for model-family validation. The [archived final run](../work/andres/06_experiments/runs/final_20261203/README.md) covers days 26–30 and links the exact reproduction commands. Current analyses can read the tracked seven-file development export. To regenerate the archived exports and their fingerprints, use the [pinned checkout](../docs/evidence_review.md#repeat-the-checks).

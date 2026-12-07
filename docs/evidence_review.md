@@ -26,18 +26,16 @@ Use this page to trace the report's claims and see what the recorded checks repr
 
 ## Repeat the checks
 
-The preparation manifests and Andres’s frozen evaluation fingerprint the protocol text and, for the final run, the methodology summary. For exact reproduction of those artifacts, run the preparation, development, and frozen-test commands from the pinned revision below. The current navigation edits change the document hashes.
+Use the **current checkout** to read the integrated report, check the published forecasts against the raw outcomes, run Kate's [notebooks or portable scripts](../work/kate/training/README.md#reproduce), run Nahreg's [development notebook](../work/nahreg/experiments/README.md#reproduce-the-notebook), or rebuild the [report assets](../report/README.md#regenerate-the-figures-and-tables). These workflows use the published development export.
 
-From the current checkout, create an isolated worktree and run the linked commands from its root.
+Use the **pinned historical checkout** for exact regeneration of Andres's archived preparation, development, and frozen-test runs. Its protocol and methodology text matches the recorded fingerprints. Create an isolated worktree from the current checkout.
 
 ~~~powershell
 git worktree add --detach ../ds675-frozen-reproduction 08360987a4e89385f8e7f2bbf1bcaecd28ea7f84
 Set-Location ../ds675-frozen-reproduction
 ~~~
 
-- Verify the [source snapshot](../data/provenance_AI_assisted/README.md) and [statistical audit](../work/andres/02_dataset_description/dataset_audit_AI_assisted/README.md#reproduce-without-replacing-recorded-results). Rebuild or verify the shared predictors and chronological splits with the [preparation workflow](../work/andres/05_data_preparation/README.md).
-- Reproduce Andres's final evaluation with a fresh run ID and compare the [score record](../work/andres/06_experiments/runs/final_20261203/score_record.json) and [independent verification](../work/andres/06_experiments/runs/final_20261203/verification.json). [Final run commands](../work/andres/06_experiments/runs/final_20261203/README.md#reproduce-locally)
-- For Kate, execute the formatted training and evaluation notebooks in order or use the portable script runner. For Nahreg, run the notebook from a working copy of the development export. [Report reproduction guide](../report/README.md#regenerate-the-figures-and-tables) · [Kate's script runner](../src/reproduce_kate.py) · [Nahreg's notebook instructions](../work/nahreg/experiments/README.md#reproduce-the-notebook)
+In that worktree, follow the [preparation workflow](../work/andres/05_data_preparation/README.md), [development commands](../work/andres/06_experiments/README.md#reproduce-from-the-repository-root), and [frozen-test commands](../work/andres/06_experiments/runs/final_20261203/README.md#reproduce-locally). Use a fresh run ID. Compare the regenerated outputs with the [score record](../work/andres/06_experiments/runs/final_20261203/score_record.json) and [independent verification](../work/andres/06_experiments/runs/final_20261203/verification.json). The published forecast CSV and current documentation are in the current checkout.
 
 ## Final integration on December 6, 2026
 

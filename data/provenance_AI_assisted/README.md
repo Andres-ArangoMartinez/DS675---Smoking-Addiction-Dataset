@@ -1,8 +1,7 @@
 # Dataset provenance verification - AI-assisted
 
 This folder reproduces the provenance and file checks summarized in
-[data/README.md](../README.md). The verifier uses Python's standard library;
-no packages, credentials, or notebook execution are needed. It reads the common
+[data/README.md](../README.md). The verifier uses Python's standard library. The full local check uses Git, including the index and ignore rules. It reads the common
 raw CSV and leaves datasets and earlier audit results unchanged.
 
 ## Evidence and calculations

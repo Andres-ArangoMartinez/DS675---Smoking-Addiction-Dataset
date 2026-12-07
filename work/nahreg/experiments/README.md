@@ -24,6 +24,12 @@ After refitting each selected model through day 20, the notebook generated 5,000
 - **Kaggle benchmark vs. reference:** The 49-input Kaggle Ridge model significantly outperformed the reference Ridge model by $0.007182$ MAE points (95% CI $[-0.011421, -0.003090]$, $p = 5.47 \times 10^{-4}$).
 - **Historical median baseline:** The participant’s expanding historical median achieved the lowest MAE ($0.502332$) and RMSE ($0.650025$) of all seven methods, significantly outperforming both the Kaggle Ridge model ($\Delta\text{MAE} = +0.011032$, $p = 3.33 \times 10^{-7}$) and the reference Ridge model ($\Delta\text{MAE} = +0.018213$, $p = 7.73 \times 10^{-17}$).
 
+## Saved evidence
+
+[Model grid](grid_results.csv) · [Best settings](best_per_cell.csv) · [Inner-fold comparisons](inner_comparisons.csv) · [Baseline metrics](baselines.csv) · [Outer-validation forecasts](holdout_predictions.csv) · [Validation metrics](holdout_summary.csv) · [Paired comparisons](holdout_comparisons.csv)
+
+The comparison label gives the order of subtraction. The reported interval for each comparison uses the same order. See the [sign conventions](../../../results/README.md#mae-contrast-conventions) for how these differences relate to the final tables.
+
 ## Reproduce the notebook
 
 1. Copy `experiment_notebook.ipynb` and the contents of the [development export](../../../data/processed/next_day/development/) into the same empty working directory. The first cell reads `manifest.json` and verifies all input file hashes, schemas, and fold splits.

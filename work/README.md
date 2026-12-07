@@ -1,7 +1,11 @@
-# Individual exploration
+# Member work and evidence
 
-Use `kate/` for Kate Sazonova, `nahreg/` for Nahreg Rastguelenian, and `andres/` for Andres Arango Martinez. These are personal exploration spaces, not assigned project responsibilities.
+Each member's directory preserves their own analyses and supporting evidence. The [contribution record](../docs/contributions.md) attributes the work used in the final report.
 
-Label trial notebooks and notes clearly, use the common dataset under `data/`, and share advances for feedback. Follow [CONTRIBUTING.md](../CONTRIBUTING.md#where-to-work) when moving useful work into the reviewed shared folders. Avoid competing copies of preparation/evaluation code and large temporary outputs in Git.
+| Member | Entry points |
+| --- | --- |
+| Andres Arango Martinez | [Related work](andres/01_related_work_sources/README.md) · [Dataset audit](andres/02_dataset_description/dataset_audit_AI_assisted/README.md) · [Shared data preparation](andres/05_data_preparation/README.md) · [Experiments and frozen test](andres/06_experiments/README.md) |
+| Kate Sazonova | [Training notebook and results](kate/training/README.md) · [Final evaluation](kate/evaluation/README.md) · [Experiment summary](kate/reporting/results.md) |
+| Nahreg Rastguelenian | [Development notebook, results, and interpretation](nahreg/experiments/README.md) · [Ranked candidates](nahreg/experiments/grid_results.csv) · [Paired comparisons](nahreg/experiments/holdout_comparisons.csv) |
 
-For Andres's contributions, start with the [related-work review](andres/01_related_work_sources/README.md), [dataset description and audit](andres/02_dataset_description/dataset_description.md), [objective proposal](andres/03_supervised_learning_objective/propose_supervised_learning_objective.md), [approved methodology](andres/04_methodology/propose_methodology.md), and [verified development preparation](andres/05_data_preparation/README.md). The [AI-assistance archive](andres/evidence%20_%20AI_assistance/README.md) indexes the saved conversations, attachments, and transcript gaps by activity. Use the links above and the [project README](../README.md) to navigate the current files.
+The [execution record](../docs/work_plan.md) links the agreed objective, shared data, and completed runs. The [AI-assistance archive](andres/evidence%20_%20AI_assistance/README.md) and [student intervention record](andres/evidence%20_%20AI_assistance/student_intervention.md) document Andres's instructions and review of AI-assisted work. Use the [contribution guide](../CONTRIBUTING.md#where-to-work) when integrating new material.

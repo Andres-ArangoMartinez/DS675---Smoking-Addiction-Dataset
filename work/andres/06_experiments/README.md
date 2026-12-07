@@ -1,8 +1,12 @@
 # Andres's development and held-out experiments
 
-This experiment follows the agreed next-day craving task and the approved development protocol. It compares 29 configurations across Ridge, Random Forest, and XGBoost on the reference predictors, then compares the four predictor variants within the family selected on development data. These are individual experiments for group review. [Learning objective](../../../docs/learning_objective.md) · [Approved methodology](../04_methodology/propose_methodology.md) · [Course guidance and attribution](course_review.md)
+This experiment follows the agreed next-day craving task and the approved development protocol. It compares 29 configurations across Ridge, Random Forest, and XGBoost on the reference predictors, then compares the four predictor variants within the family selected on development data. The [integrated report](../../../report/main.pdf) uses these completed experiments alongside Kate's held-out evaluation and Nahreg's development comparison. [Learning objective](../../../docs/learning_objective.md) · [Approved methodology](../04_methodology/propose_methodology.md) · [Course guidance and attribution](course_review.md)
 
 See the [development findings](findings.md) for the model and predictor comparisons and the [independent check](runs/development_v1/verification.json) for the scored keys and reproducibility evidence.
+
+## Frozen final evaluation
+
+The [frozen-run guide](runs/final_20261203/README.md) documents the evaluation on days 26–30, with [5,000 original keyed forecasts](runs/final_20261203/forecasts.csv) and 4,930 common observed outcomes. It links the [score table](runs/final_20261203/test_metrics.csv), [paired contrasts](runs/final_20261203/paired_mae_differences.csv), [independent verification](runs/final_20261203/verification.json), and reproduction commands. [Kate's held-out evaluation](../../kate/evaluation/README.md) used the same test outcomes.
 
 ## AI-assisted exploratory model and feature sweep
 
@@ -43,7 +47,7 @@ $expPython = 'work/andres/06_experiments/.venv/Scripts/python.exe'
 & $expPython -B work/andres/06_experiments/verify_development.py --run-id development_reproduction
 ```
 
-Use a new run ID for each execution. The runner fits each pipeline on its own chronological fitting rows and chooses the best candidate per family by pooled MAE across the **9,888** scored inner-fold keys. Refits for family selection use target days 2–20. Family and feature-group validation uses **4,932** observed outcomes on days 21–25, with the same keys for every method. Each prediction uses information available at the end of the preceding day. Days 26–30 remain the team's final evaluation period.
+Use a new run ID for each execution. The runner fits each pipeline on its own chronological fitting rows and chooses the best candidate per family by pooled MAE across the **9,888** scored inner-fold keys. Refits for family selection use target days 2–20. Family and feature-group validation uses **4,932** observed outcomes on days 21–25, with the same keys for every method. Each prediction uses information available at the end of the preceding day. The [frozen final evaluation](#frozen-final-evaluation) covers days 26–30.
 
 ## What each run records
 
